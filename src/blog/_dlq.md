@@ -16,7 +16,7 @@ The Smithsonian National Postal Museum as more information about [dead letter of
 
 ## Message queues
 
-With asynchronous message queue systems where there is a single intended receiver, dead letter queues (DLQs) are use
+With asynchronous message queue systems where there is a single intended receiver, messages that cannot be delivered to or processed by that intended receiver can be routed or 
 
 In an asynchronous message  system, mess
 
@@ -65,7 +65,7 @@ sequenceDiagram
 - Confluent: [What is Kafka Dead Letter Queue?](https://www.confluent.io/learn/kafka-dead-letter-queue/#why-use-a-kafka-dead-letter-queue)
 - Microsoft Azure: [Overview of Service Bus dead-letter queues](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-dead-letter-queues#the-dead-letter-queue)
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbMTQ2MzQ4NDA5NywtOTY1ODA5NDc2LC0xMz
-Y5OTk3MDcyLC0yMTM1NjUxNjk0LDQ3NTc5NzQ0NCwtMTk4MjA3
-MDgyMF19
+eyJoaXN0b3J5IjpbLTE2Mzc3NzIxMzEsLTk2NTgwOTQ3NiwtMT
+M2OTk5NzA3MiwtMjEzNTY1MTY5NCw0NzU3OTc0NDQsLTE5ODIw
+NzA4MjBdfQ==
 -->
