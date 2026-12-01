@@ -10,11 +10,11 @@ Where invalid or unprocessable messages go to be analyzed by hand.
 
 The term "dead letter" comes from postal systems where [dead letter mail](https://en.wikipedia.org/wiki/Dead_letter_mail) is mail that both cannot be delivered to the addressee and cannot be returned to the sender. Undeliverable mail is invalid in some way: it doesn't follow postal regulations, has an incomplete address, or some other reason.
 
-The Smithsonian National Postal Museum as more information about [dead letter offices](https://postalmuseum.si.edu/exhibition/about-postal-operations-administration/dead-letter-office).
+The U.S. Smithsonian National Postal Museum as more information about [dead letter offices](https://postalmuseum.si.edu/exhibition/about-postal-operations-administration/dead-letter-office).
 
 ## Message queues
 
-Postal mail is often used as an analogy for [message queueing](https://en.wikipedia.org/wiki/Message_queue), you may have even heard of the [inbox and outbox pattern](https://en.wikipedia.org/wiki/Inbox_and_outbox_pattern) before.
+Postal mail is often used as an analogy for [message queueing](https://en.wikipedia.org/wiki/Message_queue), you may have even heard of the [inbox and outbox pattern](https://en.wikipedia.org/wiki/Inbox_and_outbox_pattern) before. A sender or producer places a message into
 
 Asynchronous message queue systems
 
@@ -60,7 +60,7 @@ sequenceDiagram
     deactivate Queue
 ```
 
-Note that there is only one consumer here. If you need multiple consumers to each have their own copy of messages, then you will need to use [Amazon SNS with multiple SQS queues](https://aws.amazon.com/blogs/aws/queues-and-notifications-now-best-friends/).
+Note that there is only one consumer here. If you need multiple consumers to each have their own copy of messages, then you will need to use [Amazon SNS with multiple SQS queues](https://docs.aws.amazon.com/sns/latest/dg/sns-sqs-as-subscriber.html).
 
 ## Additional reading
 
@@ -69,7 +69,7 @@ Note that there is only one consumer here. If you need multiple consumers to eac
 - Confluent: [What is Kafka Dead Letter Queue?](https://www.confluent.io/learn/kafka-dead-letter-queue/#why-use-a-kafka-dead-letter-queue)
 - Microsoft Azure: [Overview of Service Bus dead-letter queues](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-dead-letter-queues#the-dead-letter-queue)
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbNDgxNTkyMzQ1LC05NjU4MDk0NzYsLTEzNj
-k5OTcwNzIsLTIxMzU2NTE2OTQsNDc1Nzk3NDQ0LC0xOTgyMDcw
-ODIwXX0=
+eyJoaXN0b3J5IjpbMTQ3ODEwNjE5MSwtOTY1ODA5NDc2LC0xMz
+Y5OTk3MDcyLC0yMTM1NjUxNjk0LDQ3NTc5NzQ0NCwtMTk4MjA3
+MDgyMF19
 -->
