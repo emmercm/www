@@ -24,7 +24,7 @@ In an asynchronous messaging system, mess
 
 ## Examples
 
-Amazon SQS
+With a DLQ enabled, [Amazon SQS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html) will move messages that reach the visibility timeout
 
 ## Additional reading
 
@@ -33,6 +33,7 @@ Amazon SQS
 - Confluent: [What is Kafka Dead Letter Queue?](https://www.confluent.io/learn/kafka-dead-letter-queue/#why-use-a-kafka-dead-letter-queue)
 - Microsoft Azure: [Overview of Service Bus dead-letter queues](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-dead-letter-queues#the-dead-letter-queue)
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbLTk2NTgwOTQ3NiwtMTM2OTk5NzA3MiwtMj
-EzNTY1MTY5NCw0NzU3OTc0NDQsLTE5ODIwNzA4MjBdfQ==
+eyJoaXN0b3J5IjpbLTE4MzE4NTg5MTUsLTk2NTgwOTQ3NiwtMT
+M2OTk5NzA3MiwtMjEzNTY1MTY5NCw0NzU3OTc0NDQsLTE5ODIw
+NzA4MjBdfQ==
 -->
