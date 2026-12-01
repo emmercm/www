@@ -14,7 +14,7 @@ The Smithsonian National Postal Museum as more information about [dead letter of
 
 ## Message queues
 
-Postal mail is often used as an analogy for [message queueing](https://en.wikipedia.org/wiki/Message_queue), you may have even heard the term.
+Postal mail is often used as an analogy for [message queueing](https://en.wikipedia.org/wiki/Message_queue), you may have even heard of the [inbox and outbox pattern](https://en.wikipedia.org/wiki/Inbox_and_outbox_pattern) before.
 
 Asynchronous message queue systems
 
@@ -37,28 +37,30 @@ sequenceDiagram
     autonumber
     participant Producer
     participant Queue@{type: "queue"}
-    participant Consumers@{type: "collections"}
+    participant Consumer
     participant DLQ@{type: "queue"}
 
     Producer->>Queue: Produces message
 
     activate Queue
     Queue->>Queue: Made temporarily invisible
-    Queue->>Consumers: Consumes message
-    Consumers->>Consumers: Fails to process
+    Queue->>Consumer: Consumes message
+    Consumer->>Consumer: Fails to process
     Queue->>Queue: Visibility timeout
     deactivate Queue
 
     activate Queue
     Queue->>Queue: Made temporarily invisible
-    Queue->>Consumers: Consumes message
-    Consumers->>Consumers: Fails to process
+    Queue->>Consumer: Consumes message
+    Consumer->>Consumer: Fails to process
     Queue->>Queue: Visibility timeout
 
     Queue->>Queue: Max receive count reached
     Queue->>DLQ: Moved
     deactivate Queue
 ```
+
+Note that there is o
 
 ## Additional reading
 
@@ -67,7 +69,7 @@ sequenceDiagram
 - Confluent: [What is Kafka Dead Letter Queue?](https://www.confluent.io/learn/kafka-dead-letter-queue/#why-use-a-kafka-dead-letter-queue)
 - Microsoft Azure: [Overview of Service Bus dead-letter queues](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-dead-letter-queues#the-dead-letter-queue)
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbMTIyNjc0ODgzMCwtOTY1ODA5NDc2LC0xMz
-Y5OTk3MDcyLC0yMTM1NjUxNjk0LDQ3NTc5NzQ0NCwtMTk4MjA3
-MDgyMF19
+eyJoaXN0b3J5IjpbLTE5MTEzMzI4NDEsLTk2NTgwOTQ3NiwtMT
+M2OTk5NzA3MiwtMjEzNTY1MTY5NCw0NzU3OTc0NDQsLTE5ODIw
+NzA4MjBdfQ==
 -->
