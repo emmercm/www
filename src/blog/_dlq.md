@@ -14,9 +14,11 @@ Postal mail is often used as an analogy for [message queueing](https://en.wikipe
 
 The Smithsonian National Postal Museum as more information about [dead letter offices](https://postalmuseum.si.edu/exhibition/about-postal-operations-administration/dead-letter-office).
 
-## In computer science
+## Message queues
 
-In an asynchronous messaging system, mess
+With asynchronous message queue systems where there is a single intended receiver, dead letter queues (DLQs) are use
+
+In an asynchronous message  system, mess
 
 
 
@@ -63,7 +65,7 @@ sequenceDiagram
 - Confluent: [What is Kafka Dead Letter Queue?](https://www.confluent.io/learn/kafka-dead-letter-queue/#why-use-a-kafka-dead-letter-queue)
 - Microsoft Azure: [Overview of Service Bus dead-letter queues](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-dead-letter-queues#the-dead-letter-queue)
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbLTk2NjAxNzY2MywtOTY1ODA5NDc2LC0xMz
+eyJoaXN0b3J5IjpbMTQ2MzQ4NDA5NywtOTY1ODA5NDc2LC0xMz
 Y5OTk3MDcyLC0yMTM1NjUxNjk0LDQ3NTc5NzQ0NCwtMTk4MjA3
 MDgyMF19
 -->
