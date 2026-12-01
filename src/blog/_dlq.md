@@ -18,11 +18,13 @@ The Smithsonian National Postal Museum as more information about [dead letter of
 
 In an asynchronous messaging system, mess
 
+
+
 - The message payload exceeds the allowed limit.
 - The message payload is invalid, cannot be deserialized, or has the wrong schema.
 - The message has been retried its maximum number of times.
 
-## Examples
+## Example: Amazon SQS
 
 With a DLQ enabled, [Amazon SQS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html) will move messages that reach the visibility timeout a configured number of times to the DLQ. SQS DLQs are the same as any other SQS queue, so you can inspect their messages in the web console or coonsume them programmatically.
 
@@ -61,7 +63,7 @@ sequenceDiagram
 - Confluent: [What is Kafka Dead Letter Queue?](https://www.confluent.io/learn/kafka-dead-letter-queue/#why-use-a-kafka-dead-letter-queue)
 - Microsoft Azure: [Overview of Service Bus dead-letter queues](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-dead-letter-queues#the-dead-letter-queue)
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbMTQ5ODk2NjM5NSwtOTY1ODA5NDc2LC0xMz
+eyJoaXN0b3J5IjpbLTk2NjAxNzY2MywtOTY1ODA5NDc2LC0xMz
 Y5OTk3MDcyLC0yMTM1NjUxNjk0LDQ3NTc5NzQ0NCwtMTk4MjA3
 MDgyMF19
 -->
