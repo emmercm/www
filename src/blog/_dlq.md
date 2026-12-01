@@ -19,6 +19,8 @@ The U.S. Smithsonian National Postal Museum as more information about [dead lett
 
 Postal mail is often used as an analogy for [message queueing](https://en.wikipedia.org/wiki/Message_queue), you may have even heard of the [inbox and outbox pattern](https://en.wikipedia.org/wiki/Inbox_and_outbox_pattern) before. A sender or producer places a message into queue, and then a receiver or consumer takes it and processes it. "Durable" message queues allow for a long time between production and consumption, typically increasing reliability.
 
+When the message queue fails to deliver the message, or when the consumer repeatably fails to process it, some message queues offer the ability to automatically move the erroneous message to a dead letter queue (DLQ).
+
 Asynchronous message queue systems
 
 With asynchronous message queue systems where there is a single intended receiver, messages that cannot be delivered to or processed by that intended receiver can be routed or moved to a dead letter queue (DLQ). Doing this keeps the message from being consumed again, preventing wasted effort
@@ -72,7 +74,7 @@ Note that there is only one consumer here. If you need multiple consumers to eac
 - Confluent: [What is Kafka Dead Letter Queue?](https://www.confluent.io/learn/kafka-dead-letter-queue/#why-use-a-kafka-dead-letter-queue)
 - Microsoft Azure: [Overview of Service Bus dead-letter queues](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-dead-letter-queues#the-dead-letter-queue)
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbLTE2MDA3MjI1NSwtOTY1ODA5NDc2LC0xMz
-Y5OTk3MDcyLC0yMTM1NjUxNjk0LDQ3NTc5NzQ0NCwtMTk4MjA3
-MDgyMF19
+eyJoaXN0b3J5IjpbLTE5MjgzMDAyMDIsLTk2NTgwOTQ3NiwtMT
+M2OTk5NzA3MiwtMjEzNTY1MTY5NCw0NzU3OTc0NDQsLTE5ODIw
+NzA4MjBdfQ==
 -->
