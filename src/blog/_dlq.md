@@ -10,11 +10,13 @@ Where invalid or unprocessable messages go to be analyzed by hand.
 
 The term "dead letter" comes from postal systems where [dead letter mail](https://en.wikipedia.org/wiki/Dead_letter_mail) is mail that both cannot be delivered to the addressee and cannot be returned to the sender. Undeliverable mail is invalid in some way: it doesn't follow postal regulations, has an incomplete address, or some other reason.
 
-Postal mail is often used as an analogy for [message queueing](https://en.wikipedia.org/wiki/Message_queue) in computer science.
-
 The Smithsonian National Postal Museum as more information about [dead letter offices](https://postalmuseum.si.edu/exhibition/about-postal-operations-administration/dead-letter-office).
 
 ## Message queues
+
+Postal mail is often used as an analogy for [message queueing](https://en.wikipedia.org/wiki/Message_queue), you may have even heard the term.
+
+Asynchronous message queue systems
 
 With asynchronous message queue systems where there is a single intended receiver, messages that cannot be delivered to or processed by that intended receiver can be routed or moved to a dead letter queue (DLQ). Doing this keeps the message from being consumed again, preventing wasted effort
 
@@ -65,7 +67,7 @@ sequenceDiagram
 - Confluent: [What is Kafka Dead Letter Queue?](https://www.confluent.io/learn/kafka-dead-letter-queue/#why-use-a-kafka-dead-letter-queue)
 - Microsoft Azure: [Overview of Service Bus dead-letter queues](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-dead-letter-queues#the-dead-letter-queue)
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbMTAwOTkyNDU3NSwtOTY1ODA5NDc2LC0xMz
+eyJoaXN0b3J5IjpbMTIyNjc0ODgzMCwtOTY1ODA5NDc2LC0xMz
 Y5OTk3MDcyLC0yMTM1NjUxNjk0LDQ3NTc5NzQ0NCwtMTk4MjA3
 MDgyMF19
 -->
