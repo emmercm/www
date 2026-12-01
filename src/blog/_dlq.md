@@ -8,6 +8,7 @@ title: What is a Dead Letter Queue?
 
 - AWS: [What is a Dead-Letter Queue (DLQ)?](https://aws.amazon.com/what-is/dead-letter-queue/)
 - Microsoft Azure: [Overview of Service Bus dead-letter queues](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-dead-letter-queues)
+- Confluent: [What is Kafka Dead Letter Queue?](https://www.confluent.io/learn/kafka-dead-letter-queue/#why-use-a-kafka-dead-letter-queue)
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbLTg0NjMzNjUzXX0=
+eyJoaXN0b3J5IjpbLTE4MjcyOTE0MTBdfQ==
 -->
