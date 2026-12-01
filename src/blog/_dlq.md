@@ -24,7 +24,35 @@ In an asynchronous messaging system, mess
 
 ## Examples
 
-With a DLQ enabled, [Amazon SQS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html) will move messages that reach the visibility timeout
+With a DLQ enabled, [Amazon SQS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html) will move messages that reach the visibility timeout a configured number of times to the DLQ. SQS DLQs are the same as any other SQS queue, so you can peek and consume from them.
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant Producer
+    participant Queue@{type: "queue"}
+    participant Consumers@{type: "collections"}
+    participant DLQ@{type: "queue"}
+
+    Producer->>Queue: Produces message
+
+    activate Queue
+    Queue->>Queue: Made temporarily invisible
+    Queue->>Consumers: Consumes message
+    Consumers->>Consumers: Fails to process
+    Queue->>Queue: Visibility timeout
+    deactivate Queue
+
+    activate Queue
+    Queue->>Queue: Made temporarily invisible
+    Queue->>Consumers: Consumes message
+    Consumers->>Consumers: Fails to process
+    Queue->>Queue: Visibility timeout
+
+    Queue->>Queue: Max receive count reached
+    Queue->>DLQ: Moved
+    deactivate Queue
+```
 
 ## Additional reading
 
@@ -33,7 +61,7 @@ With a DLQ enabled, [Amazon SQS](https://docs.aws.amazon.com/AWSSimpleQueueServi
 - Confluent: [What is Kafka Dead Letter Queue?](https://www.confluent.io/learn/kafka-dead-letter-queue/#why-use-a-kafka-dead-letter-queue)
 - Microsoft Azure: [Overview of Service Bus dead-letter queues](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-dead-letter-queues#the-dead-letter-queue)
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbLTE4MzE4NTg5MTUsLTk2NTgwOTQ3NiwtMT
-M2OTk5NzA3MiwtMjEzNTY1MTY5NCw0NzU3OTc0NDQsLTE5ODIw
-NzA4MjBdfQ==
+eyJoaXN0b3J5IjpbMTQ1Mjk4MDg1OCwtOTY1ODA5NDc2LC0xMz
+Y5OTk3MDcyLC0yMTM1NjUxNjk0LDQ3NTc5NzQ0NCwtMTk4MjA3
+MDgyMF19
 -->
