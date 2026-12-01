@@ -26,7 +26,7 @@ Some reasons why a message might be moved to a DLQ are:
 - The message payload exceeds the allowed limit.
 - The message payload cannot be deserialized or has the wrong schema.
 - The message contains illegal values or requests an illegal operation.
-- The message has been tampered with (as
+- The message has been tampered with (using [HMAC](https://www.rfc-editor.org/info/rfc2104/) or similar for validation).
 - The message has been retried its maximum number of times.
 
 ## Example: Amazon SQS
@@ -70,7 +70,7 @@ Note that there is only one consumer here. If you need multiple consumers to eac
 - Confluent: [What is Kafka Dead Letter Queue?](https://www.confluent.io/learn/kafka-dead-letter-queue/#why-use-a-kafka-dead-letter-queue)
 - Microsoft Azure: [Overview of Service Bus dead-letter queues](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-dead-letter-queues#the-dead-letter-queue)
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbOTA3NDA1ODg2LC05NjU4MDk0NzYsLTEzNj
-k5OTcwNzIsLTIxMzU2NTE2OTQsNDc1Nzk3NDQ0LC0xOTgyMDcw
-ODIwXX0=
+eyJoaXN0b3J5IjpbLTIwODEwODIxMjMsLTk2NTgwOTQ3NiwtMT
+M2OTk5NzA3MiwtMjEzNTY1MTY5NCw0NzU3OTc0NDQsLTE5ODIw
+NzA4MjBdfQ==
 -->
