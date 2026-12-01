@@ -19,12 +19,13 @@ The U.S. Smithsonian National Postal Museum as more information about [dead lett
 
 Postal mail is often used as an analogy for [message queueing](https://en.wikipedia.org/wiki/Message_queue), you may have even heard of the [inbox and outbox pattern](https://en.wikipedia.org/wiki/Inbox_and_outbox_pattern) before. A sender or producer places a message into queue, and then a receiver or consumer takes it and processes it. "Durable" message queues allow for a long time between production and consumption, typically increasing reliability.
 
-When the message queue fails to deliver the message, or when the consumer repeatably fails to process it, some message queues offer the ability to automatically move the erroneous message to a dead letter queue (DLQ). Doing this keeps the message from being consumed again, preventing wasted consumer effort, and keeping metrics such as "age of oldest message" looking healthy.
+When the message queue fails to deliver the message, or when the consumer repeatably fails to process it, some message queues offer the ability to automatically move the erroneous message to a dead letter queue (DLQ). Doing this keeps the message from being consumed again, preventing wasted consumer effort, decreasing the latency to process other messages.
 
 Some reasons why a message might be moved to a DLQ are:
 
 - The message payload exceeds the allowed limit.
-- The message payload is invalid, cannot be deserialized, or has the wrong schema.
+- The message payload cannot be deserialized or has the wrong schema.
+- The message
 - The message has been retried its maximum number of times.
 
 ## Example: Amazon SQS
@@ -68,7 +69,7 @@ Note that there is only one consumer here. If you need multiple consumers to eac
 - Confluent: [What is Kafka Dead Letter Queue?](https://www.confluent.io/learn/kafka-dead-letter-queue/#why-use-a-kafka-dead-letter-queue)
 - Microsoft Azure: [Overview of Service Bus dead-letter queues](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-dead-letter-queues#the-dead-letter-queue)
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbMTUxMzIxNDk3OSwtOTY1ODA5NDc2LC0xMz
-Y5OTk3MDcyLC0yMTM1NjUxNjk0LDQ3NTc5NzQ0NCwtMTk4MjA3
-MDgyMF19
+eyJoaXN0b3J5IjpbODAyODA5MDMzLC05NjU4MDk0NzYsLTEzNj
+k5OTcwNzIsLTIxMzU2NTE2OTQsNDc1Nzk3NDQ0LC0xOTgyMDcw
+ODIwXX0=
 -->
