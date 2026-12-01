@@ -4,6 +4,10 @@ title: What is a Dead Letter Queue?
 
 ---
 
+TODO
+
+In an asynchronous
+
 ## Additional reading
 
 - Wikipedia: [Dead letter queue](https://en.wikipedia.org/wiki/Dead_letter_queue)
@@ -11,5 +15,6 @@ title: What is a Dead Letter Queue?
 - Confluent: [What is Kafka Dead Letter Queue?](https://www.confluent.io/learn/kafka-dead-letter-queue/#why-use-a-kafka-dead-letter-queue)
 - Microsoft Azure: [Overview of Service Bus dead-letter queues](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-dead-letter-queues#the-dead-letter-queue)
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbNDc1Nzk3NDQ0LC0xOTgyMDcwODIwXX0=
+eyJoaXN0b3J5IjpbLTIxMzU2NTE2OTQsNDc1Nzk3NDQ0LC0xOT
+gyMDcwODIwXX0=
 -->
