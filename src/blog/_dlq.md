@@ -22,6 +22,10 @@ In an asynchronous messaging system, mess
 - The message payload is invalid, cannot be deserialized, or has the wrong schema.
 - The message has been retried its maximum number of times.
 
+## Examples
+
+Amazon SQS
+
 ## Additional reading
 
 - Enterprise Integration Patterns: [Dead Letter Channel](https://www.enterpriseintegrationpatterns.com/patterns/messaging/DeadLetterChannel.html)
@@ -29,6 +33,6 @@ In an asynchronous messaging system, mess
 - Confluent: [What is Kafka Dead Letter Queue?](https://www.confluent.io/learn/kafka-dead-letter-queue/#why-use-a-kafka-dead-letter-queue)
 - Microsoft Azure: [Overview of Service Bus dead-letter queues](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-dead-letter-queues#the-dead-letter-queue)
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbLTEzNjk5OTcwNzIsLTIxMzU2NTE2OTQsND
-c1Nzk3NDQ0LC0xOTgyMDcwODIwXX0=
+eyJoaXN0b3J5IjpbLTk2NTgwOTQ3NiwtMTM2OTk5NzA3MiwtMj
+EzNTY1MTY5NCw0NzU3OTc0NDQsLTE5ODIwNzA4MjBdfQ==
 -->
