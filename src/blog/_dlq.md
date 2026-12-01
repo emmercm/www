@@ -4,7 +4,7 @@ title: What is a Dead Letter Queue?
 
 ---
 
-TODO
+Where invalid or unprocessable messages go to be analyzed by hand.
 
 ## History
 
@@ -29,6 +29,6 @@ In an asynchronous messaging system, mess
 - Confluent: [What is Kafka Dead Letter Queue?](https://www.confluent.io/learn/kafka-dead-letter-queue/#why-use-a-kafka-dead-letter-queue)
 - Microsoft Azure: [Overview of Service Bus dead-letter queues](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-dead-letter-queues#the-dead-letter-queue)
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbMTY2OTI5NTUyMSwtMjEzNTY1MTY5NCw0Nz
-U3OTc0NDQsLTE5ODIwNzA4MjBdfQ==
+eyJoaXN0b3J5IjpbLTEzNjk5OTcwNzIsLTIxMzU2NTE2OTQsND
+c1Nzk3NDQ0LC0xOTgyMDcwODIwXX0=
 -->
