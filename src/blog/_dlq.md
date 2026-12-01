@@ -60,7 +60,7 @@ sequenceDiagram
     deactivate Queue
 ```
 
-Note that there is o
+Note that there is only one consumer here. If you need multiple consumers to each have their own copy of messages, then you will need to use [Amazon SNS with multiple SQS queues](https://aws.amazon.com/blogs/aws/queues-and-notifications-now-best-friends/).
 
 ## Additional reading
 
@@ -69,7 +69,7 @@ Note that there is o
 - Confluent: [What is Kafka Dead Letter Queue?](https://www.confluent.io/learn/kafka-dead-letter-queue/#why-use-a-kafka-dead-letter-queue)
 - Microsoft Azure: [Overview of Service Bus dead-letter queues](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-dead-letter-queues#the-dead-letter-queue)
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbLTE5MTEzMzI4NDEsLTk2NTgwOTQ3NiwtMT
-M2OTk5NzA3MiwtMjEzNTY1MTY5NCw0NzU3OTc0NDQsLTE5ODIw
-NzA4MjBdfQ==
+eyJoaXN0b3J5IjpbNDgxNTkyMzQ1LC05NjU4MDk0NzYsLTEzNj
+k5OTcwNzIsLTIxMzU2NTE2OTQsNDc1Nzk3NDQ0LC0xOTgyMDcw
+ODIwXX0=
 -->
