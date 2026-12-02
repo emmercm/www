@@ -93,7 +93,7 @@ TODO?
 
 [Apache Kafka](https://kafka.apache.org/) does not have a native concept of a DLQ. Instead, consumers have to implement DLQ logic themselves, routing to retry or DLQ topics when appropriate.
 
-Kafka does not track the attempt or retry count of each message, retries are typically handled by the consumer not acknowledging the failed message. Because the retry count isn't tracked automatically, consumers will 
+Kafka does not track the attempt or retry count of each message, retries are typically handled by the consumer not acknowledging the failed message. If you want to DLQ messages after a certain number of failed attempts, you will need to implement retry count tracking in consumers.
 
 If you have to maintain strict ordering of messages, then you can't use a retry queue, which means Kafka can't track the retry count. Further, you will need to be mindful of poison messages (above) blocking entire partitions.
 
@@ -166,11 +166,11 @@ Other event streaming systems such as [Apache Pulsar](https://pulsar.apache.org/
 - Confluent: [What is Kafka Dead Letter Queue?](https://www.confluent.io/learn/kafka-dead-letter-queue/#why-use-a-kafka-dead-letter-queue)
 - Microsoft Azure: [Overview of Service Bus dead-letter queues](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-dead-letter-queues#the-dead-letter-queue)
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbMzg1MzI2MjA1LDE0ODI1MTE1ODUsMTY1MT
-E3NDE3NCwtMTQ1MTE0MTgwMCwxNjI3NzUwMjQxLDU3Mzg4MDg2
-NSwzNzMwODgxNDAsLTExNDg2MTczNTMsMTIzNzY2MTIwMiwtMT
-U0MDAwOTY1NiwtODE5MDc0MjQzLDkyODUyNzg4NSw0MTE4ODk0
-NCwtMzAxMDk1MTAwLC00NTAzNjc4ODEsLTE4MTMyNzEyMjEsMT
-ExMzA4ODU1MiwtOTY1ODA5NDc2LC0xMzY5OTk3MDcyLC0yMTM1
-NjUxNjk0XX0=
+eyJoaXN0b3J5IjpbLTE4MjYxNjQ1NDcsMTQ4MjUxMTU4NSwxNj
+UxMTc0MTc0LC0xNDUxMTQxODAwLDE2Mjc3NTAyNDEsNTczODgw
+ODY1LDM3MzA4ODE0MCwtMTE0ODYxNzM1MywxMjM3NjYxMjAyLC
+0xNTQwMDA5NjU2LC04MTkwNzQyNDMsOTI4NTI3ODg1LDQxMTg4
+OTQ0LC0zMDEwOTUxMDAsLTQ1MDM2Nzg4MSwtMTgxMzI3MTIyMS
+wxMTEzMDg4NTUyLC05NjU4MDk0NzYsLTEzNjk5OTcwNzIsLTIx
+MzU2NTE2OTRdfQ==
 -->
