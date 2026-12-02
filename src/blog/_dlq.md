@@ -30,7 +30,9 @@ Some example reasons why you might want to route a failing message to a DLQ are:
 - The message contains illegal values or requests an illegal operation. You may need
 - The message has been retried its maximum number of times. There may have been a transient issue with a downstream system.
 
-Messages in DLQ
+Messages in 
+
+There are other categories of messages that will always be invalid, and you wa
 
 DLQs work best when they only contain legal messages that
 
@@ -93,7 +95,7 @@ Note that there is only one consumer here. If you need multiple consumers to eac
 - Confluent: [What is Kafka Dead Letter Queue?](https://www.confluent.io/learn/kafka-dead-letter-queue/#why-use-a-kafka-dead-letter-queue)
 - Microsoft Azure: [Overview of Service Bus dead-letter queues](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-dead-letter-queues#the-dead-letter-queue)
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbMTMwNDU1MDk4NiwtMTgxMzI3MTIyMSwxMT
-EzMDg4NTUyLC05NjU4MDk0NzYsLTEzNjk5OTcwNzIsLTIxMzU2
-NTE2OTQsNDc1Nzk3NDQ0LC0xOTgyMDcwODIwXX0=
+eyJoaXN0b3J5IjpbLTEzOTk3MDAxMDgsLTE4MTMyNzEyMjEsMT
+ExMzA4ODU1MiwtOTY1ODA5NDc2LC0xMzY5OTk3MDcyLC0yMTM1
+NjUxNjk0LDQ3NTc5NzQ0NCwtMTk4MjA3MDgyMF19
 -->
