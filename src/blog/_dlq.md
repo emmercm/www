@@ -30,6 +30,8 @@ Some reasons why a message might be moved to a DLQ are:
 - The message has been tampered with (using [HMAC](https://www.rfc-editor.org/info/rfc2104/) or similar for validation).
 - The message has been retried its maximum number of times.
 
+Depending on the message queue implementation, 
+
 ## Example: Amazon SQS
 
 With a DLQ enabled, [Amazon SQS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html) will move messages that reach the visibility timeout a configured number of times to the DLQ. SQS DLQs are the same as any other SQS queue, so you can inspect their messages in the web console, consume them programmatically, and they adhere to the DLQ's retention period.
@@ -71,7 +73,7 @@ Note that there is only one consumer here. If you need multiple consumers to eac
 - Confluent: [What is Kafka Dead Letter Queue?](https://www.confluent.io/learn/kafka-dead-letter-queue/#why-use-a-kafka-dead-letter-queue)
 - Microsoft Azure: [Overview of Service Bus dead-letter queues](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-dead-letter-queues#the-dead-letter-queue)
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbMTg2NzExODY3NCwtOTY1ODA5NDc2LC0xMz
+eyJoaXN0b3J5IjpbMTExMzA4ODU1MiwtOTY1ODA5NDc2LC0xMz
 Y5OTk3MDcyLC0yMTM1NjUxNjk0LDQ3NTc5NzQ0NCwtMTk4MjA3
 MDgyMF19
 -->
