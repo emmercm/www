@@ -82,6 +82,8 @@ Note that there is only one consumer here. If you need multiple consumers to eac
 
 Kafka does not have a native concept of a DLQ. Instead, consumers have to implement DLQ logic themselves, routing to retry or DLQ topics as appropriate.
 
+If you have to 
+
 Other event streaming systems such as Apache Pulsar can also use this methodology.
 
 ## Additional reading
@@ -91,8 +93,8 @@ Other event streaming systems such as Apache Pulsar can also use this methodolog
 - Confluent: [What is Kafka Dead Letter Queue?](https://www.confluent.io/learn/kafka-dead-letter-queue/#why-use-a-kafka-dead-letter-queue)
 - Microsoft Azure: [Overview of Service Bus dead-letter queues](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-dead-letter-queues#the-dead-letter-queue)
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbOTI4NTI3ODg1LDQxMTg4OTQ0LC0zMDEwOT
-UxMDAsLTQ1MDM2Nzg4MSwtMTgxMzI3MTIyMSwxMTEzMDg4NTUy
-LC05NjU4MDk0NzYsLTEzNjk5OTcwNzIsLTIxMzU2NTE2OTQsND
-c1Nzk3NDQ0LC0xOTgyMDcwODIwXX0=
+eyJoaXN0b3J5IjpbLTE1MTk3NTM3NzIsOTI4NTI3ODg1LDQxMT
+g4OTQ0LC0zMDEwOTUxMDAsLTQ1MDM2Nzg4MSwtMTgxMzI3MTIy
+MSwxMTEzMDg4NTUyLC05NjU4MDk0NzYsLTEzNjk5OTcwNzIsLT
+IxMzU2NTE2OTQsNDc1Nzk3NDQ0LC0xOTgyMDcwODIwXX0=
 -->
