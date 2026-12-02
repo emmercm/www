@@ -151,7 +151,7 @@ Other event streaming systems such as [Apache Pulsar](https://pulsar.apache.org/
 - DLQs temporarily hold messages that need to be manually analyzed.
 - DLQs should be monitored for queue depth and/or oldest message age, alerting an on-call engineer.
 - DLQs should never contain entirely invalid messages; those should be discarded instead.
-- Messages in a DLQ might need to be "redriven" to the primary queue after a code change, if safe.
+- Messages in a DLQ might need to be manually "redriven" to the primary queue after a code change, if safe.
 
 ## Additional reading
 
@@ -160,10 +160,11 @@ Other event streaming systems such as [Apache Pulsar](https://pulsar.apache.org/
 - Confluent: [What is Kafka Dead Letter Queue?](https://www.confluent.io/learn/kafka-dead-letter-queue/#why-use-a-kafka-dead-letter-queue)
 - Microsoft Azure: [Overview of Service Bus dead-letter queues](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-dead-letter-queues#the-dead-letter-queue)
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbMTYyNzc1MDI0MSw1NzM4ODA4NjUsMzczMD
-g4MTQwLC0xMTQ4NjE3MzUzLDEyMzc2NjEyMDIsLTE1NDAwMDk2
-NTYsLTgxOTA3NDI0Myw5Mjg1Mjc4ODUsNDExODg5NDQsLTMwMT
-A5NTEwMCwtNDUwMzY3ODgxLC0xODEzMjcxMjIxLDExMTMwODg1
-NTIsLTk2NTgwOTQ3NiwtMTM2OTk5NzA3MiwtMjEzNTY1MTY5NC
-w0NzU3OTc0NDQsLTE5ODIwNzA4MjBdfQ==
+eyJoaXN0b3J5IjpbLTE0NTExNDE4MDAsMTYyNzc1MDI0MSw1Nz
+M4ODA4NjUsMzczMDg4MTQwLC0xMTQ4NjE3MzUzLDEyMzc2NjEy
+MDIsLTE1NDAwMDk2NTYsLTgxOTA3NDI0Myw5Mjg1Mjc4ODUsND
+ExODg5NDQsLTMwMTA5NTEwMCwtNDUwMzY3ODgxLC0xODEzMjcx
+MjIxLDExMTMwODg1NTIsLTk2NTgwOTQ3NiwtMTM2OTk5NzA3Mi
+wtMjEzNTY1MTY5NCw0NzU3OTc0NDQsLTE5ODIwNzA4MjBdfQ==
+
 -->
