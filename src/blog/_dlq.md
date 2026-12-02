@@ -141,6 +141,11 @@ sequenceDiagram
 
 Other event streaming systems such as [Apache Pulsar](https://pulsar.apache.org/) can also use this methodology.
 
+## Summary
+
+- DLQs temporarily hold messages that need to be manually analyzed.
+- DLQs should never contain entirely invalid messages; those should
+
 ## Additional reading
 
 - Enterprise Integration Patterns: [Dead Letter Channel](https://www.enterpriseintegrationpatterns.com/patterns/messaging/DeadLetterChannel.html)
@@ -148,7 +153,7 @@ Other event streaming systems such as [Apache Pulsar](https://pulsar.apache.org/
 - Confluent: [What is Kafka Dead Letter Queue?](https://www.confluent.io/learn/kafka-dead-letter-queue/#why-use-a-kafka-dead-letter-queue)
 - Microsoft Azure: [Overview of Service Bus dead-letter queues](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-dead-letter-queues#the-dead-letter-queue)
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbLTcxNjQxMDgyLDEyMzc2NjEyMDIsLTE1ND
+eyJoaXN0b3J5IjpbMjE2MjI5MDU2LDEyMzc2NjEyMDIsLTE1ND
 AwMDk2NTYsLTgxOTA3NDI0Myw5Mjg1Mjc4ODUsNDExODg5NDQs
 LTMwMTA5NTEwMCwtNDUwMzY3ODgxLC0xODEzMjcxMjIxLDExMT
 MwODg1NTIsLTk2NTgwOTQ3NiwtMTM2OTk5NzA3MiwtMjEzNTY1
