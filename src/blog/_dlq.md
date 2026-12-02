@@ -38,6 +38,8 @@ Because messages in a DLQ require analysis, it is best to keep messages that are
 
 For message queues that preserve ordering, an unprocessable message at the head of the queue may block all other messages from being processed. These are called a "[poison message](https://en.wikipedia.org/wiki/Poison_message)" or "poison pill."
 
+For entirely invalid messages, you will want to discard them so they don't block everything else. For other messages, if you're willin
+
 ## Example: Amazon SQS
 
 With a DLQ enabled, [Amazon SQS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html) will move messages that reach the visibility timeout a configured number of times to the DLQ. SQS DLQs are the same as any other SQS queue, so you can inspect their messages in the web console, consume them programmatically, and they adhere to the DLQ's retention period.
@@ -79,8 +81,8 @@ Note that there is only one consumer here. If you need multiple consumers to eac
 - Confluent: [What is Kafka Dead Letter Queue?](https://www.confluent.io/learn/kafka-dead-letter-queue/#why-use-a-kafka-dead-letter-queue)
 - Microsoft Azure: [Overview of Service Bus dead-letter queues](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-dead-letter-queues#the-dead-letter-queue)
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbNDcwOTAzOTE2LC00NTAzNjc4ODEsLTE4MT
-MyNzEyMjEsMTExMzA4ODU1MiwtOTY1ODA5NDc2LC0xMzY5OTk3
-MDcyLC0yMTM1NjUxNjk0LDQ3NTc5NzQ0NCwtMTk4MjA3MDgyMF
-19
+eyJoaXN0b3J5IjpbMTE5MzMzNzcyMywtNDUwMzY3ODgxLC0xOD
+EzMjcxMjIxLDExMTMwODg1NTIsLTk2NTgwOTQ3NiwtMTM2OTk5
+NzA3MiwtMjEzNTY1MTY5NCw0NzU3OTc0NDQsLTE5ODIwNzA4Mj
+BdfQ==
 -->
