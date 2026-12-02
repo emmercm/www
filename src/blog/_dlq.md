@@ -82,7 +82,24 @@ Note that there is only one consumer here. If you need multiple consumers to eac
 
 Kafka does not have a native concept of a DLQ. Instead, consumers have to implement DLQ logic themselves, routing to retry or DLQ topics as appropriate.
 
-If you have to maintain strict ordering of messages, then you can't use a retry queue, which means you
+If you have to maintain strict ordering of messages, then you can't use a retry queue, which means Kafka can't track the retry count. Further, you will need to be mindful of poison messages blocking entire partitions.
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant Producer
+    participant Topic@{type: "queue"}
+    participant Consumer
+    participant DLQ@{type: "queue"} as DLQ Topic
+
+    Producer->>Topic: Publish record
+    Consumer->>Topic: Polls for records
+    Topic-->>Consumer: Consumes record
+    loop Retry a fixed number of times
+        Consumer->>Consumer: Fails to process
+    end
+    Consumer->>DLQ: Publish message
+```
 
 Other event streaming systems such as Apache Pulsar can also use this methodology.
 
@@ -93,8 +110,8 @@ Other event streaming systems such as Apache Pulsar can also use this methodolog
 - Confluent: [What is Kafka Dead Letter Queue?](https://www.confluent.io/learn/kafka-dead-letter-queue/#why-use-a-kafka-dead-letter-queue)
 - Microsoft Azure: [Overview of Service Bus dead-letter queues](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-dead-letter-queues#the-dead-letter-queue)
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbLTEzNTkzNTU3NzksOTI4NTI3ODg1LDQxMT
-g4OTQ0LC0zMDEwOTUxMDAsLTQ1MDM2Nzg4MSwtMTgxMzI3MTIy
-MSwxMTEzMDg4NTUyLC05NjU4MDk0NzYsLTEzNjk5OTcwNzIsLT
-IxMzU2NTE2OTQsNDc1Nzk3NDQ0LC0xOTgyMDcwODIwXX0=
+eyJoaXN0b3J5IjpbLTgxOTA3NDI0Myw5Mjg1Mjc4ODUsNDExOD
+g5NDQsLTMwMTA5NTEwMCwtNDUwMzY3ODgxLC0xODEzMjcxMjIx
+LDExMTMwODg1NTIsLTk2NTgwOTQ3NiwtMTM2OTk5NzA3MiwtMj
+EzNTY1MTY5NCw0NzU3OTc0NDQsLTE5ODIwNzA4MjBdfQ==
 -->
