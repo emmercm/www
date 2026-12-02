@@ -26,6 +26,7 @@ Some example reasons why you might want to route a failing message to a DLQ are:
 
 - The message payload exceeds the allowed limit. You may want to or need to raise the limit.
 - The message payload cannot be deserialized. You may have an issue with your deserialization code.
+- The message exceeds its TTL. You may need to manually determine if it is safe to redrive the message.
 - The message has been retried its maximum number of times. There may have been a transient issue with a downstream system.
 
 Because messages in a DLQ require analysis, it is best to keep messages that are invalid (and will remain so forever) out of the DLQ. Some example scenarios:
@@ -155,10 +156,10 @@ Other event streaming systems such as [Apache Pulsar](https://pulsar.apache.org/
 - Confluent: [What is Kafka Dead Letter Queue?](https://www.confluent.io/learn/kafka-dead-letter-queue/#why-use-a-kafka-dead-letter-queue)
 - Microsoft Azure: [Overview of Service Bus dead-letter queues](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-dead-letter-queues#the-dead-letter-queue)
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbMzczMDg4MTQwLC0xMTQ4NjE3MzUzLDEyMz
-c2NjEyMDIsLTE1NDAwMDk2NTYsLTgxOTA3NDI0Myw5Mjg1Mjc4
-ODUsNDExODg5NDQsLTMwMTA5NTEwMCwtNDUwMzY3ODgxLC0xOD
-EzMjcxMjIxLDExMTMwODg1NTIsLTk2NTgwOTQ3NiwtMTM2OTk5
-NzA3MiwtMjEzNTY1MTY5NCw0NzU3OTc0NDQsLTE5ODIwNzA4Mj
-BdfQ==
+eyJoaXN0b3J5IjpbMjExMjY3MzkwMiwzNzMwODgxNDAsLTExND
+g2MTczNTMsMTIzNzY2MTIwMiwtMTU0MDAwOTY1NiwtODE5MDc0
+MjQzLDkyODUyNzg4NSw0MTE4ODk0NCwtMzAxMDk1MTAwLC00NT
+AzNjc4ODEsLTE4MTMyNzEyMjEsMTExMzA4ODU1MiwtOTY1ODA5
+NDc2LC0xMzY5OTk3MDcyLC0yMTM1NjUxNjk0LDQ3NTc5NzQ0NC
+wtMTk4MjA3MDgyMF19
 -->
