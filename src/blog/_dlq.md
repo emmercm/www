@@ -27,17 +27,13 @@ Some example reasons why you might want to route a failing message to a DLQ are:
 
 - The message payload exceeds the allowed limit. You may want to or need to raise the limit.
 - The message payload cannot be deserialized. You may have an issue with your deserialization code.
-- The message contains illegal values or requests an illegal operation. You may need
 - The message has been retried its maximum number of times. There may have been a transient issue with a downstream system.
 
-Because messages in a DLQ require analysis, it is best to keep messages that are invalid and will remain so forever out of the DLQ. Some example reasons:
+Because messages in a DLQ require analysis, it is best to keep messages that are invalid (and will remain so forever) out of the DLQ. Some example scenarios:
 
-- The message payload exceeds the allowed limit.
-- The message payload cannot be deserialized or has the wrong schema.
 - The message contains stale data or a stale request.
 - The message contains illegal values or requests an illegal operation.
 - The message has been tampered with (using [HMAC](https://www.rfc-editor.org/info/rfc2104/) or similar for validation).
-- The message has been retried its maximum number of times.
 
 Some reasons 
 
@@ -89,7 +85,7 @@ Note that there is only one consumer here. If you need multiple consumers to eac
 - Confluent: [What is Kafka Dead Letter Queue?](https://www.confluent.io/learn/kafka-dead-letter-queue/#why-use-a-kafka-dead-letter-queue)
 - Microsoft Azure: [Overview of Service Bus dead-letter queues](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-dead-letter-queues#the-dead-letter-queue)
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbLTMxMTg1MDcxMCwtMTgxMzI3MTIyMSwxMT
+eyJoaXN0b3J5IjpbLTI3NjExMDkwOCwtMTgxMzI3MTIyMSwxMT
 EzMDg4NTUyLC05NjU4MDk0NzYsLTEzNjk5OTcwNzIsLTIxMzU2
 NTE2OTQsNDc1Nzk3NDQ0LC0xOTgyMDcwODIwXX0=
 -->
