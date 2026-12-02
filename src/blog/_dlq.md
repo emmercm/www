@@ -16,7 +16,7 @@ The U.S. Smithsonian National Postal Museum as more information about [dead lett
 
 Postal mail is often used as an analogy for [message queueing](https://en.wikipedia.org/wiki/Message_queue) in computer science. A sender or producer places a message into a queue, and then a receiver or consumer takes it and processes it.
 
-When the message queue fails to deliver the message, or when the consumer repeatably fails to process it, some message queues offer the ability to automatically move the failing message to a dead letter queue (DLQ). For otherDoing this keeps the message from being consumed again, preventing wasted consumer effort, decreasing the latency to process other messages.
+When the message queue fails to deliver the message, or when the consumer repeatably fails to process it, some message queues offer the ability to automatically move the failing message to a dead letter queue (DLQ). For other message queues, Doing this keeps the message from being consumed again, preventing wasted consumer effort, decreasing the latency to process other messages.
 
 DLQs temporarily hold failing messages until they can be manually analyzed. Some messages may be entirely invalid and can be discarded, but others may require a consumer code change before the messages can be "redriven" back to the main queue.
 
@@ -160,7 +160,7 @@ Other event streaming systems such as [Apache Pulsar](https://pulsar.apache.org/
 - Confluent: [What is Kafka Dead Letter Queue?](https://www.confluent.io/learn/kafka-dead-letter-queue/#why-use-a-kafka-dead-letter-queue)
 - Microsoft Azure: [Overview of Service Bus dead-letter queues](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-dead-letter-queues#the-dead-letter-queue)
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbMTk1ODk1OTI5OSwtMTQ1MTE0MTgwMCwxNj
+eyJoaXN0b3J5IjpbMTMyMzA2OTMwMCwtMTQ1MTE0MTgwMCwxNj
 I3NzUwMjQxLDU3Mzg4MDg2NSwzNzMwODgxNDAsLTExNDg2MTcz
 NTMsMTIzNzY2MTIwMiwtMTU0MDAwOTY1NiwtODE5MDc0MjQzLD
 kyODUyNzg4NSw0MTE4ODk0NCwtMzAxMDk1MTAwLC00NTAzNjc4
