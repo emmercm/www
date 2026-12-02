@@ -23,12 +23,14 @@ When the message queue fails to deliver the message, or when the consumer repeat
 
 There are two types of messages that might fail processing: messages that are invalid and will remain so forever, and messages that may one day be valid. DLQs work best when they only contain messages that may one day be valid.
 
-Some example reasons why you would want to route a failing message to a DLQ:
+Some example reasons why you might want to route a failing message to a DLQ are:
 
-- The message payload exceeds the allowed limit. You may want or need to raise the limit.
+- The message payload exceeds the allowed limit. You may want to or need to raise the limit.
 - The message payload cannot be deserialized. You may have an issue with your deserialization code.
-- The message contains illegal values or requests an illegal operation.
-- The message has been retried its maximum number of times. There may have been 
+- The message contains illegal values or requests an illegal operation. You may need
+- The message has been retried its maximum number of times. There may have been a transient issue with a downstream system.
+
+Messages in DLQ
 
 DLQs work best when they only contain legal messages that
 
@@ -91,7 +93,7 @@ Note that there is only one consumer here. If you need multiple consumers to eac
 - Confluent: [What is Kafka Dead Letter Queue?](https://www.confluent.io/learn/kafka-dead-letter-queue/#why-use-a-kafka-dead-letter-queue)
 - Microsoft Azure: [Overview of Service Bus dead-letter queues](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-dead-letter-queues#the-dead-letter-queue)
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbMzQ0MTgyMTk3LC0xODEzMjcxMjIxLDExMT
-MwODg1NTIsLTk2NTgwOTQ3NiwtMTM2OTk5NzA3MiwtMjEzNTY1
-MTY5NCw0NzU3OTc0NDQsLTE5ODIwNzA4MjBdfQ==
+eyJoaXN0b3J5IjpbMTMwNDU1MDk4NiwtMTgxMzI3MTIyMSwxMT
+EzMDg4NTUyLC05NjU4MDk0NzYsLTEzNjk5OTcwNzIsLTIxMzU2
+NTE2OTQsNDc1Nzk3NDQ0LC0xOTgyMDcwODIwXX0=
 -->
