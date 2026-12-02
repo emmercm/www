@@ -82,7 +82,7 @@ Note that there is only one consumer here. If you need multiple consumers to eac
 
 ## Example: Apache Kafka (by hand)
 
-[Kafka](https://kafka.apache.org/) does not have a native concept of a DLQ. Instead, consumers have to implement DLQ logic themselves, routing to retry or DLQ topics as appropriate.
+[Apache Kafka](https://kafka.apache.org/) does not have a native concept of a DLQ. Instead, consumers have to implement DLQ logic themselves, routing to retry or DLQ topics when appropriate.
 
 If you have to maintain strict ordering of messages, then you can't use a retry queue, which means Kafka can't track the retry count. Further, you will need to be mindful of poison messages (above) blocking entire partitions.
 
@@ -148,9 +148,9 @@ Other event streaming systems such as [Apache Pulsar](https://pulsar.apache.org/
 - Confluent: [What is Kafka Dead Letter Queue?](https://www.confluent.io/learn/kafka-dead-letter-queue/#why-use-a-kafka-dead-letter-queue)
 - Microsoft Azure: [Overview of Service Bus dead-letter queues](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-dead-letter-queues#the-dead-letter-queue)
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbMTIzNzY2MTIwMiwtMTU0MDAwOTY1NiwtOD
-E5MDc0MjQzLDkyODUyNzg4NSw0MTE4ODk0NCwtMzAxMDk1MTAw
-LC00NTAzNjc4ODEsLTE4MTMyNzEyMjEsMTExMzA4ODU1MiwtOT
-Y1ODA5NDc2LC0xMzY5OTk3MDcyLC0yMTM1NjUxNjk0LDQ3NTc5
-NzQ0NCwtMTk4MjA3MDgyMF19
+eyJoaXN0b3J5IjpbLTcxNjQxMDgyLDEyMzc2NjEyMDIsLTE1ND
+AwMDk2NTYsLTgxOTA3NDI0Myw5Mjg1Mjc4ODUsNDExODg5NDQs
+LTMwMTA5NTEwMCwtNDUwMzY3ODgxLC0xODEzMjcxMjIxLDExMT
+MwODg1NTIsLTk2NTgwOTQ3NiwtMTM2OTk5NzA3MiwtMjEzNTY1
+MTY5NCw0NzU3OTc0NDQsLTE5ODIwNzA4MjBdfQ==
 -->
