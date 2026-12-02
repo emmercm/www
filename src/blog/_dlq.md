@@ -16,9 +16,9 @@ The U.S. Smithsonian National Postal Museum as more information about [dead lett
 
 Postal mail is often used as an analogy for [message queueing](https://en.wikipedia.org/wiki/Message_queue) in computer science. A sender or producer places a message into a queue, and then a receiver or consumer takes it and processes it. ("Durable" message queues allow for a long time between production and consumption, typically increasing reliability.)
 
-When the message queue fails to deliver the message, or when the consumer repeatably fails to process it, some message queues offer the ability to automatically move the erroneous message to a dead letter queue (DLQ). Doing this keeps the message from being consumed again, preventing wasted consumer effort, decreasing the latency to process other messages.
+When the message queue fails to deliver the message, or when the consumer repeatably fails to process it, some message queues offer the ability to automatically move the failing message to a dead letter queue (DLQ). Doing this keeps the message from being consumed again, preventing wasted consumer effort, decreasing the latency to process other messages.
 
-DLQs should temporarily hold failing messages until they can be analyzed. Some messages may be entirely invalid and can be discarded, but others may require a consumer code change before the messages can be "redriven" back to the main queue.
+DLQs temporarily hold failing messages until they can be analyzed. Some messages may be entirely invalid and can be discarded, but others may require a consumer code change before the messages can be "redriven" back to the main queue.
 
 Some example reasons why you might want to route a failing message to a DLQ are:
 
@@ -78,7 +78,7 @@ Note that there is only one consumer here. If you need multiple consumers to eac
 - Confluent: [What is Kafka Dead Letter Queue?](https://www.confluent.io/learn/kafka-dead-letter-queue/#why-use-a-kafka-dead-letter-queue)
 - Microsoft Azure: [Overview of Service Bus dead-letter queues](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-dead-letter-queues#the-dead-letter-queue)
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbMTQwNTcyMzI4MCwtMTgxMzI3MTIyMSwxMT
+eyJoaXN0b3J5IjpbLTQ1MDM2Nzg4MSwtMTgxMzI3MTIyMSwxMT
 EzMDg4NTUyLC05NjU4MDk0NzYsLTEzNjk5OTcwNzIsLTIxMzU2
 NTE2OTQsNDc1Nzk3NDQ0LC0xOTgyMDcwODIwXX0=
 -->
