@@ -35,7 +35,7 @@ Because messages in a DLQ require analysis, it is best to keep messages that are
 - The message contains illegal values or requests an illegal operation.
 - The message has been tampered with (using [HMAC](https://www.rfc-editor.org/info/rfc2104/) or similar for validation).
 
-DLQ queue depth or size should be monitored, alerting the on-call engineer when messages enter it. Depending on the importance of the queue, you may not need to alert the engineer overnight.
+DLQ queue depth and/or oldest message age should be monitored, alerting the on-call engineer when messages enter it. Depending on the importance of the queue, you may not need to alert the engineer overnight.
 
 <!-- TODO: retry forever -->
 
@@ -149,7 +149,7 @@ Other event streaming systems such as [Apache Pulsar](https://pulsar.apache.org/
 ## Summary
 
 - DLQs temporarily hold messages that need to be manually analyzed.
-- DLQs should be monitored for queue depth or size, alerting an on-call engineer.
+- DLQs should be monitored for queue depth and/or oldest message age, alerting an on-call engineer.
 - DLQs should never contain entirely invalid messages; those should be discarded instead.
 - Messages in a DLQ might need to be "redriven" to the primary queue after a code change, if safe.
 
@@ -160,10 +160,10 @@ Other event streaming systems such as [Apache Pulsar](https://pulsar.apache.org/
 - Confluent: [What is Kafka Dead Letter Queue?](https://www.confluent.io/learn/kafka-dead-letter-queue/#why-use-a-kafka-dead-letter-queue)
 - Microsoft Azure: [Overview of Service Bus dead-letter queues](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-dead-letter-queues#the-dead-letter-queue)
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbNTczODgwODY1LDM3MzA4ODE0MCwtMTE0OD
-YxNzM1MywxMjM3NjYxMjAyLC0xNTQwMDA5NjU2LC04MTkwNzQy
-NDMsOTI4NTI3ODg1LDQxMTg4OTQ0LC0zMDEwOTUxMDAsLTQ1MD
-M2Nzg4MSwtMTgxMzI3MTIyMSwxMTEzMDg4NTUyLC05NjU4MDk0
-NzYsLTEzNjk5OTcwNzIsLTIxMzU2NTE2OTQsNDc1Nzk3NDQ0LC
-0xOTgyMDcwODIwXX0=
+eyJoaXN0b3J5IjpbMTYyNzc1MDI0MSw1NzM4ODA4NjUsMzczMD
+g4MTQwLC0xMTQ4NjE3MzUzLDEyMzc2NjEyMDIsLTE1NDAwMDk2
+NTYsLTgxOTA3NDI0Myw5Mjg1Mjc4ODUsNDExODg5NDQsLTMwMT
+A5NTEwMCwtNDUwMzY3ODgxLC0xODEzMjcxMjIxLDExMTMwODg1
+NTIsLTk2NTgwOTQ3NiwtMTM2OTk5NzA3MiwtMjEzNTY1MTY5NC
+w0NzU3OTc0NDQsLTE5ODIwNzA4MjBdfQ==
 -->
