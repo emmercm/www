@@ -81,6 +81,10 @@ sequenceDiagram
 
 Note that there is only one consumer here. If you need multiple consumers to each have their own copy of messages, then you will need to use [Amazon SNS with multiple SQS queues](https://docs.aws.amazon.com/sns/latest/dg/sns-sqs-as-subscriber.html).
 
+## Example: RabbitMQ
+
+TODO?
+
 ## Example: Apache Kafka (by hand)
 
 [Apache Kafka](https://kafka.apache.org/) does not have a native concept of a DLQ. Instead, consumers have to implement DLQ logic themselves, routing to retry or DLQ topics when appropriate.
@@ -156,10 +160,10 @@ Other event streaming systems such as [Apache Pulsar](https://pulsar.apache.org/
 - Confluent: [What is Kafka Dead Letter Queue?](https://www.confluent.io/learn/kafka-dead-letter-queue/#why-use-a-kafka-dead-letter-queue)
 - Microsoft Azure: [Overview of Service Bus dead-letter queues](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-dead-letter-queues#the-dead-letter-queue)
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbMjExMjY3MzkwMiwzNzMwODgxNDAsLTExND
-g2MTczNTMsMTIzNzY2MTIwMiwtMTU0MDAwOTY1NiwtODE5MDc0
-MjQzLDkyODUyNzg4NSw0MTE4ODk0NCwtMzAxMDk1MTAwLC00NT
-AzNjc4ODEsLTE4MTMyNzEyMjEsMTExMzA4ODU1MiwtOTY1ODA5
-NDc2LC0xMzY5OTk3MDcyLC0yMTM1NjUxNjk0LDQ3NTc5NzQ0NC
-wtMTk4MjA3MDgyMF19
+eyJoaXN0b3J5IjpbNTczODgwODY1LDM3MzA4ODE0MCwtMTE0OD
+YxNzM1MywxMjM3NjYxMjAyLC0xNTQwMDA5NjU2LC04MTkwNzQy
+NDMsOTI4NTI3ODg1LDQxMTg4OTQ0LC0zMDEwOTUxMDAsLTQ1MD
+M2Nzg4MSwtMTgxMzI3MTIyMSwxMTEzMDg4NTUyLC05NjU4MDk0
+NzYsLTEzNjk5OTcwNzIsLTIxMzU2NTE2OTQsNDc1Nzk3NDQ0LC
+0xOTgyMDcwODIwXX0=
 -->
