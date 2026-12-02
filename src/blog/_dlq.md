@@ -47,11 +47,11 @@ DLQ queue depth and/or oldest message age should be monitored, alerting an on-ca
 
 For message queues that preserve ordering, an unprocessable message at the head of the queue may block all other messages from being processed. These are called a "[poison message](https://en.wikipedia.org/wiki/Poison_message)" or "poison pill."
 
-For entirely invalid messages, you will want to discard them so they don't block everything else. For other messages, you can only use a DLQ if you're willing to let those messages process out of order.
+For entirely invalid messages, you will want to discard them so they don't block everything else. For other, possibly-valid messages, you can only use a DLQ if you're willing to let those messages process out of order.
 
 ## Example: Amazon SQS
 
-With a DLQ enabled, [Amazon SQS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html) will move messages that reach the visibility timeout a configured number of times to the DLQ. SQS DLQs are the same as any other SQS queue, so you can inspect their messages in the web console, consume them programmatically, and they adhere to the DLQ's retention period.
+With a DLQ enabled, [Amazon SQS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html) will move messages that reach the visibility timeout a configured number of times to the DLQ. SQS DLQs are the same as any other SQS queue, so you can inspect their messages in the web console, consume them programmatically (though you shouldn't), and they adhere to the DLQ's retention period.
 
 Here is an example where a message is retried only once before being DLQed:
 
@@ -164,11 +164,11 @@ Other event streaming systems such as [Apache Pulsar](https://pulsar.apache.org/
 - Confluent: [What is Kafka Dead Letter Queue?](https://www.confluent.io/learn/kafka-dead-letter-queue/#why-use-a-kafka-dead-letter-queue)
 - Microsoft Azure: [Overview of Service Bus dead-letter queues](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-dead-letter-queues#the-dead-letter-queue)
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbMTQ4MjUxMTU4NSwxNjUxMTc0MTc0LC0xND
-UxMTQxODAwLDE2Mjc3NTAyNDEsNTczODgwODY1LDM3MzA4ODE0
-MCwtMTE0ODYxNzM1MywxMjM3NjYxMjAyLC0xNTQwMDA5NjU2LC
-04MTkwNzQyNDMsOTI4NTI3ODg1LDQxMTg4OTQ0LC0zMDEwOTUx
-MDAsLTQ1MDM2Nzg4MSwtMTgxMzI3MTIyMSwxMTEzMDg4NTUyLC
-05NjU4MDk0NzYsLTEzNjk5OTcwNzIsLTIxMzU2NTE2OTQsNDc1
-Nzk3NDQ0XX0=
+eyJoaXN0b3J5IjpbOTI3Mzg4NzQwLDE0ODI1MTE1ODUsMTY1MT
+E3NDE3NCwtMTQ1MTE0MTgwMCwxNjI3NzUwMjQxLDU3Mzg4MDg2
+NSwzNzMwODgxNDAsLTExNDg2MTczNTMsMTIzNzY2MTIwMiwtMT
+U0MDAwOTY1NiwtODE5MDc0MjQzLDkyODUyNzg4NSw0MTE4ODk0
+NCwtMzAxMDk1MTAwLC00NTAzNjc4ODEsLTE4MTMyNzEyMjEsMT
+ExMzA4ODU1MiwtOTY1ODA5NDc2LC0xMzY5OTk3MDcyLC0yMTM1
+NjUxNjk0XX0=
 -->
