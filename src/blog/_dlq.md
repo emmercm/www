@@ -93,6 +93,8 @@ TODO?
 
 [Apache Kafka](https://kafka.apache.org/) does not have a native concept of a DLQ. Instead, consumers have to implement DLQ logic themselves, routing to retry or DLQ topics when appropriate.
 
+Kafka does not track the attempt or retry count of each message, retries are typically handled by the consumer not acknowledging the failed message. Because the 
+
 If you have to maintain strict ordering of messages, then you can't use a retry queue, which means Kafka can't track the retry count. Further, you will need to be mindful of poison messages (above) blocking entire partitions.
 
 Here is an example where a message is retried only once before being DLQed:
@@ -164,7 +166,7 @@ Other event streaming systems such as [Apache Pulsar](https://pulsar.apache.org/
 - Confluent: [What is Kafka Dead Letter Queue?](https://www.confluent.io/learn/kafka-dead-letter-queue/#why-use-a-kafka-dead-letter-queue)
 - Microsoft Azure: [Overview of Service Bus dead-letter queues](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-dead-letter-queues#the-dead-letter-queue)
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbOTI3Mzg4NzQwLDE0ODI1MTE1ODUsMTY1MT
+eyJoaXN0b3J5IjpbMzI2NTk3NzIzLDE0ODI1MTE1ODUsMTY1MT
 E3NDE3NCwtMTQ1MTE0MTgwMCwxNjI3NzUwMjQxLDU3Mzg4MDg2
 NSwzNzMwODgxNDAsLTExNDg2MTczNTMsMTIzNzY2MTIwMiwtMT
 U0MDAwOTY1NiwtODE5MDc0MjQzLDkyODUyNzg4NSw0MTE4ODk0
