@@ -21,6 +21,8 @@ Postal mail is often used as an analogy for [message queueing](https://en.wikipe
 
 When the message queue fails to deliver the message, or when the consumer repeatably fails to process it, some message queues offer the ability to automatically move the erroneous message to a dead letter queue (DLQ). Doing this keeps the message from being consumed again, preventing wasted consumer effort, decreasing the latency to process other messages.
 
+DLQs should temporarily hold failing messages until they can be analyzed.
+
 There are two types of messages that might fail processing: messages that are invalid and will remain so forever, and messages that may one day be valid. DLQs work best when they only contain messages that may one day be valid.
 
 Some example reasons why you might want to route a failing message to a DLQ are:
@@ -95,7 +97,7 @@ Note that there is only one consumer here. If you need multiple consumers to eac
 - Confluent: [What is Kafka Dead Letter Queue?](https://www.confluent.io/learn/kafka-dead-letter-queue/#why-use-a-kafka-dead-letter-queue)
 - Microsoft Azure: [Overview of Service Bus dead-letter queues](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-dead-letter-queues#the-dead-letter-queue)
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbMTcxOTA3ODkxNCwtMTgxMzI3MTIyMSwxMT
-EzMDg4NTUyLC05NjU4MDk0NzYsLTEzNjk5OTcwNzIsLTIxMzU2
-NTE2OTQsNDc1Nzk3NDQ0LC0xOTgyMDcwODIwXX0=
+eyJoaXN0b3J5IjpbNjM5MzYwOTQzLC0xODEzMjcxMjIxLDExMT
+MwODg1NTIsLTk2NTgwOTQ3NiwtMTM2OTk5NzA3MiwtMjEzNTY1
+MTY5NCw0NzU3OTc0NDQsLTE5ODIwNzA4MjBdfQ==
 -->
