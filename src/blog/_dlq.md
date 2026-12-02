@@ -34,6 +34,8 @@ Because messages in a DLQ require analysis, it is best to keep messages that are
 - The message contains illegal values or requests an illegal operation.
 - The message has been tampered with (using [HMAC](https://www.rfc-editor.org/info/rfc2104/) or similar for validation).
 
+DLQ queue depth should be monitored, alerting the on-call engineer when m
+
 <!-- TODO: retry forever -->
 
 ## Poison messages
@@ -83,8 +85,8 @@ Note that there is only one consumer here. If you need multiple consumers to eac
 - Confluent: [What is Kafka Dead Letter Queue?](https://www.confluent.io/learn/kafka-dead-letter-queue/#why-use-a-kafka-dead-letter-queue)
 - Microsoft Azure: [Overview of Service Bus dead-letter queues](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-dead-letter-queues#the-dead-letter-queue)
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbLTEyODUzMDAxMTksLTQ1MDM2Nzg4MSwtMT
-gxMzI3MTIyMSwxMTEzMDg4NTUyLC05NjU4MDk0NzYsLTEzNjk5
-OTcwNzIsLTIxMzU2NTE2OTQsNDc1Nzk3NDQ0LC0xOTgyMDcwOD
-IwXX0=
+eyJoaXN0b3J5IjpbLTE1ODc4MDU1MiwtNDUwMzY3ODgxLC0xOD
+EzMjcxMjIxLDExMTMwODg1NTIsLTk2NTgwOTQ3NiwtMTM2OTk5
+NzA3MiwtMjEzNTY1MTY5NCw0NzU3OTc0NDQsLTE5ODIwNzA4Mj
+BdfQ==
 -->
