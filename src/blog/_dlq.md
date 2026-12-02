@@ -101,6 +101,38 @@ sequenceDiagram
     Consumer->>DLQ: Publish message
 ```
 
+If you don't have to maintain strict ordering of messages, then you can use a retry queue, where the 
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant Producer
+    participant Topic@{type: "queue"}
+    participant Consumer
+    participant Retry@{type: "queue"} as Retry Topic
+    participant DLQ@{type: "queue"} as DLQ Topic
+
+    Producer->>Topic: Publish record
+
+    par Consume from the primary topic
+        Consumer->>+Topic: Polls for records
+        Topic-->>Consumer: Consumes record
+        Consumer->>Consumer: Fails to process
+        Consumer->>Retry: Publish message<br>(with retry count)
+        Consumer->>Topic: Commit offset
+        Deactivate Topic
+    end
+
+    par Consume from the retry topic
+        Consumer->>+Retry: Polls for records
+        Retry-->>Consumer: Consumes record
+        Consumer->>Consumer: Fails to process
+        Consumer->>DLQ: Publish message
+        Consumer->>Retry: Commit offset
+        deactivate Retry
+    end
+``
+
 Other event streaming systems such as Apache Pulsar can also use this methodology.
 
 ## Additional reading
@@ -110,8 +142,9 @@ Other event streaming systems such as Apache Pulsar can also use this methodolog
 - Confluent: [What is Kafka Dead Letter Queue?](https://www.confluent.io/learn/kafka-dead-letter-queue/#why-use-a-kafka-dead-letter-queue)
 - Microsoft Azure: [Overview of Service Bus dead-letter queues](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-dead-letter-queues#the-dead-letter-queue)
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbLTgxOTA3NDI0Myw5Mjg1Mjc4ODUsNDExOD
-g5NDQsLTMwMTA5NTEwMCwtNDUwMzY3ODgxLC0xODEzMjcxMjIx
-LDExMTMwODg1NTIsLTk2NTgwOTQ3NiwtMTM2OTk5NzA3MiwtMj
-EzNTY1MTY5NCw0NzU3OTc0NDQsLTE5ODIwNzA4MjBdfQ==
+eyJoaXN0b3J5IjpbMjA3ODA1MTcyNSwtODE5MDc0MjQzLDkyOD
+UyNzg4NSw0MTE4ODk0NCwtMzAxMDk1MTAwLC00NTAzNjc4ODEs
+LTE4MTMyNzEyMjEsMTExMzA4ODU1MiwtOTY1ODA5NDc2LC0xMz
+Y5OTk3MDcyLC0yMTM1NjUxNjk0LDQ3NTc5NzQ0NCwtMTk4MjA3
+MDgyMF19
 -->
