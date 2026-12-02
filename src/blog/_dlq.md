@@ -6,9 +6,6 @@ title: What is a Dead Letter Queue?
 
 Where invalid or unprocessable messages go to be analyzed by hand.
 
-TODO:
-- Poison messages
-
 ## History
 
 The term "dead letter" comes from postal systems where [dead letter mail](https://en.wikipedia.org/wiki/Dead_letter_mail) is mail that both cannot be delivered to the addressee and cannot be returned to the sender. Undeliverable mail is invalid in some way: it doesn't follow postal regulations, has an incomplete address, or some other reason.
@@ -17,7 +14,7 @@ The U.S. Smithsonian National Postal Museum as more information about [dead lett
 
 ## Message queues
 
-Postal mail is often used as an analogy for [message queueing](https://en.wikipedia.org/wiki/Message_queue). A sender or producer places a message into queue, and then a receiver or consumer takes it and processes it. "Durable" message queues allow for a long time between production and consumption, typically increasing reliability.
+Postal mail is often used as an analogy for [message queueing](https://en.wikipedia.org/wiki/Message_queue) in computer science. A sender or producer places a message into a queue, and then a receiver or consumer takes it and processes it. ("Durable" message queues allow for a long time between production and consumption, typically increasing reliability.)
 
 When the message queue fails to deliver the message, or when the consumer repeatably fails to process it, some message queues offer the ability to automatically move the erroneous message to a dead letter queue (DLQ). Doing this keeps the message from being consumed again, preventing wasted consumer effort, decreasing the latency to process other messages.
 
@@ -34,10 +31,6 @@ Because messages in a DLQ require analysis, it is best to keep messages that are
 - The message contains stale data or a stale request.
 - The message contains illegal values or requests an illegal operation.
 - The message has been tampered with (using [HMAC](https://www.rfc-editor.org/info/rfc2104/) or similar for validation).
-
-Some reasons 
-
-Many of those failure reasons won't change over time: an invalid or out-of-order message will remain so forever. Other than exhausting retries because of a transient issue, the other failure reasons probably require a code change before the message can be processed.
 
 ## Poison messages
 
@@ -85,7 +78,7 @@ Note that there is only one consumer here. If you need multiple consumers to eac
 - Confluent: [What is Kafka Dead Letter Queue?](https://www.confluent.io/learn/kafka-dead-letter-queue/#why-use-a-kafka-dead-letter-queue)
 - Microsoft Azure: [Overview of Service Bus dead-letter queues](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-dead-letter-queues#the-dead-letter-queue)
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbLTI3NjExMDkwOCwtMTgxMzI3MTIyMSwxMT
+eyJoaXN0b3J5IjpbMTQwNTcyMzI4MCwtMTgxMzI3MTIyMSwxMT
 EzMDg4NTUyLC05NjU4MDk0NzYsLTEzNjk5OTcwNzIsLTIxMzU2
 NTE2OTQsNDc1Nzk3NDQ0LC0xOTgyMDcwODIwXX0=
 -->
