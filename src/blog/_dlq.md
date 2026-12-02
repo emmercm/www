@@ -36,8 +36,7 @@ Because messages in a DLQ require analysis, it is best to keep messages that are
 
 ## Poison messages
 
-Using a DLQ
-For message queues that preserve ordering, an unprocessable message at the head of the queue may block
+For message queues that preserve ordering, an unprocessable message at the head of the queue may block all other messages from being processed. These are called a "[poison message](https://en.wikipedia.org/wiki/Poison_message)" or "poison pill."
 
 ## Example: Amazon SQS
 
@@ -80,7 +79,7 @@ Note that there is only one consumer here. If you need multiple consumers to eac
 - Confluent: [What is Kafka Dead Letter Queue?](https://www.confluent.io/learn/kafka-dead-letter-queue/#why-use-a-kafka-dead-letter-queue)
 - Microsoft Azure: [Overview of Service Bus dead-letter queues](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-dead-letter-queues#the-dead-letter-queue)
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbODQzMDA3Mzc4LC00NTAzNjc4ODEsLTE4MT
+eyJoaXN0b3J5IjpbNDcwOTAzOTE2LC00NTAzNjc4ODEsLTE4MT
 MyNzEyMjEsMTExMzA4ODU1MiwtOTY1ODA5NDc2LC0xMzY5OTk3
 MDcyLC0yMTM1NjUxNjk0LDQ3NTc5NzQ0NCwtMTk4MjA3MDgyMF
 19
