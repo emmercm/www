@@ -34,7 +34,7 @@ Because messages in a DLQ require analysis, it is best to keep messages that are
 - The message contains illegal values or requests an illegal operation.
 - The message has been tampered with (using [HMAC](https://www.rfc-editor.org/info/rfc2104/) or similar for validation).
 
-DLQ queue depth should be monitored, alerting the on-call engineer when messages enter it. Depending on the importance of the queue, you may not need to alert the engineer overnight.
+DLQ queue depth or size should be monitored, alerting the on-call engineer when messages enter it. Depending on the importance of the queue, you may not need to alert the engineer overnight.
 
 <!-- TODO: retry forever -->
 
@@ -144,7 +144,7 @@ Other event streaming systems such as [Apache Pulsar](https://pulsar.apache.org/
 ## Summary
 
 - DLQs temporarily hold messages that need to be manually analyzed.
-- DLQs should be m
+- DLQs should be monitored for queue depth or size, alerting an on-call engineer.
 - DLQs should never contain entirely invalid messages; those should be discarded instead.
 - Messages in a DLQ might need to be "redriven" to the primary queue after a code change, if safe.
 
@@ -155,10 +155,10 @@ Other event streaming systems such as [Apache Pulsar](https://pulsar.apache.org/
 - Confluent: [What is Kafka Dead Letter Queue?](https://www.confluent.io/learn/kafka-dead-letter-queue/#why-use-a-kafka-dead-letter-queue)
 - Microsoft Azure: [Overview of Service Bus dead-letter queues](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-dead-letter-queues#the-dead-letter-queue)
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbLTE2MDEzNzA4NTcsLTExNDg2MTczNTMsMT
-IzNzY2MTIwMiwtMTU0MDAwOTY1NiwtODE5MDc0MjQzLDkyODUy
-Nzg4NSw0MTE4ODk0NCwtMzAxMDk1MTAwLC00NTAzNjc4ODEsLT
-E4MTMyNzEyMjEsMTExMzA4ODU1MiwtOTY1ODA5NDc2LC0xMzY5
-OTk3MDcyLC0yMTM1NjUxNjk0LDQ3NTc5NzQ0NCwtMTk4MjA3MD
-gyMF19
+eyJoaXN0b3J5IjpbMzczMDg4MTQwLC0xMTQ4NjE3MzUzLDEyMz
+c2NjEyMDIsLTE1NDAwMDk2NTYsLTgxOTA3NDI0Myw5Mjg1Mjc4
+ODUsNDExODg5NDQsLTMwMTA5NTEwMCwtNDUwMzY3ODgxLC0xOD
+EzMjcxMjIxLDExMTMwODg1NTIsLTk2NTgwOTQ3NiwtMTM2OTk5
+NzA3MiwtMjEzNTY1MTY5NCw0NzU3OTc0NDQsLTE5ODIwNzA4Mj
+BdfQ==
 -->
