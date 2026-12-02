@@ -93,7 +93,7 @@ TODO?
 
 [Apache Kafka](https://kafka.apache.org/) does not have a native concept of a DLQ. Instead, consumers have to implement DLQ logic themselves, routing to retry or DLQ topics when appropriate.
 
-Kafka does not track the attempt or retry count of each message, retries are typically handled by the consumer not acknowledging the failed message. If you want to DLQ messages after a certain number of failed attempts, you will need to implement retry count tracking in consumers.
+Kafka does not track the attempt or retry count of each message, retries are typically handled by the consumer not acknowledging the failed message. If you want to DLQ messages after a certain number of failed attempts, you will need to implement retry count tracking in consumers. This can be done by wrapping the original payload in an envelope that tracks the count, or by setting a header on the Kafka record.
 
 If you have to maintain strict ordering of messages, then you can't use a retry queue, which means Kafka can't track the retry count. Further, you will need to be mindful of poison messages (above) blocking entire partitions.
 
@@ -166,11 +166,11 @@ Other event streaming systems such as [Apache Pulsar](https://pulsar.apache.org/
 - Confluent: [What is Kafka Dead Letter Queue?](https://www.confluent.io/learn/kafka-dead-letter-queue/#why-use-a-kafka-dead-letter-queue)
 - Microsoft Azure: [Overview of Service Bus dead-letter queues](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-dead-letter-queues#the-dead-letter-queue)
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbLTE4MjYxNjQ1NDcsMTQ4MjUxMTU4NSwxNj
-UxMTc0MTc0LC0xNDUxMTQxODAwLDE2Mjc3NTAyNDEsNTczODgw
-ODY1LDM3MzA4ODE0MCwtMTE0ODYxNzM1MywxMjM3NjYxMjAyLC
-0xNTQwMDA5NjU2LC04MTkwNzQyNDMsOTI4NTI3ODg1LDQxMTg4
-OTQ0LC0zMDEwOTUxMDAsLTQ1MDM2Nzg4MSwtMTgxMzI3MTIyMS
-wxMTEzMDg4NTUyLC05NjU4MDk0NzYsLTEzNjk5OTcwNzIsLTIx
-MzU2NTE2OTRdfQ==
+eyJoaXN0b3J5IjpbLTMxOTgwOTk3NywxNDgyNTExNTg1LDE2NT
+ExNzQxNzQsLTE0NTExNDE4MDAsMTYyNzc1MDI0MSw1NzM4ODA4
+NjUsMzczMDg4MTQwLC0xMTQ4NjE3MzUzLDEyMzc2NjEyMDIsLT
+E1NDAwMDk2NTYsLTgxOTA3NDI0Myw5Mjg1Mjc4ODUsNDExODg5
+NDQsLTMwMTA5NTEwMCwtNDUwMzY3ODgxLC0xODEzMjcxMjIxLD
+ExMTMwODg1NTIsLTk2NTgwOTQ3NiwtMTM2OTk5NzA3MiwtMjEz
+NTY1MTY5NF19
 -->
