@@ -23,14 +23,12 @@ Moving a failing message to the DLQ is important for a few reasons:
 - It prevents the message from being consumed, reducing wasted consumer effort and decreasing the latency to process other messages.
 - It alerts a human to a systemic problem that needs manual intervention.
 
-DLQs temporarily hold failing messages until they can be manually analyzed. Some messages may be entirely invalid and can be discarded or purged, but others may require a consumer code change before the messages can be moved back to the main queue.
-
-It generally does _not_ make sense to programmatically consume from a DLQ, i.e. treating it like a retry queue. Unlike retry queues, DLQs are for unprocessable messages that require manual intervention.
+DLQs temporarily hold failing messages until they can be manually analyzed. Some messages may be entirely invalid and can be discarded or purged, but others may require a consumer code change before the messages can be moved back to the main queue. It generally does _not_ make sense to programmatically consume from a DLQ, i.e. treating it like a retry queue. Unlike retry queues, DLQs are for unprocessable messages that require manual intervention.
 
 Some example reasons why you might want to route a failing message to a DLQ are:
 
 - The message payload exceeds the allowed limit. You may want to or need to raise the limit.
-- The message payload cannot be deserialized. You may have an issue with your deserialization code.
+- The message payload adheres to the correct schema but still cannot be deserialized. You may have an issue with your deserialization code.
 - The message exceeds its TTL. You may need to manually determine if it is safe to redrive the message.
 - The message has been retried its maximum number of times. There may have been a transient issue with a downstream system.
 
@@ -165,11 +163,11 @@ Other event streaming systems such as [Apache Pulsar](https://pulsar.apache.org/
 - Confluent: [What is Kafka Dead Letter Queue?](https://www.confluent.io/learn/kafka-dead-letter-queue/#why-use-a-kafka-dead-letter-queue)
 - Microsoft Azure: [Overview of Service Bus dead-letter queues](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-dead-letter-queues#the-dead-letter-queue)
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbLTM5NjcwMjM1MCwxNjUxMTc0MTc0LC0xND
-UxMTQxODAwLDE2Mjc3NTAyNDEsNTczODgwODY1LDM3MzA4ODE0
-MCwtMTE0ODYxNzM1MywxMjM3NjYxMjAyLC0xNTQwMDA5NjU2LC
-04MTkwNzQyNDMsOTI4NTI3ODg1LDQxMTg4OTQ0LC0zMDEwOTUx
-MDAsLTQ1MDM2Nzg4MSwtMTgxMzI3MTIyMSwxMTEzMDg4NTUyLC
-05NjU4MDk0NzYsLTEzNjk5OTcwNzIsLTIxMzU2NTE2OTQsNDc1
-Nzk3NDQ0XX0=
+eyJoaXN0b3J5IjpbNTk1MjU3MTA0LDE2NTExNzQxNzQsLTE0NT
+ExNDE4MDAsMTYyNzc1MDI0MSw1NzM4ODA4NjUsMzczMDg4MTQw
+LC0xMTQ4NjE3MzUzLDEyMzc2NjEyMDIsLTE1NDAwMDk2NTYsLT
+gxOTA3NDI0Myw5Mjg1Mjc4ODUsNDExODg5NDQsLTMwMTA5NTEw
+MCwtNDUwMzY3ODgxLC0xODEzMjcxMjIxLDExMTMwODg1NTIsLT
+k2NTgwOTQ3NiwtMTM2OTk5NzA3MiwtMjEzNTY1MTY5NCw0NzU3
+OTc0NDRdfQ==
 -->
