@@ -56,18 +56,18 @@ sequenceDiagram
     participant Consumer
     participant DLQ@{type: "queue"}
 
-    Producer->>Queue: Produces message
+    Producer->>Queue: SendMessage
 
-    activate Queue
+    Consumer->>+Queue: ReceiveMessage
     Queue->>Queue: Made temporarily invisible
-    Queue->>Consumer: Consumes message
+    Queue-->>Consumer: Message delivered
     Consumer->>Consumer: Fails to process
     Queue->>Queue: Visibility timeout
     deactivate Queue
 
-    activate Queue
+    Consumer->>+Queue: ReceiveMessage
     Queue->>Queue: Made temporarily invisible
-    Queue->>Consumer: Consumes message
+    Queue-->>Consumer: Message delivered
     Consumer->>Consumer: Fails to process
     Queue->>Queue: Visibility timeout
 
@@ -80,7 +80,7 @@ Note that there is only one consumer here. If you need multiple consumers to eac
 
 ## Example: Apache Kafka (by hand)
 
-Kafka does not have a native concept of a DLQ.
+Kafka does not have a native concept of a DLQ. Instead, consumers have to implement DLQ logic themselves, routing to retry or DLQ topics as appropriate.
 
 Other event streaming systems such as Apache Pulsar can also use this methodology.
 
@@ -91,8 +91,8 @@ Other event streaming systems such as Apache Pulsar can also use this methodolog
 - Confluent: [What is Kafka Dead Letter Queue?](https://www.confluent.io/learn/kafka-dead-letter-queue/#why-use-a-kafka-dead-letter-queue)
 - Microsoft Azure: [Overview of Service Bus dead-letter queues](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-dead-letter-queues#the-dead-letter-queue)
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbNDExODg5NDQsLTMwMTA5NTEwMCwtNDUwMz
-Y3ODgxLC0xODEzMjcxMjIxLDExMTMwODg1NTIsLTk2NTgwOTQ3
-NiwtMTM2OTk5NzA3MiwtMjEzNTY1MTY5NCw0NzU3OTc0NDQsLT
-E5ODIwNzA4MjBdfQ==
+eyJoaXN0b3J5IjpbOTI4NTI3ODg1LDQxMTg4OTQ0LC0zMDEwOT
+UxMDAsLTQ1MDM2Nzg4MSwtMTgxMzI3MTIyMSwxMTEzMDg4NTUy
+LC05NjU4MDk0NzYsLTEzNjk5OTcwNzIsLTIxMzU2NTE2OTQsND
+c1Nzk3NDQ0LC0xOTgyMDcwODIwXX0=
 -->
