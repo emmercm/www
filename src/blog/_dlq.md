@@ -78,7 +78,9 @@ sequenceDiagram
 
 Note that there is only one consumer here. If you need multiple consumers to each have their own copy of messages, then you will need to use [Amazon SNS with multiple SQS queues](https://docs.aws.amazon.com/sns/latest/dg/sns-sqs-as-subscriber.html).
 
-## Example: 
+## Example: Kafka by hand
+
+Kafka does not have a native concept of a DLQ.
 
 ## Additional reading
 
@@ -87,8 +89,8 @@ Note that there is only one consumer here. If you need multiple consumers to eac
 - Confluent: [What is Kafka Dead Letter Queue?](https://www.confluent.io/learn/kafka-dead-letter-queue/#why-use-a-kafka-dead-letter-queue)
 - Microsoft Azure: [Overview of Service Bus dead-letter queues](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-dead-letter-queues#the-dead-letter-queue)
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbMTY0ODQxODA5LC00NTAzNjc4ODEsLTE4MT
-MyNzEyMjEsMTExMzA4ODU1MiwtOTY1ODA5NDc2LC0xMzY5OTk3
-MDcyLC0yMTM1NjUxNjk0LDQ3NTc5NzQ0NCwtMTk4MjA3MDgyMF
-19
+eyJoaXN0b3J5IjpbLTMwMTA5NTEwMCwtNDUwMzY3ODgxLC0xOD
+EzMjcxMjIxLDExMTMwODg1NTIsLTk2NTgwOTQ3NiwtMTM2OTk5
+NzA3MiwtMjEzNTY1MTY5NCw0NzU3OTc0NDQsLTE5ODIwNzA4Mj
+BdfQ==
 -->
