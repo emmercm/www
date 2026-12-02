@@ -93,15 +93,18 @@ sequenceDiagram
     participant DLQ@{type: "queue"} as DLQ Topic
 
     Producer->>Topic: Publish record
-    Consumer->>Topic: Polls for records
+
+    Consumer->>+Topic: Polls for records
     Topic-->>Consumer: Consumes record
     loop Retry a fixed number of times
         Consumer->>Consumer: Fails to process
     end
     Consumer->>DLQ: Publish message
+    Consumer->>Topic: Commit offset
+    deactivate Topic
 ```
 
-If you don't have to maintain strict ordering of messages, then you can use a retry queue, where the 
+If you don't have to maintain strict ordering of messages, then you can use a retry queue, where the published records hold the current retry count.
 
 ```mermaid
 sequenceDiagram
@@ -131,7 +134,7 @@ sequenceDiagram
         Consumer->>Retry: Commit offset
         deactivate Retry
     end
-``
+```
 
 Other event streaming systems such as Apache Pulsar can also use this methodology.
 
@@ -142,7 +145,7 @@ Other event streaming systems such as Apache Pulsar can also use this methodolog
 - Confluent: [What is Kafka Dead Letter Queue?](https://www.confluent.io/learn/kafka-dead-letter-queue/#why-use-a-kafka-dead-letter-queue)
 - Microsoft Azure: [Overview of Service Bus dead-letter queues](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-dead-letter-queues#the-dead-letter-queue)
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbMjA3ODA1MTcyNSwtODE5MDc0MjQzLDkyOD
+eyJoaXN0b3J5IjpbMTY1MDA3OTcwOSwtODE5MDc0MjQzLDkyOD
 UyNzg4NSw0MTE4ODk0NCwtMzAxMDk1MTAwLC00NTAzNjc4ODEs
 LTE4MTMyNzEyMjEsMTExMzA4ODU1MiwtOTY1ODA5NDc2LC0xMz
 Y5OTk3MDcyLC0yMTM1NjUxNjk0LDQ3NTc5NzQ0NCwtMTk4MjA3
