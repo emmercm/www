@@ -48,6 +48,8 @@ For entirely invalid messages, you will want to discard them so they don't block
 
 With a DLQ enabled, [Amazon SQS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html) will move messages that reach the visibility timeout a configured number of times to the DLQ. SQS DLQs are the same as any other SQS queue, so you can inspect their messages in the web console, consume them programmatically, and they adhere to the DLQ's retention period.
 
+Here is an example where a message is retried only once before being DLQed:
+
 ```mermaid
 sequenceDiagram
     autonumber
@@ -82,7 +84,9 @@ Note that there is only one consumer here. If you need multiple consumers to eac
 
 [Kafka](https://kafka.apache.org/) does not have a native concept of a DLQ. Instead, consumers have to implement DLQ logic themselves, routing to retry or DLQ topics as appropriate.
 
-If you have to maintain strict ordering of messages, then you can't use a retry queue, which means Kafka can't track the retry count. Further, you will need to be mindful of poison messages blocking entire partitions.
+If you have to maintain strict ordering of messages, then you can't use a retry queue, which means Kafka can't track the retry count. Further, you will need to be mindful of poison messages (above) blocking entire partitions.
+
+Here is an example where a message is retried only once before being DLQed:
 
 ```mermaid
 sequenceDiagram
@@ -96,9 +100,8 @@ sequenceDiagram
 
     Consumer->>+Topic: Polls for records
     Topic-->>Consumer: Consumes record
-    loop Retry a fixed number of times
-        Consumer->>Consumer: Fails to process
-    end
+    Consumer->>Consumer: Fails to process
+    Consumer->>Consumer: Fails to process
     Consumer->>DLQ: Publish message
     Consumer->>Topic: Commit offset
     deactivate Topic
@@ -145,9 +148,9 @@ Other event streaming systems such as [Apache Pulsar](https://pulsar.apache.org/
 - Confluent: [What is Kafka Dead Letter Queue?](https://www.confluent.io/learn/kafka-dead-letter-queue/#why-use-a-kafka-dead-letter-queue)
 - Microsoft Azure: [Overview of Service Bus dead-letter queues](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-dead-letter-queues#the-dead-letter-queue)
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbLTE1NDAwMDk2NTYsLTgxOTA3NDI0Myw5Mj
-g1Mjc4ODUsNDExODg5NDQsLTMwMTA5NTEwMCwtNDUwMzY3ODgx
-LC0xODEzMjcxMjIxLDExMTMwODg1NTIsLTk2NTgwOTQ3NiwtMT
-M2OTk5NzA3MiwtMjEzNTY1MTY5NCw0NzU3OTc0NDQsLTE5ODIw
-NzA4MjBdfQ==
+eyJoaXN0b3J5IjpbMTIzNzY2MTIwMiwtMTU0MDAwOTY1NiwtOD
+E5MDc0MjQzLDkyODUyNzg4NSw0MTE4ODk0NCwtMzAxMDk1MTAw
+LC00NTAzNjc4ODEsLTE4MTMyNzEyMjEsMTExMzA4ODU1MiwtOT
+Y1ODA5NDc2LC0xMzY5OTk3MDcyLC0yMTM1NjUxNjk0LDQ3NTc5
+NzQ0NCwtMTk4MjA3MDgyMF19
 -->
