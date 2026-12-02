@@ -32,10 +32,12 @@ Because messages in a DLQ require analysis, it is best to keep messages that are
 - The message contains illegal values or requests an illegal operation.
 - The message has been tampered with (using [HMAC](https://www.rfc-editor.org/info/rfc2104/) or similar for validation).
 
+<!-- TODO: retry forever -->
+
 ## Poison messages
 
 Using a DLQ
-For message queues that preserve ordering, 
+For message queues that preserve ordering, an unprocessable message at the head of the queue may block
 
 ## Example: Amazon SQS
 
@@ -78,7 +80,8 @@ Note that there is only one consumer here. If you need multiple consumers to eac
 - Confluent: [What is Kafka Dead Letter Queue?](https://www.confluent.io/learn/kafka-dead-letter-queue/#why-use-a-kafka-dead-letter-queue)
 - Microsoft Azure: [Overview of Service Bus dead-letter queues](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-dead-letter-queues#the-dead-letter-queue)
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbLTQ1MDM2Nzg4MSwtMTgxMzI3MTIyMSwxMT
-EzMDg4NTUyLC05NjU4MDk0NzYsLTEzNjk5OTcwNzIsLTIxMzU2
-NTE2OTQsNDc1Nzk3NDQ0LC0xOTgyMDcwODIwXX0=
+eyJoaXN0b3J5IjpbODQzMDA3Mzc4LC00NTAzNjc4ODEsLTE4MT
+MyNzEyMjEsMTExMzA4ODU1MiwtOTY1ODA5NDc2LC0xMzY5OTk3
+MDcyLC0yMTM1NjUxNjk0LDQ3NTc5NzQ0NCwtMTk4MjA3MDgyMF
+19
 -->
