@@ -78,6 +78,8 @@ sequenceDiagram
 
 Note that there is only one consumer here. If you need multiple consumers to each have their own copy of messages, then you will need to use [Amazon SNS with multiple SQS queues](https://docs.aws.amazon.com/sns/latest/dg/sns-sqs-as-subscriber.html).
 
+## Example: 
+
 ## Additional reading
 
 - Enterprise Integration Patterns: [Dead Letter Channel](https://www.enterpriseintegrationpatterns.com/patterns/messaging/DeadLetterChannel.html)
@@ -85,8 +87,8 @@ Note that there is only one consumer here. If you need multiple consumers to eac
 - Confluent: [What is Kafka Dead Letter Queue?](https://www.confluent.io/learn/kafka-dead-letter-queue/#why-use-a-kafka-dead-letter-queue)
 - Microsoft Azure: [Overview of Service Bus dead-letter queues](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-dead-letter-queues#the-dead-letter-queue)
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbLTE2NjA3OTg4NTEsLTQ1MDM2Nzg4MSwtMT
-gxMzI3MTIyMSwxMTEzMDg4NTUyLC05NjU4MDk0NzYsLTEzNjk5
-OTcwNzIsLTIxMzU2NTE2OTQsNDc1Nzk3NDQ0LC0xOTgyMDcwOD
-IwXX0=
+eyJoaXN0b3J5IjpbMTY0ODQxODA5LC00NTAzNjc4ODEsLTE4MT
+MyNzEyMjEsMTExMzA4ODU1MiwtOTY1ODA5NDc2LC0xMzY5OTk3
+MDcyLC0yMTM1NjUxNjk0LDQ3NTc5NzQ0NCwtMTk4MjA3MDgyMF
+19
 -->
