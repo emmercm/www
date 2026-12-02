@@ -16,7 +16,9 @@ The U.S. Smithsonian National Postal Museum as more information about [dead lett
 
 Postal mail is often used as an analogy for [message queueing](https://en.wikipedia.org/wiki/Message_queue) in computer science. A sender or producer places a message into a queue, and then a receiver or consumer takes it and processes it.
 
-When a message queueing service fails to deliver a message, or when a consumer repeatably fails to process it, messages can (and should) be moved to a "dead letter queue" (DLQ). Some message queueing services can manage this automatically based on 
+When a message queueing service fails to deliver a message, or when a consumer repeatably fails to process it, messages can (and should) be moved to a "dead letter queue" (DLQ). Some message queueing services can manage this automatically based on a policy, while others require the consumer to implement the functionality.
+
+Moving a message to the DLQ is impor
 
 When the message queue fails to deliver the message, or when the consumer repeatably fails to process it, some message queues offer the ability to automatically move the failing message to a dead letter queue (DLQ). For other message queues, Doing this keeps the message from being consumed again, preventing wasted consumer effort, decreasing the latency to process other messages.
 
@@ -162,11 +164,11 @@ Other event streaming systems such as [Apache Pulsar](https://pulsar.apache.org/
 - Confluent: [What is Kafka Dead Letter Queue?](https://www.confluent.io/learn/kafka-dead-letter-queue/#why-use-a-kafka-dead-letter-queue)
 - Microsoft Azure: [Overview of Service Bus dead-letter queues](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-dead-letter-queues#the-dead-letter-queue)
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbMTY1MTE3NDE3NCwtMTQ1MTE0MTgwMCwxNj
-I3NzUwMjQxLDU3Mzg4MDg2NSwzNzMwODgxNDAsLTExNDg2MTcz
-NTMsMTIzNzY2MTIwMiwtMTU0MDAwOTY1NiwtODE5MDc0MjQzLD
-kyODUyNzg4NSw0MTE4ODk0NCwtMzAxMDk1MTAwLC00NTAzNjc4
-ODEsLTE4MTMyNzEyMjEsMTExMzA4ODU1MiwtOTY1ODA5NDc2LC
-0xMzY5OTk3MDcyLC0yMTM1NjUxNjk0LDQ3NTc5NzQ0NCwtMTk4
-MjA3MDgyMF19
+eyJoaXN0b3J5IjpbNjM1Mjc1OTY3LDE2NTExNzQxNzQsLTE0NT
+ExNDE4MDAsMTYyNzc1MDI0MSw1NzM4ODA4NjUsMzczMDg4MTQw
+LC0xMTQ4NjE3MzUzLDEyMzc2NjEyMDIsLTE1NDAwMDk2NTYsLT
+gxOTA3NDI0Myw5Mjg1Mjc4ODUsNDExODg5NDQsLTMwMTA5NTEw
+MCwtNDUwMzY3ODgxLC0xODEzMjcxMjIxLDExMTMwODg1NTIsLT
+k2NTgwOTQ3NiwtMTM2OTk5NzA3MiwtMjEzNTY1MTY5NCw0NzU3
+OTc0NDRdfQ==
 -->
