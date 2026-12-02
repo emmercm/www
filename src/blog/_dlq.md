@@ -18,9 +18,10 @@ Postal mail is often used as an analogy for [message queueing](https://en.wikipe
 
 When a message queueing service fails to deliver a message, or when a consumer repeatably fails to process it, messages can (and should) be moved to a "dead letter queue" (DLQ). Some message queueing services can manage this automatically based on a policy, while others require the consumer to implement the functionality.
 
-Moving a message to the DLQ is impor
+Moving a message to the DLQ is important for a few reasons:
 
-When the message queue fails to deliver the message, or when the consumer repeatably fails to process it, some message queues offer the ability to automatically move the failing message to a dead letter queue (DLQ). For other message queues, Doing this keeps the message from being consumed again, preventing wasted consumer effort, decreasing the latency to process other messages.
+- It prevents the message from being consumed, reducing wasted consumer effort and decreasing the latency to process other messages.
+- It alerts a human to a systemic problem that needs manual intervention.
 
 DLQs temporarily hold failing messages until they can be manually analyzed. Some messages may be entirely invalid and can be discarded, but others may require a consumer code change before the messages can be "redriven" back to the main queue.
 
@@ -164,11 +165,11 @@ Other event streaming systems such as [Apache Pulsar](https://pulsar.apache.org/
 - Confluent: [What is Kafka Dead Letter Queue?](https://www.confluent.io/learn/kafka-dead-letter-queue/#why-use-a-kafka-dead-letter-queue)
 - Microsoft Azure: [Overview of Service Bus dead-letter queues](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-dead-letter-queues#the-dead-letter-queue)
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbNjM1Mjc1OTY3LDE2NTExNzQxNzQsLTE0NT
-ExNDE4MDAsMTYyNzc1MDI0MSw1NzM4ODA4NjUsMzczMDg4MTQw
-LC0xMTQ4NjE3MzUzLDEyMzc2NjEyMDIsLTE1NDAwMDk2NTYsLT
-gxOTA3NDI0Myw5Mjg1Mjc4ODUsNDExODg5NDQsLTMwMTA5NTEw
-MCwtNDUwMzY3ODgxLC0xODEzMjcxMjIxLDExMTMwODg1NTIsLT
-k2NTgwOTQ3NiwtMTM2OTk5NzA3MiwtMjEzNTY1MTY5NCw0NzU3
-OTc0NDRdfQ==
+eyJoaXN0b3J5IjpbLTk3ODg2NTc4MCwxNjUxMTc0MTc0LC0xND
+UxMTQxODAwLDE2Mjc3NTAyNDEsNTczODgwODY1LDM3MzA4ODE0
+MCwtMTE0ODYxNzM1MywxMjM3NjYxMjAyLC0xNTQwMDA5NjU2LC
+04MTkwNzQyNDMsOTI4NTI3ODg1LDQxMTg4OTQ0LC0zMDEwOTUx
+MDAsLTQ1MDM2Nzg4MSwtMTgxMzI3MTIyMSwxMTEzMDg4NTUyLC
+05NjU4MDk0NzYsLTEzNjk5OTcwNzIsLTIxMzU2NTE2OTQsNDc1
+Nzk3NDQ0XX0=
 -->
