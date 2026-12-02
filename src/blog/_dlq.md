@@ -34,12 +34,12 @@ Some example reasons why you might want to route a failing message to a DLQ are:
 
 Because messages in a DLQ require manual analysis, it is best to keep messages that are invalid (and will remain so forever) out of the DLQ. Some example scenarios:
 
-- The message 
-- The message contains stale data or a stale request, or is otherwise out of order with other messages.
+- The message does not adhere to the correct schema or serialization format.
+- The message contains stale data or a stale request.
 - The message contains invalid values or requests an invalid operation.
 - The message has been tampered with (using [HMAC](https://www.rfc-editor.org/info/rfc2104/) or similar for validation).
 
-DLQ queue depth and/or oldest message age should be monitored, alerting the on-call engineer when messages enter it. Depending on the importance of the queue, you may not need to alert the engineer overnight.
+DLQ queue depth and/or oldest message age should be monitored, alerting an on-call engineer when messages enter it. Depending on the importance of the queue, you may not need to alert an engineer overnight.
 
 <!-- TODO: retry forever -->
 
@@ -164,7 +164,7 @@ Other event streaming systems such as [Apache Pulsar](https://pulsar.apache.org/
 - Confluent: [What is Kafka Dead Letter Queue?](https://www.confluent.io/learn/kafka-dead-letter-queue/#why-use-a-kafka-dead-letter-queue)
 - Microsoft Azure: [Overview of Service Bus dead-letter queues](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-dead-letter-queues#the-dead-letter-queue)
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbLTkzNTc2MzgzNywxNjUxMTc0MTc0LC0xND
+eyJoaXN0b3J5IjpbMTQ4MjUxMTU4NSwxNjUxMTc0MTc0LC0xND
 UxMTQxODAwLDE2Mjc3NTAyNDEsNTczODgwODY1LDM3MzA4ODE0
 MCwtMTE0ODYxNzM1MywxMjM3NjYxMjAyLC0xNTQwMDA5NjU2LC
 04MTkwNzQyNDMsOTI4NTI3ODg1LDQxMTg4OTQ0LC0zMDEwOTUx
