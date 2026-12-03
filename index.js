@@ -1210,7 +1210,8 @@ tracer(Metalsmith(path.resolve()))
             'hodgkins.io',
             'team358.org',
             'gnu.org',
-            'quay.io'
+            'quay.io',
+            'cloud.google.com'
         ]
     })))
 
