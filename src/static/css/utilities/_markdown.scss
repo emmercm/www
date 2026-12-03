@@ -163,6 +163,65 @@
         background-color: var(--#{$prefix}body-bg) !important;
       }
     }
+
+    // sequenceDiagram
+    .actor-top,
+    .actor-bottom {
+      fill: var(--#{$prefix}secondary-bg-subtle) !important;
+      stroke: var(--#{$prefix}secondary-color) !important;
+    }
+    .actor-box tspan {
+      fill: var(--#{$prefix}body-color) !important;
+    }
+    .actor-line {
+      fill: var(--#{$prefix}secondary-color) !important;
+      stroke: var(--#{$prefix}secondary-color) !important;
+    }
+    .messageLine0,
+    .messageLine1 {
+      stroke: var(--#{$prefix}secondary-color) !important;
+    }
+    #my-svg-arrowhead,
+    #my-svg-crosshead,
+    #my-svg-filled-head {
+      path {
+        fill: var(--#{$prefix}secondary-color) !important;
+      }
+    }
+    #my-svg-sequencenumber {
+      fill: var(--#{$prefix}secondary-bg-subtle) !important;
+      circle {
+        stroke: var(--#{$prefix}secondary-color) !important;
+      }
+    }
+    .activation0 {
+      fill: var(--#{$prefix}secondary-bg-subtle) !important;
+      stroke: var(--#{$prefix}secondary-color) !important;
+    }
+    line:has(+ .sequenceNumber) {
+      fill: var(--#{$prefix}secondary-color) !important;
+    }
+    .labelBox {
+      fill: var(--#{$prefix}secondary-bg-subtle) !important;
+      stroke: var(--#{$prefix}secondary-color) !important;
+    }
+    .loopLine {
+      fill: var(--#{$prefix}secondary-color) !important;
+      stroke: var(--#{$prefix}secondary-color) !important;
+    }
+    .sequenceNumber,
+    .messageText,
+    .labelText,
+    .loopText tspan {
+      fill: var(--#{$prefix}body-color) !important;
+    }
+    .loopText tspan {
+      // Make text easier to see by putting a slight stroke on it
+      stroke: var(--#{$prefix}body-bg) !important;
+      stroke-width: 6px;
+      stroke-linejoin: round;
+      paint-order: stroke;
+    }
   }
 
   svg.vega {

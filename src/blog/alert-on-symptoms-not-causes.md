@@ -46,7 +46,7 @@ Some example symptoms of an unhealthy system are:
 - **Low correctness:**
   - Data lost after acknowledgement.
   - Messages processed out of order.
-  - Messages produced to a dead-letter queue (DLQ).
+  - Messages produced to a [dead-letter queue (DLQ)](/blog/what-is-a-dead-letter-queue).
   - At-least-once or at-most-once semantics violations.
   - Security rules violations.
 
