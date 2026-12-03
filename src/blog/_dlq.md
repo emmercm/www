@@ -99,7 +99,7 @@ AMQP 1.0 does not define a standard for DLQs, so different brokers require diffe
 
 - RabbitMQ's [dead letter exchanges](https://www.rabbitmq.com/docs/dlx) can route rejected, TTL-expired, and max delivery-limit reached (with quorum queues) messages to a DLQ.
 - Apache ActiveMQ's [dead letter handling](https://activemq.apache.org/components/classic/documentation/message-redelivery-and-dlq-handling) can route rejected and TTL-expired messages to a DLQ. ActiveMQ tracks the message delivery count, and retry limits are enforced by the [broker redelivery plugin](https://activemq.apache.org/components/classic/documentation/message-redelivery-and-dlq-handling#broker-redelivery-v57) or manually by the consumer.
-- Apache Artemis' 
+- Apache Artemis' [dead letter handling](https://artemis.apache.org/components/artemis/documentation/latest/undelivered-messages.html#dead-letter-addresses) can route `max-delivery-attempts`
 
 ## Example: Apache Kafka (by hand)
 
@@ -176,11 +176,11 @@ Other event streaming systems such as [Apache Pulsar](https://pulsar.apache.org/
 - Confluent: [What is Kafka Dead Letter Queue?](https://www.confluent.io/learn/kafka-dead-letter-queue/#why-use-a-kafka-dead-letter-queue)
 - Microsoft Azure: [Overview of Service Bus dead-letter queues](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-dead-letter-queues#the-dead-letter-queue)
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbLTE2MTgxNDQwMzgsMTU3NTUwOTU2Nyw2Mz
-M4NjQyNDIsLTY4MzY1MTIwNSwyMDAxODUyMDgsNTA5MjE2Mjk0
-LC0xNzA0NTY2Mjc5LDE0ODI1MTE1ODUsMTY1MTE3NDE3NCwtMT
-Q1MTE0MTgwMCwxNjI3NzUwMjQxLDU3Mzg4MDg2NSwzNzMwODgx
-NDAsLTExNDg2MTczNTMsMTIzNzY2MTIwMiwtMTU0MDAwOTY1Ni
-wtODE5MDc0MjQzLDkyODUyNzg4NSw0MTE4ODk0NCwtMzAxMDk1
-MTAwXX0=
+eyJoaXN0b3J5IjpbLTQ3Mzg4NzA1MiwxNTc1NTA5NTY3LDYzMz
+g2NDI0MiwtNjgzNjUxMjA1LDIwMDE4NTIwOCw1MDkyMTYyOTQs
+LTE3MDQ1NjYyNzksMTQ4MjUxMTU4NSwxNjUxMTc0MTc0LC0xND
+UxMTQxODAwLDE2Mjc3NTAyNDEsNTczODgwODY1LDM3MzA4ODE0
+MCwtMTE0ODYxNzM1MywxMjM3NjYxMjAyLC0xNTQwMDA5NjU2LC
+04MTkwNzQyNDMsOTI4NTI3ODg1LDQxMTg4OTQ0LC0zMDEwOTUx
+MDBdfQ==
 -->
