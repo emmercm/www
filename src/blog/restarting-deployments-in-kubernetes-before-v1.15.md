@@ -46,7 +46,7 @@ You can string those together and make yourself an alias such as:
 # Reboot a Kubernetes deployment
 # @param {string} $1 Deployment name
 kreboot() {
-  CONTAINER=$(kubectl get deployment --output=jsonpath="{.spec.template.spec.containers[*].name}" "$1" | tr -s '[:space:' '\n' | head -1)
+  CONTAINER=$(kubectl get deployment --output=jsonpath="{.spec.template.spec.containers[*].name}" "$1" | tr -s '[:space' '\n' | head -1)
   kubectl patch deployment "$1" --patch="{\"spec\":{\"template\":{\"spec\":{\"containers\":[{\"name\":\"${CONTAINER}\",\"env\":[{\"name\":\"LAST_MANUAL_RESTART\",\"value\":\"$(date +%s)\"}]}]}}}}"
 }
 ```
@@ -55,5 +55,6 @@ kreboot() {
 
 I think this offers a much cleaner way to restart a deployment than strategies such as editing the replica count twice, but really you should just update past Kubernetes v1.15 as it's more than a year old and it'll give you access to `kubectl rollout restart <resource>`.
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbNjQxNTY0MjA3LDIwODEwNjQwODZdfQ==
+eyJoaXN0b3J5IjpbLTEyMTk5NzU2MzUsNjQxNTY0MjA3LDIwOD
+EwNjQwODZdfQ==
 -->
