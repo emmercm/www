@@ -93,7 +93,7 @@ Note that there is only one consumer here. If you need multiple consumers to eac
 
 ## Example: AMQP
 
-[AMQP 0-9-1](https://www.rabbitmq.com/tutorials/amqp-concepts#queue-durability) (November 2008) allowed for queues to be declared as durable
+Starting with [AMQP 0-9-1](https://www.rabbitmq.com/tutorials/amqp-concepts#queue-durability) (November 2008), 
 
 TODO?
 
@@ -172,11 +172,11 @@ Other event streaming systems such as [Apache Pulsar](https://pulsar.apache.org/
 - Confluent: [What is Kafka Dead Letter Queue?](https://www.confluent.io/learn/kafka-dead-letter-queue/#why-use-a-kafka-dead-letter-queue)
 - Microsoft Azure: [Overview of Service Bus dead-letter queues](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-dead-letter-queues#the-dead-letter-queue)
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbLTEyNTU3ODEzNzEsLTY4MzY1MTIwNSwyMD
-AxODUyMDgsNTA5MjE2Mjk0LC0xNzA0NTY2Mjc5LDE0ODI1MTE1
-ODUsMTY1MTE3NDE3NCwtMTQ1MTE0MTgwMCwxNjI3NzUwMjQxLD
-U3Mzg4MDg2NSwzNzMwODgxNDAsLTExNDg2MTczNTMsMTIzNzY2
-MTIwMiwtMTU0MDAwOTY1NiwtODE5MDc0MjQzLDkyODUyNzg4NS
-w0MTE4ODk0NCwtMzAxMDk1MTAwLC00NTAzNjc4ODEsLTE4MTMy
-NzEyMjFdfQ==
+eyJoaXN0b3J5IjpbMTY1MTcwNDg0MywtNjgzNjUxMjA1LDIwMD
+E4NTIwOCw1MDkyMTYyOTQsLTE3MDQ1NjYyNzksMTQ4MjUxMTU4
+NSwxNjUxMTc0MTc0LC0xNDUxMTQxODAwLDE2Mjc3NTAyNDEsNT
+czODgwODY1LDM3MzA4ODE0MCwtMTE0ODYxNzM1MywxMjM3NjYx
+MjAyLC0xNTQwMDA5NjU2LC04MTkwNzQyNDMsOTI4NTI3ODg1LD
+QxMTg4OTQ0LC0zMDEwOTUxMDAsLTQ1MDM2Nzg4MSwtMTgxMzI3
+MTIyMV19
 -->
