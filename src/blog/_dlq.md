@@ -39,6 +39,10 @@ Because messages in a DLQ require manual analysis, it is best to keep messages t
 - The message contains invalid values or requests an invalid operation.
 - The message has been tampered with (using [HMAC](https://www.rfc-editor.org/info/rfc2104/) or similar for validation).
 
+## Monitoring
+
+You should create automated alerts to alert an on-call engineer to DLQ queue depth and/or old message age. However, depending on the importance of the queue, you may not need to alert an engineer overnight.
+
 DLQ queue depth and/or oldest message age should be monitored, alerting an on-call engineer when messages enter it. Depending on the importance of the queue, you may not need to alert an engineer overnight.
 
 <!-- TODO: link sleep-driven development -->
@@ -166,11 +170,11 @@ Other event streaming systems such as [Apache Pulsar](https://pulsar.apache.org/
 - Confluent: [What is Kafka Dead Letter Queue?](https://www.confluent.io/learn/kafka-dead-letter-queue/#why-use-a-kafka-dead-letter-queue)
 - Microsoft Azure: [Overview of Service Bus dead-letter queues](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-dead-letter-queues#the-dead-letter-queue)
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbNDY4ODk1NjkxLDUwOTIxNjI5NCwtMTcwND
-U2NjI3OSwxNDgyNTExNTg1LDE2NTExNzQxNzQsLTE0NTExNDE4
-MDAsMTYyNzc1MDI0MSw1NzM4ODA4NjUsMzczMDg4MTQwLC0xMT
-Q4NjE3MzUzLDEyMzc2NjEyMDIsLTE1NDAwMDk2NTYsLTgxOTA3
-NDI0Myw5Mjg1Mjc4ODUsNDExODg5NDQsLTMwMTA5NTEwMCwtND
-UwMzY3ODgxLC0xODEzMjcxMjIxLDExMTMwODg1NTIsLTk2NTgw
-OTQ3Nl19
+eyJoaXN0b3J5IjpbLTE3MDkzNjIzMTAsNTA5MjE2Mjk0LC0xNz
+A0NTY2Mjc5LDE0ODI1MTE1ODUsMTY1MTE3NDE3NCwtMTQ1MTE0
+MTgwMCwxNjI3NzUwMjQxLDU3Mzg4MDg2NSwzNzMwODgxNDAsLT
+ExNDg2MTczNTMsMTIzNzY2MTIwMiwtMTU0MDAwOTY1NiwtODE5
+MDc0MjQzLDkyODUyNzg4NSw0MTE4ODk0NCwtMzAxMDk1MTAwLC
+00NTAzNjc4ODEsLTE4MTMyNzEyMjEsMTExMzA4ODU1MiwtOTY1
+ODA5NDc2XX0=
 -->
