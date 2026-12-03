@@ -97,9 +97,9 @@ Starting with [AMQP 0-9-1](https://www.rabbitmq.com/tutorials/amqp-concepts#queu
 
 AMQP 1.0 does not define a standard for DLQs, so different brokers require different solutions:
 
-- RabbitMQ's [dead letter exchanges](https://www.rabbitmq.com/docs/dlx) can route rejected, TTL-expired, and max delivery-limit reached (with quorum queues) messages to a DLQ.
+- RabbitMQ's [dead letter exchanges](https://www.rabbitmq.com/docs/dlx) can route rejected, TTL-expired, and max-`delivery-limit`-reached (with quorum queues) messages to a DLQ.
 - Apache ActiveMQ's [dead letter handling](https://activemq.apache.org/components/classic/documentation/message-redelivery-and-dlq-handling) can route rejected and TTL-expired messages to a DLQ. ActiveMQ tracks the message delivery count, and retry limits are enforced by the [broker redelivery plugin](https://activemq.apache.org/components/classic/documentation/message-redelivery-and-dlq-handling#broker-redelivery-v57) or manually by the consumer.
-- Apache Artemis' [dead letter handling](https://artemis.apache.org/components/artemis/documentation/latest/undelivered-messages.html#dead-letter-addresses) can route `max-delivery-attempts`
+- Apache Artemis' [dead letter handling](https://artemis.apache.org/components/artemis/documentation/latest/undelivered-messages.html#dead-letter-addresses) can route `max-delivery-attempts`-reached messages to a DLQ. TTL-expired messages
 
 ## Example: Apache Kafka (by hand)
 
@@ -176,7 +176,7 @@ Other event streaming systems such as [Apache Pulsar](https://pulsar.apache.org/
 - Confluent: [What is Kafka Dead Letter Queue?](https://www.confluent.io/learn/kafka-dead-letter-queue/#why-use-a-kafka-dead-letter-queue)
 - Microsoft Azure: [Overview of Service Bus dead-letter queues](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-dead-letter-queues#the-dead-letter-queue)
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbLTQ3Mzg4NzA1MiwxNTc1NTA5NTY3LDYzMz
+eyJoaXN0b3J5IjpbLTkxMzI2OTMyOCwxNTc1NTA5NTY3LDYzMz
 g2NDI0MiwtNjgzNjUxMjA1LDIwMDE4NTIwOCw1MDkyMTYyOTQs
 LTE3MDQ1NjYyNzksMTQ4MjUxMTU4NSwxNjUxMTc0MTc0LC0xND
 UxMTQxODAwLDE2Mjc3NTAyNDEsNTczODgwODY1LDM3MzA4ODE0
