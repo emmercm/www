@@ -97,7 +97,7 @@ Starting with [AMQP 0-9-1](https://www.rabbitmq.com/tutorials/amqp-concepts#queu
 
 AMQP 1.0 does not define a standard for DLQs, so different brokers require different solutions:
 
-- RabbitMQ's [dead letter exchanges](https://www.rabbitmq.com/docs/dlx) can route rejected and
+- RabbitMQ's [dead letter exchanges](https://www.rabbitmq.com/docs/dlx) can route rejected and TTL-expired messages
 
 TODO?
 
@@ -176,11 +176,11 @@ Other event streaming systems such as [Apache Pulsar](https://pulsar.apache.org/
 - Confluent: [What is Kafka Dead Letter Queue?](https://www.confluent.io/learn/kafka-dead-letter-queue/#why-use-a-kafka-dead-letter-queue)
 - Microsoft Azure: [Overview of Service Bus dead-letter queues](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-dead-letter-queues#the-dead-letter-queue)
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbMjExMDMyNDQzMyw2MzM4NjQyNDIsLTY4Mz
-Y1MTIwNSwyMDAxODUyMDgsNTA5MjE2Mjk0LC0xNzA0NTY2Mjc5
-LDE0ODI1MTE1ODUsMTY1MTE3NDE3NCwtMTQ1MTE0MTgwMCwxNj
-I3NzUwMjQxLDU3Mzg4MDg2NSwzNzMwODgxNDAsLTExNDg2MTcz
-NTMsMTIzNzY2MTIwMiwtMTU0MDAwOTY1NiwtODE5MDc0MjQzLD
-kyODUyNzg4NSw0MTE4ODk0NCwtMzAxMDk1MTAwLC00NTAzNjc4
-ODFdfQ==
+eyJoaXN0b3J5IjpbLTE1NjYyODMyOTksNjMzODY0MjQyLC02OD
+M2NTEyMDUsMjAwMTg1MjA4LDUwOTIxNjI5NCwtMTcwNDU2NjI3
+OSwxNDgyNTExNTg1LDE2NTExNzQxNzQsLTE0NTExNDE4MDAsMT
+YyNzc1MDI0MSw1NzM4ODA4NjUsMzczMDg4MTQwLC0xMTQ4NjE3
+MzUzLDEyMzc2NjEyMDIsLTE1NDAwMDk2NTYsLTgxOTA3NDI0My
+w5Mjg1Mjc4ODUsNDExODg5NDQsLTMwMTA5NTEwMCwtNDUwMzY3
+ODgxXX0=
 -->
