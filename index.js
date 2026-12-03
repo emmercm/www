@@ -1184,6 +1184,7 @@ tracer(Metalsmith(path.resolve()))
             'validator.w3.org',
             'defaults-write.com',
             'oreilly.com',
+            'postalmuseum.si.edu',
             // Anti-bot 404
             'fonts.gstatic.com$',
             'support.google.com',
