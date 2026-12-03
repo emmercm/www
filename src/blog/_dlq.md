@@ -93,7 +93,7 @@ Note that there is only one consumer here. If you need multiple consumers to eac
 
 ## Example: AMQP
 
-Starting with [AMQP 0-9-1](https://www.rabbitmq.com/tutorials/amqp-concepts#queue-durability) (November 2008), messages can be configured as persistent or durable (the language changed in AMQP 1.0), requiring messages to be persisted to disk for later consumption. [RabbitMQ](https://www.rabbitmq.com/), [Apache ActiveMQ](https://activemq.apache.org/), and [Apache Artemis](https://artemis.apache.org/) are popular technologies that support AMQP 1.0.
+Starting with [AMQP 0-9-1](https://www.rabbitmq.com/tutorials/amqp-concepts#queue-durability) (November 2008), messages can be configured as persistent or durable (the language changed in AMQP 1.0), requiring messages to be persisted to disk for later consumption. [RabbitMQ](https://www.rabbitmq.com/), [Apache ActiveMQ](https://activemq.apache.org/), and [Apache Artemis](https://artemis.apache.org/) are popular technologies that support AMQP.
 
 AMQP 1.0 does not define a standard for DLQs, so different brokers require different solutions:
 
@@ -175,7 +175,7 @@ Other event streaming systems such as [Apache Pulsar](https://pulsar.apache.org/
 - Confluent: [What is Kafka Dead Letter Queue?](https://www.confluent.io/learn/kafka-dead-letter-queue/#why-use-a-kafka-dead-letter-queue)
 - Microsoft Azure: [Overview of Service Bus dead-letter queues](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-dead-letter-queues#the-dead-letter-queue)
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbLTIwODQwNzY3MjQsMTU3NTUwOTU2Nyw2Mz
+eyJoaXN0b3J5IjpbLTE5MTU1MzYyNjMsMTU3NTUwOTU2Nyw2Mz
 M4NjQyNDIsLTY4MzY1MTIwNSwyMDAxODUyMDgsNTA5MjE2Mjk0
 LC0xNzA0NTY2Mjc5LDE0ODI1MTE1ODUsMTY1MTE3NDE3NCwtMT
 Q1MTE0MTgwMCwxNjI3NzUwMjQxLDU3Mzg4MDg2NSwzNzMwODgx
