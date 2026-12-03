@@ -43,11 +43,11 @@ Because messages in a DLQ require manual analysis, it is best to keep messages t
 
 You should create automated alerts to alert an on-call engineer to DLQ queue depth and/or old message age. However, depending on the importance of the queue, you may not need to alert an engineer overnight.
 
-DLQ queue depth and/or oldest message age should be monitored, alerting an on-call engineer when messages enter it. Depending on the importance of the queue, you may not need to alert an engineer overnight.
-
 <!-- TODO: link sleep-driven development -->
 
 <!-- TODO: link why not retry forever -->
+
+If you have a latency [SLO or SLA](/blog/slis-slos-and-slas-what-are-they) to process messages in a timely manner, there is a very high chance you will break it
 
 ## Poison messages
 
@@ -170,11 +170,11 @@ Other event streaming systems such as [Apache Pulsar](https://pulsar.apache.org/
 - Confluent: [What is Kafka Dead Letter Queue?](https://www.confluent.io/learn/kafka-dead-letter-queue/#why-use-a-kafka-dead-letter-queue)
 - Microsoft Azure: [Overview of Service Bus dead-letter queues](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-dead-letter-queues#the-dead-letter-queue)
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbLTE3MDkzNjIzMTAsNTA5MjE2Mjk0LC0xNz
-A0NTY2Mjc5LDE0ODI1MTE1ODUsMTY1MTE3NDE3NCwtMTQ1MTE0
-MTgwMCwxNjI3NzUwMjQxLDU3Mzg4MDg2NSwzNzMwODgxNDAsLT
-ExNDg2MTczNTMsMTIzNzY2MTIwMiwtMTU0MDAwOTY1NiwtODE5
-MDc0MjQzLDkyODUyNzg4NSw0MTE4ODk0NCwtMzAxMDk1MTAwLC
-00NTAzNjc4ODEsLTE4MTMyNzEyMjEsMTExMzA4ODU1MiwtOTY1
-ODA5NDc2XX0=
+eyJoaXN0b3J5IjpbLTY2NzUwMjU0MCw1MDkyMTYyOTQsLTE3MD
+Q1NjYyNzksMTQ4MjUxMTU4NSwxNjUxMTc0MTc0LC0xNDUxMTQx
+ODAwLDE2Mjc3NTAyNDEsNTczODgwODY1LDM3MzA4ODE0MCwtMT
+E0ODYxNzM1MywxMjM3NjYxMjAyLC0xNTQwMDA5NjU2LC04MTkw
+NzQyNDMsOTI4NTI3ODg1LDQxMTg4OTQ0LC0zMDEwOTUxMDAsLT
+Q1MDM2Nzg4MSwtMTgxMzI3MTIyMSwxMTEzMDg4NTUyLC05NjU4
+MDk0NzZdfQ==
 -->
