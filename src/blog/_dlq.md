@@ -95,7 +95,9 @@ Note that there is only one consumer here. If you need multiple consumers to eac
 
 Starting with [AMQP 0-9-1](https://www.rabbitmq.com/tutorials/amqp-concepts#queue-durability) (November 2008), messages can be configured as persistent or durable (the language changed in AMQP 1.0), requiring messages to be persisted to disk for later consumption. [RabbitMQ](https://www.rabbitmq.com/), [Apache ActiveMQ](https://activemq.apache.org/), and [Apache Artemis](https://artemis.apache.org/) are popular technologies that support AMQP 1.0.
 
-AMQP 1.0 does not define a standard for DLQs, so different brokers require different solutions.
+AMQP 1.0 does not define a standard for DLQs, so different brokers require different solutions:
+
+- RabbitMQ's [dead letter exchanges]()
 
 TODO?
 
@@ -174,7 +176,7 @@ Other event streaming systems such as [Apache Pulsar](https://pulsar.apache.org/
 - Confluent: [What is Kafka Dead Letter Queue?](https://www.confluent.io/learn/kafka-dead-letter-queue/#why-use-a-kafka-dead-letter-queue)
 - Microsoft Azure: [Overview of Service Bus dead-letter queues](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-dead-letter-queues#the-dead-letter-queue)
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbLTE2NDQ1NTQ0MjksNjMzODY0MjQyLC02OD
+eyJoaXN0b3J5IjpbLTE0MjMzOTU2MzMsNjMzODY0MjQyLC02OD
 M2NTEyMDUsMjAwMTg1MjA4LDUwOTIxNjI5NCwtMTcwNDU2NjI3
 OSwxNDgyNTExNTg1LDE2NTExNzQxNzQsLTE0NTExNDE4MDAsMT
 YyNzc1MDI0MSw1NzM4ODA4NjUsMzczMDg4MTQwLC0xMTQ4NjE3
