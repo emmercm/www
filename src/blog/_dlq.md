@@ -93,7 +93,7 @@ TODO?
 
 [Apache Kafka](https://kafka.apache.org/) does not have a native concept of a DLQ. Instead, consumers have to implement DLQ logic themselves, routing to retry or DLQ topics when appropriate.
 
-Kafka does not track the attempt or retry count of each message, retries are instead typically handled by the consumer not acknowledging the failed message. If you want to DLQ messages after a certain number of failed attempts, you will need to implement retry count tracking yourself in each consumer. Count tracking can be accomplished by wrapping the original payload in an "envelope" object that tracks the count, or by setting a header on the Kafka record. This will require the message to be newly published with its new data to a topic, so retry count tracking will break strict ordering guarantees.
+Kafka does not track the attempt or retry count of each message, retries are instead typically handled by the consumer not acknowledging the failed message. If you want to DLQ messages after a certain number of failed attempts, you will need to implement retry count tracking yourself in each consumer. Count tracking can be accomplished by wrapping the original payload in an "envelope" object that tracks the count, or by setting a header on a new Kafka record. Both strategies require the message to be newly published with its new data to a topic, so retry count tracking will break strict ordering guarantees.
 
 Here is an example where a message is retried only once before being DLQed, maintaining strict ordering:
 
@@ -164,11 +164,11 @@ Other event streaming systems such as [Apache Pulsar](https://pulsar.apache.org/
 - Confluent: [What is Kafka Dead Letter Queue?](https://www.confluent.io/learn/kafka-dead-letter-queue/#why-use-a-kafka-dead-letter-queue)
 - Microsoft Azure: [Overview of Service Bus dead-letter queues](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-dead-letter-queues#the-dead-letter-queue)
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbLTE0NjIwNDY3NjYsLTE3MDQ1NjYyNzksMT
-Q4MjUxMTU4NSwxNjUxMTc0MTc0LC0xNDUxMTQxODAwLDE2Mjc3
-NTAyNDEsNTczODgwODY1LDM3MzA4ODE0MCwtMTE0ODYxNzM1My
-wxMjM3NjYxMjAyLC0xNTQwMDA5NjU2LC04MTkwNzQyNDMsOTI4
-NTI3ODg1LDQxMTg4OTQ0LC0zMDEwOTUxMDAsLTQ1MDM2Nzg4MS
-wtMTgxMzI3MTIyMSwxMTEzMDg4NTUyLC05NjU4MDk0NzYsLTEz
-Njk5OTcwNzJdfQ==
+eyJoaXN0b3J5IjpbNTA5MjE2Mjk0LC0xNzA0NTY2Mjc5LDE0OD
+I1MTE1ODUsMTY1MTE3NDE3NCwtMTQ1MTE0MTgwMCwxNjI3NzUw
+MjQxLDU3Mzg4MDg2NSwzNzMwODgxNDAsLTExNDg2MTczNTMsMT
+IzNzY2MTIwMiwtMTU0MDAwOTY1NiwtODE5MDc0MjQzLDkyODUy
+Nzg4NSw0MTE4ODk0NCwtMzAxMDk1MTAwLC00NTAzNjc4ODEsLT
+E4MTMyNzEyMjEsMTExMzA4ODU1MiwtOTY1ODA5NDc2LC0xMzY5
+OTk3MDcyXX0=
 -->
