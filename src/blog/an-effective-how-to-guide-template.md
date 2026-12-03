@@ -26,7 +26,7 @@ We have other how-to guides that are linked to by multiple incident runbooks:
 - How to delete old logs when a host is running out of disk space
 - How to move a service/job away from a region or availability zone
 - How to rate limit a specific tenant in a multi-tenant system (e.g. a messaging broker such as Kafka, or any other centralized API)
-- How to replay messages in a dead-letter queue ("DLQ")
+- How to replay messages in a [dead-letter queue (DLQ)](/blog/what-is-a-dead-letter-queue)
 
 ## A cloneable how-to guide template
 

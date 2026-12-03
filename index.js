@@ -1184,6 +1184,7 @@ tracer(Metalsmith(path.resolve()))
             'validator.w3.org',
             'defaults-write.com',
             'oreilly.com',
+            'postalmuseum.si.edu',
             // Anti-bot 404
             'fonts.gstatic.com$',
             'support.google.com',
@@ -1209,7 +1210,8 @@ tracer(Metalsmith(path.resolve()))
             'hodgkins.io',
             'team358.org',
             'gnu.org',
-            'quay.io'
+            'quay.io',
+            'cloud.google.com'
         ]
     })))
 
