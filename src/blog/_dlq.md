@@ -91,7 +91,9 @@ sequenceDiagram
 
 Note that there is only one consumer here. If you need multiple consumers to each have their own copy of messages, then you will need to use [Amazon SNS with multiple SQS queues](https://docs.aws.amazon.com/sns/latest/dg/sns-sqs-as-subscriber.html).
 
-## Example: RabbitMQ
+## Example: AMQP
+
+AMQP 0-9-1
 
 TODO?
 
@@ -170,11 +172,11 @@ Other event streaming systems such as [Apache Pulsar](https://pulsar.apache.org/
 - Confluent: [What is Kafka Dead Letter Queue?](https://www.confluent.io/learn/kafka-dead-letter-queue/#why-use-a-kafka-dead-letter-queue)
 - Microsoft Azure: [Overview of Service Bus dead-letter queues](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-dead-letter-queues#the-dead-letter-queue)
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbMjAwMTg1MjA4LDUwOTIxNjI5NCwtMTcwND
-U2NjI3OSwxNDgyNTExNTg1LDE2NTExNzQxNzQsLTE0NTExNDE4
-MDAsMTYyNzc1MDI0MSw1NzM4ODA4NjUsMzczMDg4MTQwLC0xMT
-Q4NjE3MzUzLDEyMzc2NjEyMDIsLTE1NDAwMDk2NTYsLTgxOTA3
-NDI0Myw5Mjg1Mjc4ODUsNDExODg5NDQsLTMwMTA5NTEwMCwtND
-UwMzY3ODgxLC0xODEzMjcxMjIxLDExMTMwODg1NTIsLTk2NTgw
-OTQ3Nl19
+eyJoaXN0b3J5IjpbMTY4MzI3MzM0MCwyMDAxODUyMDgsNTA5Mj
+E2Mjk0LC0xNzA0NTY2Mjc5LDE0ODI1MTE1ODUsMTY1MTE3NDE3
+NCwtMTQ1MTE0MTgwMCwxNjI3NzUwMjQxLDU3Mzg4MDg2NSwzNz
+MwODgxNDAsLTExNDg2MTczNTMsMTIzNzY2MTIwMiwtMTU0MDAw
+OTY1NiwtODE5MDc0MjQzLDkyODUyNzg4NSw0MTE4ODk0NCwtMz
+AxMDk1MTAwLC00NTAzNjc4ODEsLTE4MTMyNzEyMjEsMTExMzA4
+ODU1Ml19
 -->
