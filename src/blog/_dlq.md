@@ -93,7 +93,7 @@ TODO?
 
 [Apache Kafka](https://kafka.apache.org/) does not have a native concept of a DLQ. Instead, consumers have to implement DLQ logic themselves, routing to retry or DLQ topics when appropriate.
 
-Kafka does not track the attempt or retry count of each message, retries are typically handled by the consumer not acknowledging the failed message. If you want to DLQ messages after a certain number of failed attempts, you will need to implement retry count tracking in consumers. Count tracking can be accomplished by wrapping the original payload in an "envelope" object that tracks the count, or by setting a header on the Kafka record. This will require the message to be newly published with its new data to a topic, so retry count tracking will break strict ordering guarantees.
+Kafka does not track the attempt or retry count of each message, retries are instead typically handled by the consumer not acknowledging the failed message. If you want to DLQ messages after a certain number of failed attempts, you will need to implement retry count tracking yourself in each consumer. Count tracking can be accomplished by wrapping the original payload in an "envelope" object that tracks the count, or by setting a header on the Kafka record. This will require the message to be newly published with its new data to a topic, so retry count tracking will break strict ordering guarantees.
 
 Here is an example where a message is retried only once before being DLQed, maintaining strict ordering:
 
@@ -164,11 +164,11 @@ Other event streaming systems such as [Apache Pulsar](https://pulsar.apache.org/
 - Confluent: [What is Kafka Dead Letter Queue?](https://www.confluent.io/learn/kafka-dead-letter-queue/#why-use-a-kafka-dead-letter-queue)
 - Microsoft Azure: [Overview of Service Bus dead-letter queues](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-dead-letter-queues#the-dead-letter-queue)
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbLTE3MDQ1NjYyNzksMTQ4MjUxMTU4NSwxNj
-UxMTc0MTc0LC0xNDUxMTQxODAwLDE2Mjc3NTAyNDEsNTczODgw
-ODY1LDM3MzA4ODE0MCwtMTE0ODYxNzM1MywxMjM3NjYxMjAyLC
-0xNTQwMDA5NjU2LC04MTkwNzQyNDMsOTI4NTI3ODg1LDQxMTg4
-OTQ0LC0zMDEwOTUxMDAsLTQ1MDM2Nzg4MSwtMTgxMzI3MTIyMS
-wxMTEzMDg4NTUyLC05NjU4MDk0NzYsLTEzNjk5OTcwNzIsLTIx
-MzU2NTE2OTRdfQ==
+eyJoaXN0b3J5IjpbLTE0NjIwNDY3NjYsLTE3MDQ1NjYyNzksMT
+Q4MjUxMTU4NSwxNjUxMTc0MTc0LC0xNDUxMTQxODAwLDE2Mjc3
+NTAyNDEsNTczODgwODY1LDM3MzA4ODE0MCwtMTE0ODYxNzM1My
+wxMjM3NjYxMjAyLC0xNTQwMDA5NjU2LC04MTkwNzQyNDMsOTI4
+NTI3ODg1LDQxMTg4OTQ0LC0zMDEwOTUxMDAsLTQ1MDM2Nzg4MS
+wtMTgxMzI3MTIyMSwxMTEzMDg4NTUyLC05NjU4MDk0NzYsLTEz
+Njk5OTcwNzJdfQ==
 -->
