@@ -93,7 +93,7 @@ Note that there is only one consumer here. If you need multiple consumers to eac
 
 ## Example: AMQP
 
-Starting with [AMQP 0-9-1](https://www.rabbitmq.com/tutorials/amqp-concepts#queue-durability) (November 2008), messages can be configured as persistent or durable (the language changed in AMQP 1.0), requiring messages to be persisted to disk for later consumption. [RabbitMQ](https://www.rabbitmq.com/), [Apache ActiveMQ](https://activemq.apache.org/), and Amazon MQ are popular technologies that support AMQP.
+Starting with [AMQP 0-9-1](https://www.rabbitmq.com/tutorials/amqp-concepts#queue-durability) (November 2008), messages can be configured as persistent or durable (the language changed in AMQP 1.0), requiring messages to be persisted to disk for later consumption. [RabbitMQ](https://www.rabbitmq.com/), [Apache ActiveMQ](https://activemq.apache.org/), and [Apache Artemis](https://artemis.apache.org/) are popular technologies that support AMQP.
 
 TODO?
 
@@ -172,11 +172,11 @@ Other event streaming systems such as [Apache Pulsar](https://pulsar.apache.org/
 - Confluent: [What is Kafka Dead Letter Queue?](https://www.confluent.io/learn/kafka-dead-letter-queue/#why-use-a-kafka-dead-letter-queue)
 - Microsoft Azure: [Overview of Service Bus dead-letter queues](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-dead-letter-queues#the-dead-letter-queue)
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbNjMzODY0MjQyLC02ODM2NTEyMDUsMjAwMT
-g1MjA4LDUwOTIxNjI5NCwtMTcwNDU2NjI3OSwxNDgyNTExNTg1
-LDE2NTExNzQxNzQsLTE0NTExNDE4MDAsMTYyNzc1MDI0MSw1Nz
-M4ODA4NjUsMzczMDg4MTQwLC0xMTQ4NjE3MzUzLDEyMzc2NjEy
-MDIsLTE1NDAwMDk2NTYsLTgxOTA3NDI0Myw5Mjg1Mjc4ODUsND
-ExODg5NDQsLTMwMTA5NTEwMCwtNDUwMzY3ODgxLC0xODEzMjcx
-MjIxXX0=
+eyJoaXN0b3J5IjpbLTE5NTYzODYzMDEsNjMzODY0MjQyLC02OD
+M2NTEyMDUsMjAwMTg1MjA4LDUwOTIxNjI5NCwtMTcwNDU2NjI3
+OSwxNDgyNTExNTg1LDE2NTExNzQxNzQsLTE0NTExNDE4MDAsMT
+YyNzc1MDI0MSw1NzM4ODA4NjUsMzczMDg4MTQwLC0xMTQ4NjE3
+MzUzLDEyMzc2NjEyMDIsLTE1NDAwMDk2NTYsLTgxOTA3NDI0My
+w5Mjg1Mjc4ODUsNDExODg5NDQsLTMwMTA5NTEwMCwtNDUwMzY3
+ODgxXX0=
 -->
