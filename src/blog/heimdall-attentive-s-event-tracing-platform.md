@@ -6,6 +6,8 @@ permalink: blog/heimdall-attentive-s-event-tracing-platform
 tags:
 - java
 - microservices
+- observability
+- streaming
 
 ---
 
