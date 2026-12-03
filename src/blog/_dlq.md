@@ -41,7 +41,7 @@ Because messages in a DLQ require manual analysis, it is best to keep messages t
 
 ## Monitoring
 
-You should create automated alerts to alert an on-call engineer to DLQ queue depth and/or old message age. Not every DLQ will warrant paging an engineer overnight, but a timely response is needed before DLQ'd messages are expired by any configured retention period.
+You should create automated alerts to alert an on-call engineer to DLQ queue depth and/or old message age. Not every DLQ will warrant paging an engineer overnight, but a timely response is needed before DLQed messages are expired by any configured retention period.
 
 <!-- TODO: link sleep-driven development -->
 
@@ -98,6 +98,7 @@ Starting with [AMQP 0-9-1](https://www.rabbitmq.com/tutorials/amqp-concepts#queu
 AMQP 1.0 does not define a standard for DLQs, so different brokers require different solutions:
 
 - RabbitMQ's [dead letter exchanges](https://www.rabbitmq.com/docs/dlx) can route rejected, TTL-expired, and max delivery-limit reached (with quorum queues) messages to a queue, effectively creating a DLQ.
+- Apache ActiveMQ's [dead letter handling
 
 TODO?
 
@@ -176,11 +177,11 @@ Other event streaming systems such as [Apache Pulsar](https://pulsar.apache.org/
 - Confluent: [What is Kafka Dead Letter Queue?](https://www.confluent.io/learn/kafka-dead-letter-queue/#why-use-a-kafka-dead-letter-queue)
 - Microsoft Azure: [Overview of Service Bus dead-letter queues](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-dead-letter-queues#the-dead-letter-queue)
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbMTU3NTUwOTU2Nyw2MzM4NjQyNDIsLTY4Mz
-Y1MTIwNSwyMDAxODUyMDgsNTA5MjE2Mjk0LC0xNzA0NTY2Mjc5
-LDE0ODI1MTE1ODUsMTY1MTE3NDE3NCwtMTQ1MTE0MTgwMCwxNj
-I3NzUwMjQxLDU3Mzg4MDg2NSwzNzMwODgxNDAsLTExNDg2MTcz
-NTMsMTIzNzY2MTIwMiwtMTU0MDAwOTY1NiwtODE5MDc0MjQzLD
-kyODUyNzg4NSw0MTE4ODk0NCwtMzAxMDk1MTAwLC00NTAzNjc4
-ODFdfQ==
+eyJoaXN0b3J5IjpbNjc1OTYyNjEyLDE1NzU1MDk1NjcsNjMzOD
+Y0MjQyLC02ODM2NTEyMDUsMjAwMTg1MjA4LDUwOTIxNjI5NCwt
+MTcwNDU2NjI3OSwxNDgyNTExNTg1LDE2NTExNzQxNzQsLTE0NT
+ExNDE4MDAsMTYyNzc1MDI0MSw1NzM4ODA4NjUsMzczMDg4MTQw
+LC0xMTQ4NjE3MzUzLDEyMzc2NjEyMDIsLTE1NDAwMDk2NTYsLT
+gxOTA3NDI0Myw5Mjg1Mjc4ODUsNDExODg5NDQsLTMwMTA5NTEw
+MF19
 -->
