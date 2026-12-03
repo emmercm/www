@@ -41,13 +41,13 @@ Because messages in a DLQ require manual analysis, it is best to keep messages t
 
 ## Monitoring
 
-You should create automated alerts to alert an on-call engineer to DLQ queue depth and/or old message age. However, depending on the importance of the queue, you may not need to alert an engineer overnight.
+You should create automated alerts to alert an on-call engineer to DLQ queue depth and/or old message age. Not
 
 <!-- TODO: link sleep-driven development -->
 
-<!-- TODO: link why not retry forever -->
+If you have a latency [SLO or SLA](/blog/slis-slos-and-slas-what-are-they) guarantee to process messages in a timely manner, routing messages to a DLQ may cause you to break it because of the time required for a human to analyze them.
 
-If you have a latency [SLO or SLA](/blog/slis-slos-and-slas-what-are-they) guarantee to process messages in a timely manner, you may break it the time it will take an engineer to analyze messages in the DLQ 
+<!-- TODO: link why not retry forever -->
 
 ## Poison messages
 
@@ -170,11 +170,11 @@ Other event streaming systems such as [Apache Pulsar](https://pulsar.apache.org/
 - Confluent: [What is Kafka Dead Letter Queue?](https://www.confluent.io/learn/kafka-dead-letter-queue/#why-use-a-kafka-dead-letter-queue)
 - Microsoft Azure: [Overview of Service Bus dead-letter queues](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-dead-letter-queues#the-dead-letter-queue)
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbLTg3NTExMTkwLDUwOTIxNjI5NCwtMTcwND
-U2NjI3OSwxNDgyNTExNTg1LDE2NTExNzQxNzQsLTE0NTExNDE4
-MDAsMTYyNzc1MDI0MSw1NzM4ODA4NjUsMzczMDg4MTQwLC0xMT
-Q4NjE3MzUzLDEyMzc2NjEyMDIsLTE1NDAwMDk2NTYsLTgxOTA3
-NDI0Myw5Mjg1Mjc4ODUsNDExODg5NDQsLTMwMTA5NTEwMCwtND
-UwMzY3ODgxLC0xODEzMjcxMjIxLDExMTMwODg1NTIsLTk2NTgw
-OTQ3Nl19
+eyJoaXN0b3J5IjpbLTkyMjMwNTMzMSw1MDkyMTYyOTQsLTE3MD
+Q1NjYyNzksMTQ4MjUxMTU4NSwxNjUxMTc0MTc0LC0xNDUxMTQx
+ODAwLDE2Mjc3NTAyNDEsNTczODgwODY1LDM3MzA4ODE0MCwtMT
+E0ODYxNzM1MywxMjM3NjYxMjAyLC0xNTQwMDA5NjU2LC04MTkw
+NzQyNDMsOTI4NTI3ODg1LDQxMTg4OTQ0LC0zMDEwOTUxMDAsLT
+Q1MDM2Nzg4MSwtMTgxMzI3MTIyMSwxMTEzMDg4NTUyLC05NjU4
+MDk0NzZdfQ==
 -->
