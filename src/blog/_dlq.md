@@ -98,7 +98,7 @@ Starting with [AMQP 0-9-1](https://www.rabbitmq.com/tutorials/amqp-concepts#queu
 AMQP 1.0 does not define a standard for DLQs, so different brokers require different solutions:
 
 - RabbitMQ's [dead letter exchanges](https://www.rabbitmq.com/docs/dlx) can route rejected, TTL-expired, and max delivery-limit reached (with quorum queues) messages to a DLQ.
-- Apache ActiveMQ's [dead letter handling](https://activemq.apache.org/components/classic/documentation/message-redelivery-and-dlq-handling) can route rejected and TTL-expired messages to a DLQ. Consumers have to implement their own retry limits.
+- Apache ActiveMQ's [dead letter handling](https://activemq.apache.org/components/classic/documentation/message-redelivery-and-dlq-handling) can route rejected and TTL-expired messages to a DLQ. Retry limits are enforced by the broker redelivery plugin or manually by the consumer.
 
 TODO?
 
@@ -177,11 +177,11 @@ Other event streaming systems such as [Apache Pulsar](https://pulsar.apache.org/
 - Confluent: [What is Kafka Dead Letter Queue?](https://www.confluent.io/learn/kafka-dead-letter-queue/#why-use-a-kafka-dead-letter-queue)
 - Microsoft Azure: [Overview of Service Bus dead-letter queues](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-dead-letter-queues#the-dead-letter-queue)
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbNTg1MDU3NzU3LDE1NzU1MDk1NjcsNjMzOD
-Y0MjQyLC02ODM2NTEyMDUsMjAwMTg1MjA4LDUwOTIxNjI5NCwt
-MTcwNDU2NjI3OSwxNDgyNTExNTg1LDE2NTExNzQxNzQsLTE0NT
-ExNDE4MDAsMTYyNzc1MDI0MSw1NzM4ODA4NjUsMzczMDg4MTQw
-LC0xMTQ4NjE3MzUzLDEyMzc2NjEyMDIsLTE1NDAwMDk2NTYsLT
-gxOTA3NDI0Myw5Mjg1Mjc4ODUsNDExODg5NDQsLTMwMTA5NTEw
-MF19
+eyJoaXN0b3J5IjpbMjA1NzA3MzI2NywxNTc1NTA5NTY3LDYzMz
+g2NDI0MiwtNjgzNjUxMjA1LDIwMDE4NTIwOCw1MDkyMTYyOTQs
+LTE3MDQ1NjYyNzksMTQ4MjUxMTU4NSwxNjUxMTc0MTc0LC0xND
+UxMTQxODAwLDE2Mjc3NTAyNDEsNTczODgwODY1LDM3MzA4ODE0
+MCwtMTE0ODYxNzM1MywxMjM3NjYxMjAyLC0xNTQwMDA5NjU2LC
+04MTkwNzQyNDMsOTI4NTI3ODg1LDQxMTg4OTQ0LC0zMDEwOTUx
+MDBdfQ==
 -->
