@@ -4,7 +4,7 @@ title: Avoiding Blanket Statements
 date: 2022-05-06T20:33:00
 image: https://unsplash.com/photos/hCb3lIB8L8E
 tags:
-- collaboration
+- collaborationareer
 - opinion
 
 ---
@@ -99,3 +99,6 @@ It is easy for blanket statements to come across as unhelpful or inflammatory fo
 - Offer solutions to perceived problems, or ask questions to gain understanding
 - Avoid speaking in absolutes
 - Avoid collective pronouns, instead using "I" sentences
+<!--stackedit_data:
+eyJoaXN0b3J5IjpbLTYzOTg5MjQzMF19
+-->
