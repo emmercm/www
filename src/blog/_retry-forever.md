@@ -20,9 +20,12 @@ We have planned for realistic failure, and the system will autorecover without h
 
 So I've found myself saying out loud:
 
-> If it is always safe for your system to retry processing, why not retry forever, or at least a very l?
+> If it is always safe for your system to retry processing, why not retry forever, or at least a very long time?
 
-## Why
+## When it's not safe
+
+
+
 I recently created a service that:
 
 1. Consumes object updates from a queue.
@@ -34,6 +37,6 @@ Why would your event consumer only retry for 10 minutes if it could retry for da
 
 (A reason why you might not is retries might block the head of the queue)
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbLTU1NDM4OTg3NSwyOTEwMzk2MzksNTg1NT
+eyJoaXN0b3J5IjpbLTI1NDQ4NzAzNSwyOTEwMzk2MzksNTg1NT
 gwMjU3XX0=
 -->
