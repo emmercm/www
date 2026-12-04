@@ -18,6 +18,11 @@ Ignoring the fact that these microservices aren't allowed to fall too far behind
 
 We have planned for realistic failure, and the system will autorecover without human intervention. The on-call engineer will be [paged on high latency that may be customer-visible](/blog/alert-on-symptoms-not-causes), and while some work may be required to mitigate the downstream outage, the remediation of processing the updates will be automatic.
 
+So I've found myself saying out loud:
+
+> If it is always safe for your system to retry processing, why not retry forever, or at least a very l?
+
+## Why
 I recently created a service that:
 
 1. Consumes object updates from a queue.
@@ -29,6 +34,6 @@ Why would your event consumer only retry for 10 minutes if it could retry for da
 
 (A reason why you might not is retries might block the head of the queue)
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbLTcyMTg1MjU2NywyOTEwMzk2MzksNTg1NT
+eyJoaXN0b3J5IjpbLTU1NDM4OTg3NSwyOTEwMzk2MzksNTg1NT
 gwMjU3XX0=
 -->
