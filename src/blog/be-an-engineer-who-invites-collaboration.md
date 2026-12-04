@@ -4,7 +4,7 @@ title: Be an Engineer Who Invites Collaboration
 date: 2025-11-23T22:34:00
 image: https://unsplash.com/photos/white-concrete-building-under-blue-sky-during-daytime-IIzQUKls5Sc
 tags:
-- collaboration
+- collaborationareer
 - opinion
 
 ---
@@ -55,3 +55,6 @@ Second, some reasons why actively inviting others to collaborate can matter to y
 ## Conclusion
 
 It takes vulnerability to invite others into your process, especially when you don't have all the answers yet. But I think it is your _responsibility_ to help grow others through invitation to collaborate.
+<!--stackedit_data:
+eyJoaXN0b3J5IjpbMTgxMTk0Mzk2XX0=
+-->
