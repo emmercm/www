@@ -26,7 +26,7 @@ So I've found myself saying out loud:
 
 Some examples of when you _wouldn't_ want to retry forever are:
 
-- **If your safety comes from queue ordering guarantees.** If you're using strict ordering guarantees with your
+- **If your safety comes from queue ordering guarantees.** If your microservice can't protect against out-of-order updates on its own and it relies on your message queueing service to maintain a strict order, then retrying forever would leave you vulnerable
 
 I recently created a service that:
 
@@ -39,6 +39,6 @@ Why would your event consumer only retry for 10 minutes if it could retry for da
 
 (A reason why you might not is retries might block the head of the queue)
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbLTI2Mjc3NzM5OSwyOTEwMzk2MzksNTg1NT
+eyJoaXN0b3J5IjpbMTI0NzI4OTkyNCwyOTEwMzk2MzksNTg1NT
 gwMjU3XX0=
 -->
