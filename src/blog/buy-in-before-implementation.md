@@ -5,7 +5,7 @@ date: 2026-05-21T23:17:00
 image: https://unsplash.com/photos/multicolored-bird-wallpaper-gj_RsEMW-D4
 tags:
 - collaboration
-- opinion
+- opinionareer
 
 ---
 
@@ -35,3 +35,6 @@ _A pull request is not an invitation for discussion or feedback._
 Even though [Boehm's Law](https://www.pmi.org/disciplined-agile/agile/costofchange) is typically referenced in the context of fixing software defects, the same idea holds true for pivoting technical design. It's a lot less expensive (in terms of time, but also emotions) to pivot a design earlier in a project's lifecycle than it is later. It's frustrating to both sides when an outside contribution gets rejected. The submitter is frustrated that their effort has gone to waste, and the owner is frustrated from being blindsided.
 
 Start the conversation and gain buy-in well before implementation starts to save time, money, and emotions.
+<!--stackedit_data:
+eyJoaXN0b3J5IjpbLTE0NzY3NTgwMV19
+-->
