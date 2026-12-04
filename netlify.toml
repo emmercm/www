@@ -41,5 +41,5 @@
   from = "/blog/tag/career"
   to = "/blog/tag/collaboration"
 [[redirects]]
-from = "/blog/tag/life"
-to = "/blog/tag/personal"
+  from = "/blog/tag/life"
+  to = "/blog/tag/personal"
