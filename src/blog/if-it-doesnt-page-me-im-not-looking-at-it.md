@@ -6,6 +6,7 @@ image: https://unsplash.com/photos/abstract-dark-landscape-with-textured-mountai
 tags:
 - alerting
 - opinion
+- sre
 
 ---
 
@@ -60,3 +61,6 @@ What do I think is frequently a waste of my concentration? Anything that isn't a
 ## Conclusion
 
 The next time you see an alert fire that no one has acted on in months, just delete it.
+<!--stackedit_data:
+eyJoaXN0b3J5IjpbLTE0OTk4Mjk2MjddfQ==
+-->
