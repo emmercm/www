@@ -4,7 +4,7 @@ title: Career Gratitude in 2026
 date: 2026-11-26T18:46:00
 related_ignore: true
 tags:
-- personal
+- personallife
 
 ---
 
@@ -47,3 +47,6 @@ This year, I'm thankful for everyone who maintains or responsibly participates i
 ## Partners in my leadership chain
 
 I mentioned this last year, and even though my leadership chain completely changed this year, I still think it's true. I have a strong relationship with my engineering leaders, and it cuts both ways. It makes my daily life so much better than it could be. I trust that my leaders are steering our organization in the right direction and toward the right outcomes, and they trust that I make long-term beneficial decisions and appropriate trade-offs.
+<!--stackedit_data:
+eyJoaXN0b3J5IjpbLTg5Mzc0OTg3NF19
+-->
