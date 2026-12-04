@@ -4,7 +4,7 @@ title: Career Gratitude in 2025
 date: 2025-11-27T19:23:00
 related_ignore: true
 tags:
-- life
+- personal
 
 ---
 

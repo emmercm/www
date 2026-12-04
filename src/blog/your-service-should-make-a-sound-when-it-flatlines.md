@@ -4,8 +4,9 @@ title: Your Service Should Make a Sound When it Flatlines
 date: 2025-12-19T05:41:00
 image: https://unsplash.com/photos/bokeh-photography-of-red-lights-Egl6z2tZAdw
 tags:
+- alerting
 - microservices
-- sre
+- observability
 
 ---
 

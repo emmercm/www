@@ -4,6 +4,7 @@ title: Inner vs. Outer Joins
 date: 2022-04-29T23:18:00
 tags:
 - databases
+- fundamentals
 
 ---
 

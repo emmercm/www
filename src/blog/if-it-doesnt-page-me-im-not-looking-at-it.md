@@ -4,8 +4,8 @@ title: If It Doesn't Page Me, I'm Not Looking at It
 date: 2026-03-17T02:56:00
 image: https://unsplash.com/photos/abstract-dark-landscape-with-textured-mountain-peaks-HxtvH28DSVM
 tags:
+- alerting
 - opinion
-- sre
 
 ---
 

@@ -4,10 +4,11 @@ title: I Don't Want to Have to Think About It
 date: 2025-07-26T19:38:00
 image: https://unsplash.com/photos/a-statue-of-a-person-sitting-on-a-chair-in-front-of-a-desk-63hYwd9J0X0
 tags:
+- alerting
 - ci-cd
 - opinion
 - microservices
-- sre
+- reliability
 
 ---
 

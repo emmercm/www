@@ -4,6 +4,7 @@ title: Who Is Your Audience and What Do They Do?
 date: 2026-08-27T03:28:00
 image: https://unsplash.com/photos/a-person-sitting-at-a-desk-with-a-laptop-and-headphones--XXG_cjF2zU
 tags:
+- fundamentals
 - writing
 
 ---

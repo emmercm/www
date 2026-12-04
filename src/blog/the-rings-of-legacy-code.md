@@ -4,7 +4,7 @@ title: The Rings of Legacy Code
 date: 2025-11-29T02:01:00
 image: https://unsplash.com/photos/a-close-up-of-a-circular-pattern-on-a-wall-WHBWT21ZLJw
 tags:
-- career
+- collaboration
 - opinion
 
 ---

@@ -2,12 +2,16 @@ agile:
   title: Agile
   color: agile
 
+alerting:
+  title: Alerting
+  color: pagerduty
+
 books:
   title: Books
   color: goodreads
 
-career:
-  title: Career
+collaboration:
+  title: Collaboration
   color: purple
 
 ci-cd:
@@ -22,6 +26,10 @@ databases:
 docker:
   title: Docker
   color: docker
+
+fundamentals:
+  title: Fundamentals
+  color: 2020
 
 git:
   title: Git
@@ -47,9 +55,13 @@ kubernetes:
   title: Kubernetes
   color: kubernetes
 
-life:
-  title: Life
+leadership:
+  title: Leadership
   color: 2023
+
+personal:
+  title: Personal
+  color: 2011
 
 macos:
   title: macOS
@@ -65,7 +77,7 @@ metalsmith:
 
 microservices:
   title: Microservices
-  color: indigo
+  color: 2022
 
 mysql:
   title: MySQL
@@ -74,6 +86,10 @@ mysql:
 node.js:
   title: Node.js
   color: node
+
+observability:
+  title: Observability
+  color: datadog
 
 opinion:
   title: Opinion
@@ -87,6 +103,10 @@ python:
   title: Python
   color: python
 
+reliability:
+  title: Reliability
+  color: 2019
+
 renovate:
   title: Mend Renovate
   color: renovate
@@ -98,6 +118,10 @@ shell:
 sre:
   title: Site Reliability Engineering
   color: incidentio
+
+streaming:
+  title: Streaming
+  color: pulsar
 
 testing:
   title: Testing

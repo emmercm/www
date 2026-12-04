@@ -3,6 +3,7 @@
 title: Preparing for Incidents With Tabletop Exercises
 date: 2026-11-17T02:00:00
 tags:
+- leadership
 - sre
 
 ---

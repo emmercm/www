@@ -5,6 +5,8 @@ image: https://unsplash.com/photos/zC97zwviFLk
 date: 2022-08-07T20:13:00
 tags:
 - agile
+- collaboration
+- leadership
 - opinion
 
 ---

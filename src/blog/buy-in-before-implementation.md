@@ -4,7 +4,8 @@ title: Buy-In Before Implementation
 date: 2026-05-21T23:17:00
 image: https://unsplash.com/photos/multicolored-bird-wallpaper-gj_RsEMW-D4
 tags:
-- career
+- collaboration
+- opinion
 
 ---
 
