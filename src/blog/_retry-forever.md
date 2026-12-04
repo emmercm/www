@@ -26,19 +26,8 @@ So I've found myself saying out loud:
 
 Some examples of when you _wouldn't_ want to retry forever are:
 
-- **If your safety comes from queue ordering guarantees.** If your microservice can't protect against out-of-order updates on its own and it relies on your message queueing service to maintain a strict order, then retrying forever would leave you vulnerable
-
-I recently created a service that:
-
-1. Consumes object updates from a queue.
-2. Upserts the object to a data store if it is newer than what exists (if anything), returning the previous value.
-3. Compares the new object state against the previous state.
-4. Performs some processing
-
-Why would your event consumer only retry for 10 minutes if it could retry for days without causing a correctness problem?
-
-(A reason why you might not is retries might block the head of the queue)
+- **If your safety comes from queue ordering guarantees.** If your microservice can't protect against out-of-order updates on its own and it relies on your message queueing service to maintain a strict order, then retrying forever would leave you vulnerable to poison messages. To protect against this, you may want to consider a [dead letter queue (DLQ)](/blog/what-is-a-dead-letter-queue).
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbMTI0NzI4OTkyNCwyOTEwMzk2MzksNTg1NT
+eyJoaXN0b3J5IjpbMTY0OTA5MTU3NSwyOTEwMzk2MzksNTg1NT
 gwMjU3XX0=
 -->
