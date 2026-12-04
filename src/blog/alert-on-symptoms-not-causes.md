@@ -6,7 +6,7 @@ image: https://unsplash.com/photos/tissues-are-in-a-black-box-with-shadows-reb3P
 tags:
 - alerting
 - fundamentals
-- microservices
+- microservicessre
 
 ---
 
@@ -119,3 +119,6 @@ My opinion is generally this: an alert means that I need to take action _now_. T
 - Google: [Why Focus on Symptoms, Not Causes?](https://cloud.google.com/blog/topics/developers-practitioners/why-focus-symptoms-not-causes)
 - Datadog: [Monitoring 101: Investigating performance issues](https://www.datadoghq.com/blog/monitoring-101-investigation/)
 - O'Reilly: [Observability Engineering, 2nd Edition](https://www.oreilly.com/library/view/observability-engineering-2nd/9781098179915/)
+<!--stackedit_data:
+eyJoaXN0b3J5IjpbLTQwODk2ODE5M119
+-->
