@@ -4,7 +4,7 @@ title: Career Gratitude in 2025
 date: 2025-11-27T19:23:00
 related_ignore: true
 tags:
-- personal
+- personallife
 
 ---
 
@@ -54,3 +54,6 @@ This year I'm thankful for executives at my company who:
 - Haven't forced a return to office, and are instead hiring in offices they want to grow
 - Haven't limited promotion opportunity for remote employees
 - Haven't instituted a "use AI every day or be fired" type of policy that's become popular in software engineering
+<!--stackedit_data:
+eyJoaXN0b3J5IjpbLTE5ODE3NTE5MDJdfQ==
+-->
