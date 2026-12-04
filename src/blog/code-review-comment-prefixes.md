@@ -4,7 +4,7 @@ title: Code Review Comment Prefixes
 image: https://unsplash.com/photos/8JFMYz-a8Xo
 date: 2020-11-06T21:32:00
 tags:
-- collaboration
+- collaborationareer
 - github
 
 ---
@@ -90,3 +90,6 @@ Given remote work is the new norm, any little communication improvements like th
 - [Conventional Comments](https://conventionalcomments.org/#labels)
 - Sourcegraph's engineering handbook section on [code reviews](https://about.sourcegraph.com/handbook/engineering/code_reviews#what-makes-an-effective-code-review)
 - Stack Overflow's "[How to Make Good Code Reviews Better](https://stackoverflow.blog/2019/09/30/how-to-make-good-code-reviews-better/)"
+<!--stackedit_data:
+eyJoaXN0b3J5IjpbMTc5MzAxMzE0Ml19
+-->
