@@ -5,8 +5,8 @@ image: https://unsplash.com/photos/80sv993lUKI
 date: 2019-08-24T01:11:00
 tags:
 - fundamentals
-- microservices
-- reliability
+- microservicescareer
+- sreliability
 
 ---
 
@@ -112,3 +112,6 @@ After the bad code has been reverted out of the branch only then is it safe to s
 ## Conclusion
 
 Every developer breaks production at least a couple of times in their career, but hopefully it's treated as a learning moment rather than a time to place blame. If you keep in mind all the questions posed here it's likely you'll make fewer mistakes. Eventually deployments will become second nature!
+<!--stackedit_data:
+eyJoaXN0b3J5IjpbMjExMDU5NDExM119
+-->
