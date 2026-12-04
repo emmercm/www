@@ -5,7 +5,7 @@ date: 2023-11-08T00:52:00
 permalink: blog/discussion-guide-the-staff-engineer-s-path
 tags:
 - books
-- leadership
+- leadershipcareer
 
 ---
 
@@ -82,3 +82,6 @@ _Resources mentioned in the book: [resource list](https://noidea.dog/staff-resou
 
 - One suggestion the author gives is to track some number of key job satisfaction points over time, to be able to plot a trend line. Do you do this, or something like it? Is it effective for you?
 - It's easy to forget that the 4-5 years it can take to become "senior" is not a long time in one's career. Do you have a personal story where you realized there is still so much that you don't know, especially after being promoted to a senior developer?
+<!--stackedit_data:
+eyJoaXN0b3J5IjpbLTE1NjEyMDk0Ml19
+-->
