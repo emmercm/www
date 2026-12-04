@@ -8,7 +8,7 @@ tags:
 - ci-cd
 - opinion
 - microservices
-- reliability
+- sreliability
 
 ---
 
@@ -62,3 +62,6 @@ My goal was to gain confidence that my services wouldn't start experiencing exce
 Obviously, this testing strategy isn't fool-proof. My end-to-end runtime testing doesn't have a particularly high test coverage by lines of code. Instead, it aims to cover a high percentage of API traffic. The next step I want to take with these services is to make use of [canary deployments](https://martinfowler.com/bliki/CanaryRelease.html?ref=wellarchitected) to reduce the blast radius of bugs that make their way to production.
 
 I greatly increased my team's confidence in these services, making their deployment less of a ceremony. Adding guardrails allowed me to think less about running this service in production.
+<!--stackedit_data:
+eyJoaXN0b3J5IjpbLTc5MDc5NTE4NV19
+-->
