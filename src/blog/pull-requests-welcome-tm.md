@@ -4,7 +4,7 @@ title: Pull Requests Welcome™
 image: https://unsplash.com/photos/lD-xTvjCgJo
 date: 2020-02-15 16:25:00
 tags:
-- collaboration
+- collaborationareer
 - opinion
 
 ---
@@ -60,3 +60,6 @@ Pick a project that has a variety of stakeholders. If the project only benefits 
 - GitHub's whitepaper "[Introduction to innersource](https://resources.github.com/whitepapers/introduction-to-innersource/)"
 - Andy Oram's free book "[Getting Started with InnerSource](https://www.oreilly.com/programming/free/getting-started-with-innersource.csp)"
 - InfoQ's article "[Inner Source—Adopting Open Source Development Practices in Organizations](https://www.infoq.com/articles/inner-source-open-source-development-practices/)"
+<!--stackedit_data:
+eyJoaXN0b3J5IjpbNzEyMjkwMjI0XX0=
+-->
