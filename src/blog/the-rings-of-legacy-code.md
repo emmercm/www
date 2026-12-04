@@ -4,7 +4,7 @@ title: The Rings of Legacy Code
 date: 2025-11-29T02:01:00
 image: https://unsplash.com/photos/a-close-up-of-a-circular-pattern-on-a-wall-WHBWT21ZLJw
 tags:
-- collaboration
+- collaborationareer
 - opinion
 
 ---
@@ -20,3 +20,6 @@ I've been thinking about the mindset option a lot this year, in the context of i
 > You and I are both better developers than we were a couple of years ago. We've worked with new people who have brought new ideas, have experience with more design patterns, and have worked with code long enough to understand the pitfalls of past decisions. And everyone else in the company has grown, too, and is likely making decisions that you'd agree with now.
 
 And who knows, maybe you'll both disagree with those decisions in another couple of years.
+<!--stackedit_data:
+eyJoaXN0b3J5IjpbLTE2MjMzMzExNjBdfQ==
+-->
