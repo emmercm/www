@@ -12,6 +12,8 @@ My current team at work is responsible for a lot of data ingestion, much of it c
 2. Upsert the data to a data store, protecting against out-of-order writes with timestamps or optimistic locking
 3. Do some processing, likely emitting side-effects if the new data is meaningfully different from the previous
 
+The data store and downstream services can have an outage at any time, and they do.
+
 I recently created a service that:
 
 1. Consumes object updates from a queue.
@@ -23,6 +25,6 @@ Why would your event consumer only retry for 10 minutes if it could retry for da
 
 (A reason why you might not is retries might block the head of the queue)
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbLTg2NDE3NjAzOSwyOTEwMzk2MzksNTg1NT
-gwMjU3XX0=
+eyJoaXN0b3J5IjpbLTIzMTk1MzYyLDI5MTAzOTYzOSw1ODU1OD
+AyNTddfQ==
 -->
