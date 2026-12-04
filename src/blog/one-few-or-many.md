@@ -6,7 +6,7 @@ updated: 2025-11-25T16:13:00
 permalink: blog/one-few-or-many
 image: https://unsplash.com/photos/a-close-up-of-a-computer-screen-Ke1OwjOUhm4
 tags:
-- career
+- fundamentals
 - sre
 
 ---

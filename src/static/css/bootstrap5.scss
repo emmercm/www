@@ -2016,7 +2016,7 @@ $theme-colors: map.merge($theme-colors, (
   "goodreads": #553B08,
   "gremlin": #67B643,
   "incidentio": #FF554A,
-  "java": #FFA518,
+  "java": color.adjust(#FFA518, $lightness: -10%),
   "kubernetes": #316CE6,
   "metalsmith": #262727,
   "mysql": #2C7493,

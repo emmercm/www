@@ -5,7 +5,7 @@ date: 2024-03-05T01:04:00
 updated: 2024-03-05T22:25:00
 image: https://unsplash.com/photos/person-sitting-front-of-laptop-mfB1B1s4sMc
 tags:
-- career
+- leadership
 - opinion
 - writing
 

@@ -4,7 +4,9 @@ title: Alert on Symptoms, Not Causes
 date: 2026-11-25T03:16:00
 image: https://unsplash.com/photos/tissues-are-in-a-black-box-with-shadows-reb3PdWuuEo
 tags:
-- sre
+- alerting
+- fundamentals
+- microservices
 
 ---
 

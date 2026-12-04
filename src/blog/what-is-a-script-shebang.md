@@ -3,6 +3,7 @@
 title: What is a Script "Shebang"?
 date: 2025-11-26T05:07:00
 tags:
+- fundamentals
 - shell
 shellcheck:
   exclude:
