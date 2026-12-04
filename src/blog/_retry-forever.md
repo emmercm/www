@@ -22,7 +22,7 @@ So I've found myself saying out loud:
 
 > If it is always safe for your system to retry processing, why not retry forever, or at least a very long time?
 
-I value systems that value my time by not requiring more attention than necessary.
+I value systems that value my time by [not requiring more attention than necessary](/blog/i-dont-want-to-have-to-think-about-it).
 
 ## When it's not safe
 
@@ -30,6 +30,6 @@ Some examples of when you _wouldn't_ want to retry forever are:
 
 - **If your safety comes from queue ordering guarantees.** If your microservice can't protect against out-of-order updates on its own and it relies on your message queueing service to maintain a strict order, then retrying forever would leave you vulnerable to poison messages. To protect against this, you may want to consider a [dead letter queue (DLQ)](/blog/what-is-a-dead-letter-queue).
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbLTI2ODczMzU3MywyOTEwMzk2MzksNTg1NT
+eyJoaXN0b3J5IjpbLTE1NTgxOTAyNiwyOTEwMzk2MzksNTg1NT
 gwMjU3XX0=
 -->
