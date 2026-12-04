@@ -12,9 +12,9 @@ My current team at work is responsible for a lot of data ingestion, much of it c
 2. Upsert the data to a data store, protecting against out-of-order updates with timestamps or optimistic locking
 3. Do some processing, likely emitting side-effects if the new data is meaningfully different from the previous
 
-The data store and downstream services can have an outage at any time, and they do. Consumed messages that fail to process are negatively acknowledged, such that they will be retried. The retries are safe because the data store writes protect against out-of-order updates.
+The data store and downstream services can have an outage at any time, and they do. Consumed messages that fail to process are negatively acknowledged, such that they will be retried.
 
-Ignoring the fact that these microservices aren't allowed to fall too far behind because they have latency SLOs to uphold, it doesn't matter if they have a max retry window of 10 minutes, 10 hours, or 10 days.
+Ignoring the fact that these microservices aren't allowed to fall too far behind because they have latency SLOs to uphold, it doesn't matter if they have a max retry window of 10 minutes, 10 hours, or 10 days. The microservices protect against out-of-order updates, 
 
 I recently created a service that:
 
@@ -27,6 +27,6 @@ Why would your event consumer only retry for 10 minutes if it could retry for da
 
 (A reason why you might not is retries might block the head of the queue)
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbLTQ0NDk5MzMwNiwyOTEwMzk2MzksNTg1NT
+eyJoaXN0b3J5IjpbMTE1NDYyNjk1OSwyOTEwMzk2MzksNTg1NT
 gwMjU3XX0=
 -->
