@@ -16,7 +16,7 @@ The data store and downstream services can have an outage at any time, and they 
 
 Ignoring the fact that these microservices aren't allowed to fall too far behind because they have latency [SLOs](/blog/slis-slos-and-slas-what-are-they) to uphold, it doesn't matter if they have a max retry window of 10 minutes, 10 hours, or 10 days. The microservices protect against out-of-order updates, so retries remain safe forever.
 
-We have planned for realistic failure, and the system will autorecover without human intervention. The on-call engineer will be paged on high latency that may be customer-visible, but the remediation will be automatic.
+We have planned for realistic failure, and the system will autorecover without human intervention. The on-call engineer will be [paged on high latency that may be customer-visible](/blog/alert-on-symptoms-not-causes), and while some work may be required to mitigate the downstream outage, the remediation of processing the updates will be automatic.
 
 I recently created a service that:
 
@@ -29,6 +29,6 @@ Why would your event consumer only retry for 10 minutes if it could retry for da
 
 (A reason why you might not is retries might block the head of the queue)
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbLTcxODgyMTUxMSwyOTEwMzk2MzksNTg1NT
+eyJoaXN0b3J5IjpbLTcyMTg1MjU2NywyOTEwMzk2MzksNTg1NT
 gwMjU3XX0=
 -->
