@@ -22,7 +22,7 @@ Sometimes it helps to be the new person on a team, or in the case of these servi
 
 And to get to my goal, they needed:
 
-- Automated alerting tied to SLOs and business metrics
+- Automated alerting tied to [SLOs](/blog/slis-slos-and-slas-what-are-they) and business metrics
 - Safe deploys, such that CI/CD could take care of dependency updates
 - Meaningful end-to-end tests that avoided mocking wherever possible
 
