@@ -8,9 +8,9 @@ If there is no difference between retrying a request for 10 minutes and 10 hours
 
 My current team at work is responsible for a lot of data ingestion, much of it coming through streams. Many of these microservices look similar:
 
-1. Perform some basic validation on the data
+1. Do some basic validation on the data
 2. Upsert the data to a data store, protecting against out-of-order writes with timestamps or optimistic locking
-3. 
+3. Do some processing, likely emitting side-effects if the new data is meaningfully different from the previous
 
 I recently created a service that:
 
@@ -23,6 +23,6 @@ Why would your event consumer only retry for 10 minutes if it could retry for da
 
 (A reason why you might not is retries might block the head of the queue)
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbLTg0MTc1OTA1OCwyOTEwMzk2MzksNTg1NT
+eyJoaXN0b3J5IjpbLTg2NDE3NjAzOSwyOTEwMzk2MzksNTg1NT
 gwMjU3XX0=
 -->
