@@ -170,8 +170,10 @@
       fill: var(--#{$prefix}secondary-bg-subtle) !important;
       stroke: var(--#{$prefix}secondary-color) !important;
     }
+    .actor-box,
     .actor-box tspan {
       fill: var(--#{$prefix}body-color) !important;
+      stroke: none !important;
     }
     .actor-line {
       fill: var(--#{$prefix}secondary-color) !important;

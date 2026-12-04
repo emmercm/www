@@ -52,7 +52,7 @@ You should create automated alerts to alert an on-call engineer to DLQ queue dep
 
 If you have a latency [SLO or SLA](/blog/slis-slos-and-slas-what-are-they) guarantee to process messages within a certain time after production, routing messages to a DLQ may cause you to break it because of the time required for a human to analyze them.
 
-<!-- TODO: link why not retry forever -->
+Consider setting a [retry policy](/blog/why-not-retry-forever) that allows for automatic recovery after an extended outage, if possible.
 
 ## Poison messages
 
