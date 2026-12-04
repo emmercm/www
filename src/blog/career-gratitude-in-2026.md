@@ -4,7 +4,7 @@ title: Career Gratitude in 2026
 date: 2026-11-26T18:46:00
 related_ignore: true
 tags:
-- life
+- personal
 
 ---
 

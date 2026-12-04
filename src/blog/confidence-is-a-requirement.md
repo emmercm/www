@@ -4,7 +4,6 @@ title: Confidence is a Requirement
 date: 2026-05-06T02:14:00
 image: https://unsplash.com/photos/white-and-black-no-smoking-sign-on-body-of-water-during-daytime-y-TVmSEWLO4
 tags:
-- career
 - opinion
 - testing
 

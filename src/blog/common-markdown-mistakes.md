@@ -3,6 +3,7 @@
 title: Common Markdown Mistakes
 date: 2020-11-10T02:12:00
 tags:
+- fundamentals
 - markdown
 
 ---

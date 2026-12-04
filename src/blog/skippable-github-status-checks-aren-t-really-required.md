@@ -6,6 +6,7 @@ permalink: blog/skippable-github-status-checks-aren-t-really-required
 tags:
 - ci-cd
 - github
+- testing
 
 ---
 

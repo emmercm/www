@@ -3,7 +3,9 @@
 title: What is a Dead Letter Queue?
 date: 2026-12-03T06:30:00
 tags:
-- sre
+- fundamentals
+- reliability
+- streaming
 
 ---
 

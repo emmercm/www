@@ -4,7 +4,8 @@ title: Tell Someone You Appreciate Them
 date: 2026-11-27T20:35:00
 image: https://unsplash.com/photos/assorted-pendant-lights-hanging-on-ceiling-oxjo1IQBK7M
 tags:
-- career
+- collaboration
+- opinion
 
 ---
 

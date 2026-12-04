@@ -5,7 +5,6 @@ date: 2025-03-27T03:29:00
 tags:
 - agile
 - books
-- career
 - testing
 
 ---

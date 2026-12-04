@@ -3,6 +3,7 @@
 title: Debugging Remote Jest Tests
 date: 2020-02-21T02:09:00
 tags:
+- docker
 - node.js
 - testing
 
