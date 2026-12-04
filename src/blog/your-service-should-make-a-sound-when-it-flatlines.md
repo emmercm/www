@@ -6,7 +6,7 @@ image: https://unsplash.com/photos/bokeh-photography-of-red-lights-Egl6z2tZAdw
 tags:
 - alerting
 - microservices
-- observability
+- observabilitysre
 
 ---
 
@@ -59,3 +59,6 @@ Here are some common failure metrics to monitor, that when they pass a certain t
 ## Conclusion
 
 Thank about the services you operate now. If any of them died, would they make a loud noise like an EKG flatlining, or would you be none the wiser?
+<!--stackedit_data:
+eyJoaXN0b3J5IjpbLTc5OTk5NzY3NF19
+-->
