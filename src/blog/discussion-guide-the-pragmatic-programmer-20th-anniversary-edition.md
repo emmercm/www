@@ -5,6 +5,7 @@ date: 2025-03-27T03:29:00
 tags:
 - agile
 - books
+- career
 - testing
 
 ---
@@ -79,3 +80,6 @@ I run the engineering book club at my current company, [Attentive](https://www.a
 
 - **(Topic 49: Pragmatic Teams)** What team norms do you currently have that are generally well received and you find effective? Any new norms you wish your team would adopt?
 - **(Topic 50: Coconuts Don't Cut It)** What do you think your current team, organization, or company is cargo culting from other companies? Is it working for you?
+<!--stackedit_data:
+eyJoaXN0b3J5IjpbMTM5MTQxNTAzNF19
+-->
