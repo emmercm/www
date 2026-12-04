@@ -5,7 +5,7 @@ date: 2026-11-27T20:35:00
 image: https://unsplash.com/photos/assorted-pendant-lights-hanging-on-ceiling-oxjo1IQBK7M
 tags:
 - collaboration
-- opinion
+- opinionareer
 
 ---
 
@@ -20,3 +20,6 @@ I truly believe that the more you do for others the more you will receive back i
 If you appreciate a teammate who helped you through a difficult incident, tell them. If you appreciate a teammate who had a meaningful contribution to your project, tell them. If you appreciate a colleague outside your team who was a great collaborator, tell them. If you appreciate a leader who helps you or allows you to do your best work, tell them.
 
 Tell someone you appreciate them _today_.
+<!--stackedit_data:
+eyJoaXN0b3J5IjpbLTE2NDA2MTc0NjNdfQ==
+-->
