@@ -20,7 +20,7 @@ Brewer gave a keynote titled "[Towards Robust Distributed Systems](https://sites
 
 > You can have at most two of [consistency, availability, or tolerance to network partitions] for any shared-data system
 
-Seth Gilbert and Nancy Lynch
+Seth Gilbert and Nancy Lynch wrote a formal proof titled "[Brewer’s Conjecture and the Feasibility of Consistent, Available, Partition-Tolerant Web Services](https://users.ece.cmu.edu/~adrian/731-sp04/readings/GL-cap.pdf)"
 
 ## Definition of "consistency"
 
@@ -38,5 +38,5 @@ Eric Brewer and Armando Fox's article "Harvest, Yield, and Scalable Tolerant Sys
 
 - You can't choose when network partitions happen
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbLTE4MTE1NDk1NzcsLTIyMTA0Njk2OV19
+eyJoaXN0b3J5IjpbLTM2NzA3MTMxNywtMjIxMDQ2OTY5XX0=
 -->
