@@ -22,9 +22,9 @@ Brewer gave a keynote titled "[Towards Robust Distributed Systems](https://sites
 
 > You can have at most two of [consistency, availability, or tolerance to network partitions] for any shared-data system
 
-Seth Gilbert and Nancy Lynch wrote a formal proof titled "[Brewer’s Conjecture and the Feasibility of Consistent, Available, Partition-Tolerant Web Services](https://users.ece.cmu.edu/~adrian/731-sp04/readings/GL-cap.pdf)" in "[ACM SIGACT News, Volume 33, Issue 2](https://dl.acm.org/toc/sigact/2002/33/2)" June 2002 which had largely the same definition:
+Seth Gilbert and Nancy Lynch wrote a formal proof titled "[Brewer’s Conjecture and the Feasibility of Consistent, Available, Partition-Tolerant Web Services](https://users.ece.cmu.edu/~adrian/731-sp04/readings/GL-cap.pdf)" in "[ACM SIGACT News, Volume 33, Issue 2](https://dl.acm.org/toc/sigact/2002/33/2)" June 2002 which paraphrased the quote from the keynote:
 
-
+> it is impossible for a web service to provide the following three guarantees: consistency, availability, and partition-
 
 ## Definition of "consistency"
 
@@ -42,5 +42,5 @@ Eric Brewer and Armando Fox's article "Harvest, Yield, and Scalable Tolerant Sys
 
 - You can't choose when network partitions happen
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbMTc0Njc5MTM4LC0yMjEwNDY5NjldfQ==
+eyJoaXN0b3J5IjpbMjEzMzI1MDc0LC0yMjEwNDY5NjldfQ==
 -->
