@@ -1,6 +1,10 @@
 ---
 
 title: "The CAP Theorem: What It Is And Isn't"
+tags:
+- databases
+- fundamentals
+- reliability
 
 ---
 
@@ -12,9 +16,11 @@ The theorem first appeared in an article titled "[Harvest, Yield, and Scalable T
 
 > Strong Consistency, High Availability, Partition-resilience: Pick at most 2.
 
-Brewer gave a keynote titled "[Towards Robust Distributed Systems](https://sites.cs.ucsb.edu/~rich/class/cs293b-cloud/papers/Brewer_podc_keynote_2000.pdf)" at "ACM Symposium on Principles of Distributed Computing" on July 2000 stated:
+Brewer gave a keynote titled "[Towards Robust Distributed Systems](https://sites.cs.ucsb.edu/~rich/class/cs293b-cloud/papers/Brewer_podc_keynote_2000.pdf)" at "ACM Symposium on Principles of Distributed Computing" (PODC) on July 2000 where it was rephrased to:
 
 > You can have at most two of [consistency, availability, or tolerance to network partitions] for any shared-data system
+
+Seth Gilbert and Nancy Lynch
 
 ## Definition of "consistency"
 
@@ -32,5 +38,5 @@ Eric Brewer and Armando Fox's article "Harvest, Yield, and Scalable Tolerant Sys
 
 - You can't choose when network partitions happen
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbNDQ2NjQ2MzQ0LC0yMjEwNDY5NjldfQ==
+eyJoaXN0b3J5IjpbLTE4MTE1NDk1NzcsLTIyMTA0Njk2OV19
 -->
