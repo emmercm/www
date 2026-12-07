@@ -12,7 +12,7 @@ tags:
 
 I recently completed a migration project at work where my team was taking over and consolidating the responsibility of some data processing. Many different teams were ingesting and processing similar data from different sources in different services, leading to poor traceability and [observability](/blog/tag/observability). The team upstream of mine that's responsible for data ingestion at the edge also wanted to modernize their pipeline, so we worked together to define new, clearer boundaries between our systems.
 
-A lot business logic and data mapping code was shifted around. After months of iterating and shadow testing to make sure the new pipeline behaved like the old, we were ready to cut over. The old pipeline would be shut off 
+A lot business logic and data mapping code was shifted around. After months of iterating and shadow testing to make sure the new pipeline behaved like the old, we were ready to cut over. We
 
 We had double and trip checked everything we could think of, and had caught several issues along the way that would have been client-visible. The distributed nature of both of our systems made programmatic testing difficult, but shadow testing gave us [confidence](/blog/confidence-is-a-requirement) in a go/no-go decision.
 
@@ -24,6 +24,6 @@ We knew we had all the necessary [alerts](/blog/tag/alerting) in place in case s
 
 Our shadow testing pipeline had too much latency
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbLTc0Nzg3MjIzNCwxNTM1OTU3MTA1LC0xMz
-k1NDUzODQyLC0xODc1MzczMzk1LDEyMTQzMjk2MzZdfQ==
+eyJoaXN0b3J5IjpbLTE2MTcyNTU5NjksMTUzNTk1NzEwNSwtMT
+M5NTQ1Mzg0MiwtMTg3NTM3MzM5NSwxMjE0MzI5NjM2XX0=
 -->
