@@ -10,6 +10,10 @@ Eric Brewer's keynote titled "[Towards Robust Distributed Systems](https://sites
 
 ## Definition of "consistency"
 
+Eric Brewer and Armando Fox's 
+
+> strong consistency means single-copy ACID [13] consistency
+
 (linearizability)
 
 ## Definition of "availability"
@@ -20,5 +24,5 @@ Eric Brewer's keynote titled "[Towards Robust Distributed Systems](https://sites
 
 - You can't choose when network partitions happen
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbLTIyMTA0Njk2OV19
+eyJoaXN0b3J5IjpbLTE1OTY1OTgxNSwtMjIxMDQ2OTY5XX0=
 -->
