@@ -12,19 +12,19 @@ tags:
 
 I recently completed a migration project at work where my team was taking over and consolidating the responsibility of some data processing. Many different teams were ingesting and processing similar data from different sources in different services, leading to poor traceability and [observability](/blog/tag/observability). The team upstream of mine that's responsible for data ingestion at the edge also wanted to modernize their pipeline, so we worked together to define new, clearer boundaries between our systems.
 
-A lot business logic and data mapping code was shifted around. After months of iterating and shadow testing to make sure the new pipeline behaved like the old, we were ready to cut over. The new pipeline would take over the side effects from the old pipeline, such that downstream systems would be none the wiser.
-
-We had double and trip checked everything we could think of, and had caught several issues along the way that would have been client-visible. The distributed nature of both of our systems made programmatic testing difficult, but shadow testing gave us [confidence](/blog/confidence-is-a-requirement) in a go/no-go decision.
+A lot business logic and data mapping code was shifted around. After months of iterating and shadow testing to make sure the new pipeline behaved like the old, we were ready to cut over. The new pipeline would take over the side effects from the old pipeline, such that downstream systems would be none the wiser. We had double and trip checked everything we could think of, and had caught several issues along the way that would have been client-visible. The distributed nature of both of our systems made programmatic testing difficult, but shadow testing gave us [confidence](/blog/confidence-is-a-requirement) in a go/no-go decision.
 
 We knew we had all the necessary [alerts](/blog/tag/alerting) in place in case something went wrong (immediately, or in the future), but we needed to answer:
 
-> How do I know that the cutover
+> How do I know that the cutover actually happened, and that it happened _correctly_?
+
+We had taken great care in testing the business logic, we had confidence in that, bu
 
 > After cutover, how will we know that the new pipeline working _correctly_?
 
 Our shadow testing pipeline had too much latency
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbLTY1NzEzNjI2NSwtMTYxNzI1NTk2OSwxNT
+eyJoaXN0b3J5IjpbLTMwNTA2MTEyMywtMTYxNzI1NTk2OSwxNT
 M1OTU3MTA1LC0xMzk1NDUzODQyLC0xODc1MzczMzk1LDEyMTQz
 Mjk2MzZdfQ==
 -->
