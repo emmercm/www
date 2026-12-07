@@ -14,7 +14,7 @@ tags:
 
 I recently completed a migration project at work where my team was taking over and consolidating the responsibility of some data processing. Many different teams were ingesting and processing similar data from different sources in different services, leading to poor traceability and [observability](/blog/tag/observability). The team upstream of mine that's responsible for data ingestion at the edge also wanted to modernize their pipeline, so we worked together to define new, clearer boundaries between our systems.
 
-A lot business logic and data mapping code was shifted around. After months of iterating and shadow testing to make sure the new pipeline behaved like the old, we were ready to cut over. The new pipeline would take over the side effects from the old pipeline, such that downstream systems would be none the wiser. We had double and trip checked everything we could think of, and had caught several issues along the way that would have been client-visible. The distributed nature of both of our systems made programmatic testing difficult, but shadow testing gave us [confidence](/blog/confidence-is-a-requirement) in a go/no-go decision.
+A lot business logic and data mapping code was shifted around. After months of iterating and shadow testing to make sure the new pipeline behaved like the old, we were ready to cut over. The new pipeline would take over the side effects from the old pipeline, such that downstream systems would be none the wiser. We had double and trip checked everything we could think of, and had caught several issues along the way that would have been customer-visible. The distributed nature of both of our systems made programmatic testing difficult, but shadow testing gave us [confidence](/blog/confidence-is-a-requirement) in a go/no-go decision.
 
 We knew we had all the necessary [alerts](/blog/tag/alerting) in place in case something went wrong (immediately, or in the future), but we needed to answer:
 
@@ -22,9 +22,9 @@ We knew we had all the necessary [alerts](/blog/tag/alerting) in place in case s
 
 We had taken great care in testing the business logic, we had confidence in its correctness. We had also tested the cutover mechanics in a lower environment, but issues have a way of only showing up in production, so we needed a way to observe the cutover so we could roll back on any issues.
 
-It wasn't enough to just instrument how many side effects of what types were being emitted before and after, we needed to know that customers would be oblivious to the change.
+It wasn't enough to just instrument how many side effects of what types were being emitted before and after, we needed to observe if this cutover was [visible to customer](/blog/alert-on-symptoms-not-causes).
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbLTEyMjAyMjg3MjMsLTQzMjkzMDI1NiwtMT
-YxNzI1NTk2OSwxNTM1OTU3MTA1LC0xMzk1NDUzODQyLC0xODc1
-MzczMzk1LDEyMTQzMjk2MzZdfQ==
+eyJoaXN0b3J5IjpbMjgxOTc4MDQ5LC00MzI5MzAyNTYsLTE2MT
+cyNTU5NjksMTUzNTk1NzEwNSwtMTM5NTQ1Mzg0MiwtMTg3NTM3
+MzM5NSwxMjE0MzI5NjM2XX0=
 -->
