@@ -10,13 +10,15 @@ tags:
 
 TODO: subtitle
 
+## History
+
 The CAP theorem is largely attributed to [Eric A. Brewer](https://en.wikipedia.org/wiki/Eric_Brewer_(scientist)), a highly tenured professor at UC Berkeley.
 
-The theorem first appeared in an article titled "[Harvest, Yield, and Scalable Tolerant Systems](https://users.ece.cmu.edu/~adrian/731-sp04/readings/FB-cap.pdf)" in "HOTOS '99: Proceedings of the The Seventh Workshop on Hot Topics in Operating Systems" in March 1999, with Armando Fox as a co-author. The exact quote was:
+The theorem first appeared in an article titled "[Harvest, Yield, and Scalable Tolerant Systems](https://users.ece.cmu.edu/~adrian/731-sp04/readings/FB-cap.pdf)" in "[HOTOS '99: Proceedings of the The Seventh Workshop on Hot Topics in Operating Systems](https://dl.acm.org/doi/proceedings/10.5555/822076)" in March 1999, with Armando Fox as a co-author. The exact quote was:
 
 > Strong Consistency, High Availability, Partition-resilience: Pick at most 2.
 
-Brewer gave a keynote titled "[Towards Robust Distributed Systems](https://sites.cs.ucsb.edu/~rich/class/cs293b-cloud/papers/Brewer_podc_keynote_2000.pdf)" at "ACM Symposium on Principles of Distributed Computing" (PODC) on July 2000 where it was rephrased to:
+Brewer gave a keynote titled "[Towards Robust Distributed Systems](https://sites.cs.ucsb.edu/~rich/class/cs293b-cloud/papers/Brewer_podc_keynote_2000.pdf)" at "[ACM Symposium on Principles of Distributed Computing](https://www.podc.org/)" (PODC) on July 2000 where it was rephrased to:
 
 > You can have at most two of [consistency, availability, or tolerance to network partitions] for any shared-data system
 
@@ -38,5 +40,5 @@ Eric Brewer and Armando Fox's article "Harvest, Yield, and Scalable Tolerant Sys
 
 - You can't choose when network partitions happen
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbLTM2NzA3MTMxNywtMjIxMDQ2OTY5XX0=
+eyJoaXN0b3J5IjpbMzQ1NDg4NzkxLC0yMjEwNDY5NjldfQ==
 -->
