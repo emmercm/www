@@ -8,12 +8,12 @@ tags:
 
 ---
 
-...and other questions to ask when you're rolling out a change
+...and other questions to ask when you're rolling out a change.
 
 I recently completed a migration project at work where my team was taking over and consolidating the responsibility of some data processing. Many different teams were ingesting and processing similar data from different sources in different applications, leading to poor traceability and [observability](/blog/tag/observability). The upstream team responsible for data ingestion also wanted to modernize their pipeline, so we worked together to define new, clearer boundaries between our systems.
 
-A lot business logic and data mapping code was shifted around. After months of iterating and shadow testing to make sure the new pipeline behaved like the old, we were ready to cut over. We had double and 
+A lot business logic and data mapping code was shifted around. After months of iterating and shadow testing to make sure the new pipeline behaved like the old, we were ready to cut over. We had double and trip checked everything we could think of, and had caught several issues along the way that would have been client-visible. The distributed nature of both of our systems made
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbLTIxMjk5MTk3MywtMTg3NTM3MzM5NSwxMj
+eyJoaXN0b3J5IjpbLTgwODg0Mzk1MCwtMTg3NTM3MzM5NSwxMj
 E0MzI5NjM2XX0=
 -->
