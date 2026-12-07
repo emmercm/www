@@ -22,9 +22,9 @@ We knew we had all the necessary [alerts](/blog/tag/alerting) in place in case s
 
 We had taken great care in testing the business logic, we had confidence in its correctness. We had also tested the cutover mechanics in a lower environment, but issues have a way of only showing up in production, so we needed a way to observe the cutover so we could roll back on any issues.
 
-It wasn't enough to just instrument how many side effects of what types were being emitted before and after, we also needed to know that downstream systems
+It wasn't enough to just instrument how many side effects of what types were being emitted before and after, we also needed to know that downstream systems were oblivious to the cutover. In our specific case, there was one primary 
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbMTcyNTM1ODEzNywtNDMyOTMwMjU2LC0xNj
-E3MjU1OTY5LDE1MzU5NTcxMDUsLTEzOTU0NTM4NDIsLTE4NzUz
-NzMzOTUsMTIxNDMyOTYzNl19
+eyJoaXN0b3J5IjpbMjYwMDQ4NzA2LC00MzI5MzAyNTYsLTE2MT
+cyNTU5NjksMTUzNTk1NzEwNSwtMTM5NTQ1Mzg0MiwtMTg3NTM3
+MzM5NSwxMjE0MzI5NjM2XX0=
 -->
