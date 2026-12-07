@@ -17,7 +17,9 @@ A lot business logic and data mapping code was shifted around. After months of i
 We knew we had all the necessary [alerts](/blog/tag/alerting) in place in case something went wrong (immediately, or in the future), but it was less easy to answer:
 
 > After cutover, how will we know that it's working as it should?
+
+Our shadow testing pipeline didn't provid
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbLTEzOTU0NTM4NDIsLTE4NzUzNzMzOTUsMT
-IxNDMyOTYzNl19
+eyJoaXN0b3J5IjpbLTE4OTU5MDcxNiwtMTM5NTQ1Mzg0MiwtMT
+g3NTM3MzM5NSwxMjE0MzI5NjM2XX0=
 -->
