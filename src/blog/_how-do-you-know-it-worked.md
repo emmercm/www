@@ -17,8 +17,7 @@ A lot business logic and data mapping code was shifted around. After months of i
 We knew we had all the necessary [alerts](/blog/tag/alerting) in place in case something went wrong (immediately, or in the future), but it was less easy to answer:
 
 > After cutover, how will we know that it's working as it should?
-
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbMTAzMjIzOTkwMCwtMTg3NTM3MzM5NSwxMj
-E0MzI5NjM2XX0=
+eyJoaXN0b3J5IjpbLTEzOTU0NTM4NDIsLTE4NzUzNzMzOTUsMT
+IxNDMyOTYzNl19
 -->
