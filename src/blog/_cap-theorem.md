@@ -4,7 +4,9 @@ title: "The CAP Theorem: What It Is And Isn't"
 
 ---
 
+Eric Brewer's keynote titled "Towards Robust Distributed Systems" at PODC on July 19, 2000 stated:
 
+> You can have at most two of [consistency, availability, or tolerance to network partitions] for any shared-data system
 
 ## Definition of "consistency"
 
@@ -18,5 +20,5 @@ title: "The CAP Theorem: What It Is And Isn't"
 
 - You can't choose when network partitions happen
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbLTE0NTExMTQ1MjBdfQ==
+eyJoaXN0b3J5IjpbLTkzMTk2OTU4N119
 -->
