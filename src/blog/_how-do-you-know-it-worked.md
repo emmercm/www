@@ -18,8 +18,8 @@ We knew we had all the necessary [alerts](/blog/tag/alerting) in place in case s
 
 > After cutover, how will we know that the new pipeline working _correctly_?
 
-Our shadow testing pipeline
+Our shadow testing pipeline had too much latency
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbLTE0ODAyNjQ1ODUsLTEzOTU0NTM4NDIsLT
-E4NzUzNzMzOTUsMTIxNDMyOTYzNl19
+eyJoaXN0b3J5IjpbMTUzNTk1NzEwNSwtMTM5NTQ1Mzg0MiwtMT
+g3NTM3MzM5NSwxMjE0MzI5NjM2XX0=
 -->
