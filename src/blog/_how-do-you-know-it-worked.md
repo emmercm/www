@@ -18,13 +18,13 @@ We knew we had all the necessary [alerts](/blog/tag/alerting) in place in case s
 
 > How do I know that the cutover actually happened, and that it happened _correctly_?
 
-We had taken great care in testing the business logic, we had confidence in that. We had also tested the cutover mechanics in a lower environment, but issues have a way of only showing up in production, so we needed a way to observe the cutover and rollback on any issues.
+We had taken great care in testing the business logic, we had confidence in its correctness. We had also tested the cutover mechanics in a lower environment, but issues have a way of only showing up in production, so we needed a way to observe the cutover so we could roll back on any issues.
 
 > After cutover, how will we know that the new pipeline working _correctly_?
 
 Our shadow testing pipeline had too much latency
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbOTM5OTkxODYwLC0xNjE3MjU1OTY5LDE1Mz
-U5NTcxMDUsLTEzOTU0NTM4NDIsLTE4NzUzNzMzOTUsMTIxNDMy
-OTYzNl19
+eyJoaXN0b3J5IjpbLTQzMjkzMDI1NiwtMTYxNzI1NTk2OSwxNT
+M1OTU3MTA1LC0xMzk1NDUzODQyLC0xODc1MzczMzk1LDEyMTQz
+Mjk2MzZdfQ==
 -->
