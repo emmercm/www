@@ -9,6 +9,12 @@ title: "The CAP Theorem: What It Is And Isn't"
 (linearizability)
 
 ## Definition of "availability"
+
+## What it is
+
+## What it isn't
+
+- You can't choose when network partitions happen
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbLTE2OTk4NzY2NzJdfQ==
+eyJoaXN0b3J5IjpbMTQ2MjE2MDkwOF19
 -->
