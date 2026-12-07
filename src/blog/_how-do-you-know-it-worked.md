@@ -16,10 +16,10 @@ A lot business logic and data mapping code was shifted around. After months of i
 
 We knew we had all the necessary [alerts](/blog/tag/alerting) in place in case something went wrong (immediately, or in the future), but it was less easy to answer:
 
-> After cutover, how will we know that it's working _correctly_?
+> After cutover, how will we know that the new pipeline working _correctly_?
 
 Our shadow testing pipeline
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbMTM0ODE3NDIyNSwtMTM5NTQ1Mzg0MiwtMT
-g3NTM3MzM5NSwxMjE0MzI5NjM2XX0=
+eyJoaXN0b3J5IjpbLTE0ODAyNjQ1ODUsLTEzOTU0NTM4NDIsLT
+E4NzUzNzMzOTUsMTIxNDMyOTYzNl19
 -->
