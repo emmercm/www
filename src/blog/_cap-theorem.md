@@ -4,13 +4,17 @@ title: "The CAP Theorem: What It Is And Isn't"
 
 ---
 
+TODO: subtitle
+
+The CAP theorem is largely attributed to Eric Brewer
+
 Eric Brewer's keynote titled "[Towards Robust Distributed Systems](https://sites.cs.ucsb.edu/~rich/class/cs293b-cloud/papers/Brewer_podc_keynote_2000.pdf)" at PODC on July 19, 2000 stated:
 
 > You can have at most two of [consistency, availability, or tolerance to network partitions] for any shared-data system
 
 ## Definition of "consistency"
 
-Eric Brewer and Armando Fox's 
+Eric Brewer and Armando Fox's article "Harvest, Yield, and Scalable Tolerant Systems" in "HOTOS '99: Proceedings of the The Seventh Workshop on Hot Topics in Operating Systems"
 
 > strong consistency means single-copy ACID [13] consistency
 
@@ -24,5 +28,5 @@ Eric Brewer and Armando Fox's
 
 - You can't choose when network partitions happen
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbLTE1OTY1OTgxNSwtMjIxMDQ2OTY5XX0=
+eyJoaXN0b3J5IjpbLTQ5ODA5NTA0OSwtMjIxMDQ2OTY5XX0=
 -->
