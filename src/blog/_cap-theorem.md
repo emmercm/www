@@ -6,7 +6,9 @@ title: "The CAP Theorem: What It Is And Isn't"
 
 TODO: subtitle
 
-The CAP theorem is largely attributed to Eric Brewer
+The CAP theorem is largely attributed to Eric A. Brewer, a highly tenured professor at UC Berkeley.
+
+
 
 Eric Brewer's keynote titled "[Towards Robust Distributed Systems](https://sites.cs.ucsb.edu/~rich/class/cs293b-cloud/papers/Brewer_podc_keynote_2000.pdf)" at PODC on July 19, 2000 stated:
 
@@ -28,5 +30,5 @@ Eric Brewer and Armando Fox's article "Harvest, Yield, and Scalable Tolerant Sys
 
 - You can't choose when network partitions happen
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbLTQ5ODA5NTA0OSwtMjIxMDQ2OTY5XX0=
+eyJoaXN0b3J5IjpbMzc5OTQ3NjUwLC0yMjEwNDY5NjldfQ==
 -->
