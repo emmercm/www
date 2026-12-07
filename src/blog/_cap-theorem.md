@@ -18,11 +18,11 @@ The theorem first appeared in an article titled "[Harvest, Yield, and Scalable T
 
 > Strong Consistency, High Availability, Partition-resilience: Pick at most 2.
 
-Brewer gave a keynote titled "[Towards Robust Distributed Systems](https://sites.cs.ucsb.edu/~rich/class/cs293b-cloud/papers/Brewer_podc_keynote_2000.pdf)" at "[ACM Symposium on Principles of Distributed Computing](https://www.podc.org/)" (PODC) on July 2000 where it was rephrased to:
+Brewer gave a keynote titled "[Towards Robust Distributed Systems](https://sites.cs.ucsb.edu/~rich/class/cs293b-cloud/papers/Brewer_podc_keynote_2000.pdf)" at "[ACM Symposium on Principles of Distributed Computing](https://www.podc.org/)" (PODC) in July 2000 where it was rephrased to:
 
 > You can have at most two of [consistency, availability, or tolerance to network partitions] for any shared-data system
 
-Seth Gilbert and Nancy Lynch wrote a formal proof titled "[Brewer’s Conjecture and the Feasibility of Consistent, Available, Partition-Tolerant Web Services](https://users.ece.cmu.edu/~adrian/731-sp04/readings/GL-cap.pdf)"
+Seth Gilbert and Nancy Lynch wrote a formal proof titled "[Brewer’s Conjecture and the Feasibility of Consistent, Available, Partition-Tolerant Web Services](https://users.ece.cmu.edu/~adrian/731-sp04/readings/GL-cap.pdf)" in "[ACM SIGACT News, Volume 33, Issue 2](https://dl.acm.org/toc/sigact/2002/33/2)" June 2002
 
 ## Definition of "consistency"
 
@@ -40,5 +40,5 @@ Eric Brewer and Armando Fox's article "Harvest, Yield, and Scalable Tolerant Sys
 
 - You can't choose when network partitions happen
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbMzQ1NDg4NzkxLC0yMjEwNDY5NjldfQ==
+eyJoaXN0b3J5IjpbNDc4NDA3MDIxLC0yMjEwNDY5NjldfQ==
 -->
