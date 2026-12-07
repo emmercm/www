@@ -30,7 +30,7 @@ Seth Gilbert and Nancy Lynch wrote a formal proof titled "[Brewer’s Conjecture
 
 The HOTOS '99 article uses the definition
 
-> strong consistency means single-copy ACID [13] consistency
+> strong consistency means single-copy [ACID](https://infolab.usc.edu/csci599/Fall2008/papers/b-2.pdf) consistency
 
 (linearizability)
 
@@ -42,5 +42,5 @@ The HOTOS '99 article uses the definition
 
 - You can't choose when network partitions happen
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbLTE2MTI3MDU3NzcsLTIyMTA0Njk2OV19
+eyJoaXN0b3J5IjpbLTE1Njg2MzU4OTcsLTIyMTA0Njk2OV19
 -->
