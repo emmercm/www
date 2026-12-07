@@ -12,8 +12,8 @@ tags:
 
 I recently completed a migration project at work where my team was taking over and consolidating the responsibility of some data processing. Many different teams were ingesting and processing similar data from different sources in different applications, leading to poor traceability and [observability](/blog/tag/observability). The upstream team responsible for data ingestion also wanted to modernize their pipeline, so we worked together to define new, clearer boundaries between our systems.
 
-After months of
+A lot business logic and data mapping code was shifted around. After months of iterating and shadow testing to make sure the new pipeline behaved like the old, we were ready to cut over. We had double and 
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbODM4MDgzMTgzLC0xODc1MzczMzk1LDEyMT
-QzMjk2MzZdfQ==
+eyJoaXN0b3J5IjpbLTIxMjk5MTk3MywtMTg3NTM3MzM5NSwxMj
+E0MzI5NjM2XX0=
 -->
