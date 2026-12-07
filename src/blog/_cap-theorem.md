@@ -18,7 +18,7 @@ The theorem first appeared in an article titled "[Harvest, Yield, and Scalable T
 
 > Strong Consistency, High Availability, Partition-resilience: Pick at most 2.
 
-Brewer gave a keynote titled "[Towards Robust Distributed Systems](https://sites.cs.ucsb.edu/~rich/class/cs293b-cloud/papers/Brewer_podc_keynote_2000.pdf)" at "[ACM Symposium on Principles of Distributed Computing](https://www.podc.org/)" (PODC) in July 2000 where it was rephrased slightly:
+Brewer gave a keynote titled "[Towards Robust Distributed Systems](https://sites.cs.ucsb.edu/~rich/class/cs293b-cloud/papers/Brewer_podc_keynote_2000.pdf)" at "[ACM Symposium on Principles of Distributed Computing](https://www.podc.org/)" (PODC) on July 19, 2000 where it was rephrased slightly:
 
 > You can have at most two of [consistency, availability, or tolerance to network partitions] for any shared-data system
 
@@ -41,6 +41,8 @@ The HOTOS '99 article uses the definition
 ## What it isn't
 
 - You can't choose when network partitions happen
+- Sometimes you choose to drop consistency for performance, not fault tolerance
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbLTE1Njg2MzU4OTcsLTIyMTA0Njk2OV19
+eyJoaXN0b3J5IjpbMjAxMDI2NjkzLC0xNTY4NjM1ODk3LC0yMj
+EwNDY5NjldfQ==
 -->
