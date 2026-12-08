@@ -28,6 +28,10 @@ The result? _We could validate that the cut over worked._
 
 
 
+## TODO
+
+
+
 
 
 ## Risk management
@@ -77,8 +81,8 @@ This might feel obvious
 
 End-to-end ownership
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbLTE5MTQ3ODUwOTQsLTE3MDA4NjExNDksMT
-IyMjA3MjkyMSwtMTM3MDQ1NTUyMCwyODE5NzgwNDksLTQzMjkz
-MDI1NiwtMTYxNzI1NTk2OSwxNTM1OTU3MTA1LC0xMzk1NDUzOD
-QyLC0xODc1MzczMzk1LDEyMTQzMjk2MzZdfQ==
+eyJoaXN0b3J5IjpbMjc2MDg0OCwtMTcwMDg2MTE0OSwxMjIyMD
+cyOTIxLC0xMzcwNDU1NTIwLDI4MTk3ODA0OSwtNDMyOTMwMjU2
+LC0xNjE3MjU1OTY5LDE1MzU5NTcxMDUsLTEzOTU0NTM4NDIsLT
+E4NzUzNzMzOTUsMTIxNDMyOTYzNl19
 -->
