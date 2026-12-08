@@ -26,6 +26,10 @@ It wasn't enough to just instrument how many side effects of what types were bei
 
 The result? _We could validate that the cut over worked._
 
+
+
+
+
 ## Risk management
 
 But we knew for a long time how we were going to validate the cutover because the thought process required to produce that plan uncovered risks that we had to mitigate during testing. We knew what downstream teams used our output and how various issues (if it dropped data, duplicated data, or mapped data incorrectly) would affect customers. We thought through the second-order effects.
@@ -73,8 +77,8 @@ This might feel obvious
 
 End-to-end ownership
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbMTI4ODY2MTI1MCwtMTcwMDg2MTE0OSwxMj
-IyMDcyOTIxLC0xMzcwNDU1NTIwLDI4MTk3ODA0OSwtNDMyOTMw
-MjU2LC0xNjE3MjU1OTY5LDE1MzU5NTcxMDUsLTEzOTU0NTM4ND
-IsLTE4NzUzNzMzOTUsMTIxNDMyOTYzNl19
+eyJoaXN0b3J5IjpbLTE5MTQ3ODUwOTQsLTE3MDA4NjExNDksMT
+IyMjA3MjkyMSwtMTM3MDQ1NTUyMCwyODE5NzgwNDksLTQzMjkz
+MDI1NiwtMTYxNzI1NTk2OSwxNTM1OTU3MTA1LC0xMzk1NDUzOD
+QyLC0xODc1MzczMzk1LDEyMTQzMjk2MzZdfQ==
 -->
