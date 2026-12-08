@@ -22,9 +22,9 @@ We knew we had all the necessary [alerts](/blog/tag/alerting) in place in case s
 
 We had taken great care in testing the business logic, we had confidence in its correctness. We had also tested the cutover mechanics in a lower environment, but issues have a way of only showing up in production, so we needed a way to observe the cutover so we could roll back on any issues.
 
-It wasn't enough to just instrument how many side effects of what types were being emitted before and after, we needed to observe if this cutover was [visible to customer](/blog/alert-on-symptoms-not-causes).
+It wasn't enough to just instrument how many side effects of what types were being emitted before and after, we needed to observe if this cutover was [visible to customers](/blog/alert-on-symptoms-not-causes). We needed to know what effect we were having on downstream, customer-visible teams.
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbMjgxOTc4MDQ5LC00MzI5MzAyNTYsLTE2MT
-cyNTU5NjksMTUzNTk1NzEwNSwtMTM5NTQ1Mzg0MiwtMTg3NTM3
-MzM5NSwxMjE0MzI5NjM2XX0=
+eyJoaXN0b3J5IjpbLTEzNzA0NTU1MjAsMjgxOTc4MDQ5LC00Mz
+I5MzAyNTYsLTE2MTcyNTU5NjksMTUzNTk1NzEwNSwtMTM5NTQ1
+Mzg0MiwtMTg3NTM3MzM5NSwxMjE0MzI5NjM2XX0=
 -->
