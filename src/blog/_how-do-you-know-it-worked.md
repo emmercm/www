@@ -24,7 +24,7 @@ We had taken great care in testing the business logic, we had confidence in its 
 
 It wasn't enough to just instrument how many side effects of what types were being emitted before and after, we needed to observe if this cut over [caused customer-visible issues](/blog/alert-on-symptoms-not-causes). We needed to know what effect we were having on downstream, customer-visible teams. So we did that, we put together a dashboard of metrics emitted by those teams to make sure the cutover changed nothing.
 
-The result? _We knew the cut over worked._
+The result? _We could validate that the cut over worked._
 
 
 We thought through
@@ -48,7 +48,7 @@ In my [second blog post ever](/blog/the-concept-of-deployments), I tried to harp
 
 End-to-end ownership
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbMTY4NjMxMzAzNCwtMTcwMDg2MTE0OSwxMj
+eyJoaXN0b3J5IjpbMTk1MzcwMjAwNywtMTcwMDg2MTE0OSwxMj
 IyMDcyOTIxLC0xMzcwNDU1NTIwLDI4MTk3ODA0OSwtNDMyOTMw
 MjU2LC0xNjE3MjU1OTY5LDE1MzU5NTcxMDUsLTEzOTU0NTM4ND
 IsLTE4NzUzNzMzOTUsMTIxNDMyOTYzNl19
