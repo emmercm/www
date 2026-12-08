@@ -26,6 +26,10 @@ It wasn't enough to just instrument how many side effects of what types were bei
 
 The result? _We knew the cut over worked._
 
+## Second-order effects
+
+We knew the cut over worked because we thought through the second-order effects.
+
 ## TODO
 
 Sometimes it's easy to know when you got something wrong: error metrics or error logs skyrocket, throughput or output plummets, or any number of other obvious signs. But those are the obvious failure paths, that's what your tests are already protecting against.
@@ -34,8 +38,8 @@ In my [second blog post ever](/blog/the-concept-of-deployments), I tried to harp
 
 End-to-end ownership
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbLTE3MDA4NjExNDksMTIyMjA3MjkyMSwtMT
-M3MDQ1NTUyMCwyODE5NzgwNDksLTQzMjkzMDI1NiwtMTYxNzI1
-NTk2OSwxNTM1OTU3MTA1LC0xMzk1NDUzODQyLC0xODc1MzczMz
-k1LDEyMTQzMjk2MzZdfQ==
+eyJoaXN0b3J5IjpbLTEyMzM3Mjc1NzAsLTE3MDA4NjExNDksMT
+IyMjA3MjkyMSwtMTM3MDQ1NTUyMCwyODE5NzgwNDksLTQzMjkz
+MDI1NiwtMTYxNzI1NTk2OSwxNTM1OTU3MTA1LC0xMzk1NDUzOD
+QyLC0xODc1MzczMzk1LDEyMTQzMjk2MzZdfQ==
 -->
