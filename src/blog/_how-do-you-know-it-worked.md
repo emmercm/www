@@ -28,14 +28,14 @@ The result? _We knew the cut over worked._
 
 ## TODO
 
-Sometimes it's easy to know when you got something wrong: error metrics or logs skyrocket, throughput or output plummets
+Sometimes it's easy to know when you got something wrong: error metrics or logs skyrocket, throughput or output plummets, or any number of other obvious signs. B
 
 In my [second blog post ever](/blog/the-concept-of-deployments), I tried to harp on the importance of knowing what you're doing before you do it. Push-and-pray is not a real strategy. Further, you need to validate your changes before notifying stakeholders or customers.
 
 End-to-end ownership
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbMjgxNDg2Mjk2LDEyMjIwNzI5MjEsLTEzNz
-A0NTU1MjAsMjgxOTc4MDQ5LC00MzI5MzAyNTYsLTE2MTcyNTU5
-NjksMTUzNTk1NzEwNSwtMTM5NTQ1Mzg0MiwtMTg3NTM3MzM5NS
-wxMjE0MzI5NjM2XX0=
+eyJoaXN0b3J5IjpbLTE3MDIxNDIyOTYsMTIyMjA3MjkyMSwtMT
+M3MDQ1NTUyMCwyODE5NzgwNDksLTQzMjkzMDI1NiwtMTYxNzI1
+NTk2OSwxNTM1OTU3MTA1LC0xMzk1NDUzODQyLC0xODc1MzczMz
+k1LDEyMTQzMjk2MzZdfQ==
 -->
