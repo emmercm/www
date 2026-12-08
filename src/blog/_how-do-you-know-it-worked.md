@@ -46,7 +46,7 @@ Sometimes it's easy to know when you got something wrong: error metrics or error
 
 ## End-to-end ownership
 
-The main point that I want to get across is: you need a low-latency
+The main point that I want to get across is: validation is a required step of software delivery, and you need to think through second-order effects.
 
 In my [second blog post ever](/blog/the-concept-of-deployments), I tried to harp on the importance of knowing what you're doing before you do it. Push-and-pray is not a real strategy. Further, you need to validate your changes before notifying stakeholders or customers or you reputational damage.
 
@@ -54,8 +54,8 @@ This might feel obvious
 
 End-to-end ownership
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbLTE3NzY1OTU0NjcsLTE3MDA4NjExNDksMT
-IyMjA3MjkyMSwtMTM3MDQ1NTUyMCwyODE5NzgwNDksLTQzMjkz
-MDI1NiwtMTYxNzI1NTk2OSwxNTM1OTU3MTA1LC0xMzk1NDUzOD
-QyLC0xODc1MzczMzk1LDEyMTQzMjk2MzZdfQ==
+eyJoaXN0b3J5IjpbMTU2MTk2ODQ4NiwtMTcwMDg2MTE0OSwxMj
+IyMDcyOTIxLC0xMzcwNDU1NTIwLDI4MTk3ODA0OSwtNDMyOTMw
+MjU2LC0xNjE3MjU1OTY5LDE1MzU5NTcxMDUsLTEzOTU0NTM4ND
+IsLTE4NzUzNzMzOTUsMTIxNDMyOTYzNl19
 -->
