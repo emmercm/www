@@ -28,9 +28,9 @@ The result? _We knew the cutover worked._
 
 ---
 
-In my [second blog post ever](/blog/the-concept-of-deployments), I tried to harp on the importance of knowing what you're doing before you do it.
+In my [second blog post ever](/blog/the-concept-of-deployments), I tried to harp on the importance of knowing what you're doing before you do it. Push-and-pray is not a real strategy. Further, you need to validate your changes before notifying stakeholders or customers.
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbMTg4OTAxMDYyNiwtMTM3MDQ1NTUyMCwyOD
+eyJoaXN0b3J5IjpbMTIyMjA3MjkyMSwtMTM3MDQ1NTUyMCwyOD
 E5NzgwNDksLTQzMjkzMDI1NiwtMTYxNzI1NTk2OSwxNTM1OTU3
 MTA1LC0xMzk1NDUzODQyLC0xODc1MzczMzk1LDEyMTQzMjk2Mz
 ZdfQ==
