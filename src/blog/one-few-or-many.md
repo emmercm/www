@@ -1,12 +1,12 @@
 ---
 
-title: "One, Few, or Many: A Guide to Rapid Impac t"
+title: "One, Few, or Many: A Guide to Rapid Impac t Assessment"
 date: 2025-11-23T01:13:00
 updated: 2025-11-25T16:13:00
 permalink: blog/one-few-or-many
 image: https://unsplash.com/photos/a-close-up-of-a-computer-screen-Ke1OwjOUhm4
 tags:
-- fundamentals
+- fundamentalscareer
 - sre
 
 ---
@@ -50,5 +50,6 @@ In an incident scenario, "one, few, or many" is a great tool to help assess the 
 
 In lower-stakes situations such as addressing a bug report or a client support ticket, "one, few, or many" can help narrow down the source of a possible bug, or determine if it was a transient issue.
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbNTE3NTMzMTAxLDg4OTU5NzkzNF19
+eyJoaXN0b3J5IjpbLTE0ODYzODI1MDEsNTE3NTMzMTAxLDg4OT
+U5NzkzNF19
 -->
