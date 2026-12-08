@@ -26,14 +26,14 @@ It wasn't enough to just instrument how many side effects of what types were bei
 
 The result? _We knew the cut over worked._
 
-## The philosophy
+## A chce
 
 In my [second blog post ever](/blog/the-concept-of-deployments), I tried to harp on the importance of knowing what you're doing before you do it. Push-and-pray is not a real strategy. Further, you need to validate your changes before notifying stakeholders or customers.
 
 End-to-end ownership
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbMTQ3NDk5OTQwMiwxMjIyMDcyOTIxLC0xMz
-cwNDU1NTIwLDI4MTk3ODA0OSwtNDMyOTMwMjU2LC0xNjE3MjU1
-OTY5LDE1MzU5NTcxMDUsLTEzOTU0NTM4NDIsLTE4NzUzNzMzOT
-UsMTIxNDMyOTYzNl19
+eyJoaXN0b3J5IjpbLTEwMzAwOTkxMzIsMTIyMjA3MjkyMSwtMT
+M3MDQ1NTUyMCwyODE5NzgwNDksLTQzMjkzMDI1NiwtMTYxNzI1
+NTk2OSwxNTM1OTU3MTA1LC0xMzk1NDUzODQyLC0xODc1MzczMz
+k1LDEyMTQzMjk2MzZdfQ==
 -->
