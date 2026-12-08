@@ -28,7 +28,11 @@ The result? _We knew the cut over worked._
 
 ## Second-order effects
 
-We knew the cut over worked because we thought through the second-order effects. We thought through the indirect, knock-on, ripple effects of our change. We knew
+We knew the cut over worked because we thought through the second-order effects. We thought through the indirect, knock-on, ripple effects of our change.
+
+We thought through:
+
+- What teams are using the data 
 
 ## TODO
 
@@ -38,8 +42,8 @@ In my [second blog post ever](/blog/the-concept-of-deployments), I tried to harp
 
 End-to-end ownership
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbLTE5NDQzMjA5NzksLTE3MDA4NjExNDksMT
-IyMjA3MjkyMSwtMTM3MDQ1NTUyMCwyODE5NzgwNDksLTQzMjkz
-MDI1NiwtMTYxNzI1NTk2OSwxNTM1OTU3MTA1LC0xMzk1NDUzOD
-QyLC0xODc1MzczMzk1LDEyMTQzMjk2MzZdfQ==
+eyJoaXN0b3J5IjpbODg1Njk0NzM4LC0xNzAwODYxMTQ5LDEyMj
+IwNzI5MjEsLTEzNzA0NTU1MjAsMjgxOTc4MDQ5LC00MzI5MzAy
+NTYsLTE2MTcyNTU5NjksMTUzNTk1NzEwNSwtMTM5NTQ1Mzg0Mi
+wtMTg3NTM3MzM5NSwxMjE0MzI5NjM2XX0=
 -->
