@@ -4,7 +4,7 @@ title: Being Critical of Past Developers
 image: https://unsplash.com/photos/IFLgWYlT2fI
 date: 2020-05-14T22:25:00
 tags:
-- collaboration
+- collaborationareer
 - opinion
 
 ---
@@ -30,3 +30,6 @@ Code can always be written cleaner, written so it performs faster, written with 
 ## A different stand
 
 Being critical is easy, trying to understand is much more difficult. Rather than ask "why was it done this [suboptimal] way?" let's all commit to being team players and ask "how can I help make it better?"
+<!--stackedit_data:
+eyJoaXN0b3J5IjpbLTY4Njk1OTkyMl19
+-->
