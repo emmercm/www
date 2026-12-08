@@ -28,9 +28,15 @@ The result? _We could validate that the cut over worked._
 
 ## Risk management
 
-We knew for a long time how we were going to validate the cutover because the thought process required to produce that plan uncovered risks that we had to mitigate. We knew what downstream teams used our output and how various issues (if it dropped data, duplicated data, or mapped data incorrectly) would affect customers. We thought through the second-order effects.
+We knew for a long time how we were going to validate the cutover because the thought process required to produce that plan uncovered risks that we had to mitigate during testing. We knew what downstream teams used our output and how various issues (if it dropped data, duplicated data, or mapped data incorrectly) would affect customers. We thought through the second-order effects.
 
-So we knew we needed to mitigate
+Mitigating these risks during testing gave us confidence that the cut over would work.
+
+## Rollback plan
+
+And if
+
+
 
 - We knew what downstream teams used the output of the pipeline.
 - We knew how data drops, duplication, or mapping issues would affect customers.
@@ -67,8 +73,8 @@ This might feel obvious
 
 End-to-end ownership
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbLTY3NzMzMzc1MSwtMTcwMDg2MTE0OSwxMj
-IyMDcyOTIxLC0xMzcwNDU1NTIwLDI4MTk3ODA0OSwtNDMyOTMw
-MjU2LC0xNjE3MjU1OTY5LDE1MzU5NTcxMDUsLTEzOTU0NTM4ND
-IsLTE4NzUzNzMzOTUsMTIxNDMyOTYzNl19
+eyJoaXN0b3J5IjpbNTc5NjI4NTgyLC0xNzAwODYxMTQ5LDEyMj
+IwNzI5MjEsLTEzNzA0NTU1MjAsMjgxOTc4MDQ5LC00MzI5MzAy
+NTYsLTE2MTcyNTU5NjksMTUzNTk1NzEwNSwtMTM5NTQ1Mzg0Mi
+wtMTg3NTM3MzM5NSwxMjE0MzI5NjM2XX0=
 -->
