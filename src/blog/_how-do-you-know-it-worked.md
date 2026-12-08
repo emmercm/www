@@ -26,11 +26,11 @@ It wasn't enough to just instrument how many side effects of what types were bei
 
 The result? _We knew the cut over worked._
 
----
+## The 
 
 In my [second blog post ever](/blog/the-concept-of-deployments), I tried to harp on the importance of knowing what you're doing before you do it. Push-and-pray is not a real strategy. Further, you need to validate your changes before notifying stakeholders or customers.
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbMTEyNjQwOTM4NywxMjIyMDcyOTIxLC0xMz
+eyJoaXN0b3J5IjpbMTU5MjEwNjY5NywxMjIyMDcyOTIxLC0xMz
 cwNDU1NTIwLDI4MTk3ODA0OSwtNDMyOTMwMjU2LC0xNjE3MjU1
 OTY5LDE1MzU5NTcxMDUsLTEzOTU0NTM4NDIsLTE4NzUzNzMzOT
 UsMTIxNDMyOTYzNl19
