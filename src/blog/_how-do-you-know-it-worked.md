@@ -12,7 +12,7 @@ tags:
 
 ## Personal story
 
-I recently completed a migration project at work where my team was taking over and consolidating the responsibility of some data processing. Many different teams were ingesting and processing similar data from different sources in different services, leading to poor traceability and [observability](/blog/tag/observability). The team upstream of mine that's responsible for data ingestion at the edge also wanted to modernize their pipeline, so we worked together to define new, clearer boundaries between our systems.
+I recently completed a migration project at work where my team was taking over and consolidating the responsibility of some data processing. Many different teams were ingesting and processing similar data from different sources in different services, leading to poor consistency and traceability. The team upstream of mine that's responsible for data ingestion at the edge also wanted to modernize their pipeline, so we worked together to define new, clearer boundaries between our systems.
 
 A lot business logic and data mapping code was shifted around. After months of iterating and shadow testing to make sure the new pipeline behaved like the old, we were ready to cut over. The new pipeline would take over the side effects from the old pipeline, such that downstream systems would be none the wiser. We had double and trip checked everything we could think of, and had caught several issues along the way that would have been customer-visible. The distributed nature of both of our systems made programmatic testing difficult, but shadow testing gave us [confidence](/blog/confidence-is-a-requirement) in a go/no-go decision.
 
@@ -30,8 +30,8 @@ The result? _We knew the cutover worked._
 
 In my [second blog post ever](/blog/the-concept-of-deployments), I tried to harp on the importance of knowing what you're doing before you do it. Push-and-pray is not a real strategy. Further, you need to validate your changes before notifying stakeholders or customers.
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbMTIyMjA3MjkyMSwtMTM3MDQ1NTUyMCwyOD
-E5NzgwNDksLTQzMjkzMDI1NiwtMTYxNzI1NTk2OSwxNTM1OTU3
-MTA1LC0xMzk1NDUzODQyLC0xODc1MzczMzk1LDEyMTQzMjk2Mz
-ZdfQ==
+eyJoaXN0b3J5IjpbMTg3ODYwMzMyOSwxMjIyMDcyOTIxLC0xMz
+cwNDU1NTIwLDI4MTk3ODA0OSwtNDMyOTMwMjU2LC0xNjE3MjU1
+OTY5LDE1MzU5NTcxMDUsLTEzOTU0NTM4NDIsLTE4NzUzNzMzOT
+UsMTIxNDMyOTYzNl19
 -->
