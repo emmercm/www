@@ -26,6 +26,12 @@ It wasn't enough to just instrument how many side effects of what types were bei
 
 The result? _We knew the cut over worked._
 
+
+We thought through
+
+
+
+
 ## Second-order effects
 
 We knew the cut over worked because we thought through the second-order effects. We thought through the indirect, knock-on, ripple effects of our change.
@@ -42,8 +48,8 @@ In my [second blog post ever](/blog/the-concept-of-deployments), I tried to harp
 
 End-to-end ownership
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbODg1Njk0NzM4LC0xNzAwODYxMTQ5LDEyMj
-IwNzI5MjEsLTEzNzA0NTU1MjAsMjgxOTc4MDQ5LC00MzI5MzAy
-NTYsLTE2MTcyNTU5NjksMTUzNTk1NzEwNSwtMTM5NTQ1Mzg0Mi
-wtMTg3NTM3MzM5NSwxMjE0MzI5NjM2XX0=
+eyJoaXN0b3J5IjpbMTY4NjMxMzAzNCwtMTcwMDg2MTE0OSwxMj
+IyMDcyOTIxLC0xMzcwNDU1NTIwLDI4MTk3ODA0OSwtNDMyOTMw
+MjU2LC0xNjE3MjU1OTY5LDE1MzU5NTcxMDUsLTEzOTU0NTM4ND
+IsLTE4NzUzNzMzOTUsMTIxNDMyOTYzNl19
 -->
