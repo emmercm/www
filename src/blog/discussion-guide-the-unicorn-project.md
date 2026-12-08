@@ -4,6 +4,7 @@ title: "Discussion Guide: The Unicorn Project"
 date: 2023-11-07T04:21:00
 tags:
 - books
+- career
 
 ---
 
@@ -92,3 +93,6 @@ _Some of the discussion questions here come directly from the [official reader's
 - The Unicorn teams open up postmortem meeting attendance to anyone who is interested, and they frequently gather quite a crowd, especially the one for pre-Christmas promotions. Do you agree or disagree with making the meeting public? Is this something you would like to try, or what would hold you back from trying?
 - Steve mandates Teaching Thursdays across the whole company, bringing back an old tradition of investing in employees. Does your team or organization hold regular teaching & learning sessions? What topics would you hope to see covered at sessions like these?
 - **Reader's guide:** Take a look at the Distinguished Engineer job listing on page 334. Do you have a position like it at your organization? If you don't, who in your organization would be a good fit for the position?
+<!--stackedit_data:
+eyJoaXN0b3J5IjpbLTEzNjg0ODI2NV19
+-->
