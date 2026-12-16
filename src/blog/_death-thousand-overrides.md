@@ -14,18 +14,15 @@ A few times a year I go looking for configuration overrides for my services and 
 
 For my services, that runtime configuration (including overrides) doesn't live in the code repository. This separation can increase confusion (for humans _and_ agents) and the time required to debug issues. Some languages and frameworks that allow this kind of runtime configuration to override configuration files include:
 
-- [Spring Boot properties files](https://docs.spring.io/spring-boot/how-to/properties-and-configuration.html), with values overridden by [environment variables](https://docs.spring.io/spring-boot/reference/features/external-config.html)
+- [Spring Boot's properties files](https://docs.spring.io/spring-boot/how-to/properties-and-configuration.html), with values overridden by [environment variables](https://docs.spring.io/spring-boot/reference/features/external-config.html)
 - [.NET's `Microsoft.Extensions.Configuration`](https://learn.microsoft.com/en-us/dotnet/core/extensions/configuration)
 - [Dynaconf](https://www.dynaconf.com/) (Python)
 - [Pydantic Settings](https://pydantic.dev/docs/validation/latest/concepts/pydantic_settings/) (Python)
 - [Viper](https://viper.spf13.com/) (Go)
 - [Rust's `config` crate](https://docs.rs/config/latest/config/)
 
-But for my services, that runtime configuration doesn't live in the code repository.
-
-- Scale overrides
-- Env var / dynamic config overrides
+To combat
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbMTQ1MDc3NTQ4OSwtMTYzMDAyOTY5MSwtOT
-IzODUwNzI4LC0xNzg1NTMzNzk3LDEwNjcwMzczMDNdfQ==
+eyJoaXN0b3J5IjpbLTExNDU5MzMxOTAsLTE2MzAwMjk2OTEsLT
+kyMzg1MDcyOCwtMTc4NTUzMzc5NywxMDY3MDM3MzAzXX0=
 -->
