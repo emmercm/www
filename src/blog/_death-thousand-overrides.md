@@ -21,10 +21,14 @@ For my services, that runtime configuration (including overrides) doesn't live i
 - [Viper](https://viper.spf13.com/) (Go)
 - [Rust's `config` crate](https://docs.rs/config/latest/config/)
 
+## Cleanup
+
 Configuration overrides should be considered temporary. They're typically in response to a temporary situation such as a degraded data store or downstream service, a backlog of processing, or a scheduled burst of traffic. When the temporary situation ends, the override should be removed.
 
-But it's easy to forget to do that. You can try to remember to 
+But it's easy to forget to do that. You can try to remember to create follow-up tickets, but you won't remember every time.
+
+Instead, you should create yourself an automated process to notify your team when an override has existed longer than some time window threshold.
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbLTc5NTExODgyNCwtMTYzMDAyOTY5MSwtOT
-IzODUwNzI4LC0xNzg1NTMzNzk3LDEwNjcwMzczMDNdfQ==
+eyJoaXN0b3J5IjpbLTE2NTIxMjM4MTgsLTE2MzAwMjk2OTEsLT
+kyMzg1MDcyOCwtMTc4NTUzMzc5NywxMDY3MDM3MzAzXX0=
 -->
