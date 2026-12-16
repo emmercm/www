@@ -1,6 +1,8 @@
 ---
 
 title: Death By A Thousand Overrides
+tags:
+- microservices
 
 ---
 
@@ -8,13 +10,13 @@ The human brain can only remember so much, so don't make it remember overrides.
 
 To make your applications work in different environments (including locally), you have probably externalized its config. Heroku's [Twelve-Factor App](https://12factor.net/config) methodology from 2011 helped popularize this. "External" just means that the values don't live in code and are instead somewhere else, such as [environment variables](https://en.wikipedia.org/wiki/Environment_variable), Kubernetes [ConfigMaps](https://kubernetes.io/docs/concepts/configuration/configmap/) or [Secrets](https://kubernetes.io/docs/concepts/configuration/secret/), [Spring Boot properties files](https://docs.spring.io/spring-boot/how-to/properties-and-configuration.html), and others.
 
-A few times a year I go looking for configuration overrides for my services and clean them up. Most of my service configuration gets baked into its Docker image at build time, most of the dynamic configuration is for secrets and passwords that live outside of any code repository. Because it can take a long time to go through a full CI/CD process, much of the service scaling & configuration can be overridden with runtime configuration (such as environment variables), allowing for quick changes as an incident mitigation step.
+A few times a year I go looking for configuration overrides for my services and clean them up. Most of my service configuration gets baked into its Docker image at build time, and most of the dynamic configuration is for secrets and passwords that live outside of any code repository. Because it can take a long time to go through a full CI/CD process, much of the service scaling & configuration can be overridden with runtime configuration (such as environment variables), allowing for quick changes as an incident mitigation step.
 
 But for my services, that runtime configuration doesn't live in the code repository.
 
 - Scale overrides
 - Env var / dynamic config overrides
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbMjkwMDIxNzA3LC05MjM4NTA3MjgsLTE3OD
+eyJoaXN0b3J5IjpbMjY1MzE2OTgwLC05MjM4NTA3MjgsLTE3OD
 U1MzM3OTcsMTA2NzAzNzMwM119
 -->
