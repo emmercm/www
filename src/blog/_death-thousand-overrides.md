@@ -6,7 +6,7 @@ title: Death By A Thousand Overrides
 
 The human brain can only remember so much, so don't make it remember overrides.
 
-You should externalize your application configuration. 
+To make your applications work in different environments (including locally), you have probably externalized its config.
 
 A few times a year I go looking for configuration overrides for my services and clean them up. Most of my service configuration gets baked into its Docker image at build time, most of the dynamic configuration is for secrets and passwords that live outside of any code repository. Because it can take a long time to go through a full CI/CD process, much of the service scaling & configuration can be overridden with runtime configuration (such as environment variables), allowing for quick changes as an incident mitigation step.
 
@@ -15,6 +15,6 @@ But for my services, that runtime configuration doesn't live in the code reposit
 - Scale overrides
 - Env var / dynamic config overrides
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbMTExNDkxNzc1NywtMTc4NTUzMzc5NywxMD
+eyJoaXN0b3J5IjpbMTI1ODA3NjA0MiwtMTc4NTUzMzc5NywxMD
 Y3MDM3MzAzXX0=
 -->
