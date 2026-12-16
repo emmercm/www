@@ -25,7 +25,11 @@ For my applications, that runtime configuration (including overrides) doesn't li
 
 ## The risk
 
-Long-standing configuration overrides 
+Long-standing configuration overrides can run some or all of these risks:
+
+- TODO: confusion (humans and agents)
+- TODO: slowness to debug
+- Lack of auditability. Depending on how you configure overrides, they may not have any audit trail such as a Git commit log, so can be difficult or impossible to later know _why_ the override was put in place.
 
 ## Override cleanup
 
@@ -35,6 +39,6 @@ But it's easy to forget to do that. You can try to remember to create follow-up 
 
 Instead, you should create yourself an automated process to notify your team when an override has existed longer than some time window threshold. When notified, your team should consider if it's still required, and if it is, consider codifying it in your normal application config.
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbNzA2OTY0NzE3LC0xNjMwMDI5NjkxLC05Mj
+eyJoaXN0b3J5IjpbLTEzNTM3OTY5LC0xNjMwMDI5NjkxLC05Mj
 M4NTA3MjgsLTE3ODU1MzM3OTcsMTA2NzAzNzMwM119
 -->
