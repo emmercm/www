@@ -23,6 +23,10 @@ For my applications, that runtime configuration (including overrides) doesn't li
 - [Viper](https://viper.spf13.com/) (Go)
 - [Rust's `config` crate](https://docs.rs/config/latest/config/)
 
+## The risk
+
+Long-standing configuration overrides 
+
 ## Override cleanup
 
 Configuration overrides should be considered temporary. They're typically in response to a temporary situation such as a degraded data store or downstream application, a backlog of processing, or a scheduled burst of traffic. When the temporary situation ends, the override should be removed.
@@ -31,6 +35,6 @@ But it's easy to forget to do that. You can try to remember to create follow-up 
 
 Instead, you should create yourself an automated process to notify your team when an override has existed longer than some time window threshold. When notified, your team should consider if it's still required, and if it is, consider codifying it in your normal application config.
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbLTEwMjg5MjE0NTEsLTE2MzAwMjk2OTEsLT
-kyMzg1MDcyOCwtMTc4NTUzMzc5NywxMDY3MDM3MzAzXX0=
+eyJoaXN0b3J5IjpbNzA2OTY0NzE3LC0xNjMwMDI5NjkxLC05Mj
+M4NTA3MjgsLTE3ODU1MzM3OTcsMTA2NzAzNzMwM119
 -->
