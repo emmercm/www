@@ -10,9 +10,11 @@ The human brain can only remember so much, so don't make it remember overrides.
 
 To make your applications work in different environments (including locally), you have probably externalized its config. Heroku's [Twelve-Factor App](https://12factor.net/config) methodology from 2011 helped popularize this. "External" just means that the values don't live in code and are instead somewhere else, such as [environment variables](https://en.wikipedia.org/wiki/Environment_variable), Kubernetes [ConfigMaps](https://kubernetes.io/docs/concepts/configuration/configmap/) or [Secrets](https://kubernetes.io/docs/concepts/configuration/secret/), [Spring Boot properties files](https://docs.spring.io/spring-boot/how-to/properties-and-configuration.html), and others.
 
-A few times a year I go looking for configuration overrides for my services and clean them up. Most of my service configuration gets baked into its Docker image at build time, and most of the dynamic configuration is for secrets and passwords that live outside of any code repository. Because it can take a long time to go through a full CI/CD process, much of the service scaling & configuration can be overridden with runtime configuration (such as environment variables), allowing for quick changes as an incident mitigation step.
+## Configuration overrides
 
-For my services, that runtime configuration (including overrides) doesn't live in the code repository. This separation can increase confusion (for humans _and_ agents) and the time required to debug issues. Some languages and frameworks that allow this kind of runtime configuration to override configuration files include:
+A few times a year I go looking for configuration overrides for my applications and clean them up. Most of my application configuration gets baked into its Docker image at build time, and most of the dynamic configuration is for secrets and passwords that live outside of any code repository. Because it can take a long time to go through a full CI/CD process, much of the application scaling & configuration can be overridden with runtime configuration (such as environment variables), allowing for quick changes as an incident mitigation step.
+
+For my applications, that runtime configuration (including overrides) doesn't live in the code repository. This separation can increase confusion (for humans _and_ agents) and the time required to debug issues. Some languages and frameworks that allow this kind of runtime configuration to override configuration files include:
 
 - [Spring Boot's properties files](https://docs.spring.io/spring-boot/how-to/properties-and-configuration.html), with values overridden by [environment variables](https://docs.spring.io/spring-boot/reference/features/external-config.html)
 - [.NET's `Microsoft.Extensions.Configuration`](https://learn.microsoft.com/en-us/dotnet/core/extensions/configuration)
@@ -21,14 +23,14 @@ For my services, that runtime configuration (including overrides) doesn't live i
 - [Viper](https://viper.spf13.com/) (Go)
 - [Rust's `config` crate](https://docs.rs/config/latest/config/)
 
-## Cleanup
+## Override cleanup
 
-Configuration overrides should be considered temporary. They're typically in response to a temporary situation such as a degraded data store or downstream service, a backlog of processing, or a scheduled burst of traffic. When the temporary situation ends, the override should be removed.
+Configuration overrides should be considered temporary. They're typically in response to a temporary situation such as a degraded data store or downstream application, a backlog of processing, or a scheduled burst of traffic. When the temporary situation ends, the override should be removed.
 
 But it's easy to forget to do that. You can try to remember to create follow-up tickets, but you won't remember every time.
 
-Instead, you should create yourself an automated process to notify your team when an override has existed longer than some time window threshold.
+Instead, you should create yourself an automated process to notify your team when an override has existed longer than some time window threshold. When notified, your team should consider if it's still required, and if it is, consider codifying it in your normal application config.
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbLTE2NTIxMjM4MTgsLTE2MzAwMjk2OTEsLT
+eyJoaXN0b3J5IjpbLTEwMjg5MjE0NTEsLTE2MzAwMjk2OTEsLT
 kyMzg1MDcyOCwtMTc4NTUzMzc5NywxMDY3MDM3MzAzXX0=
 -->
