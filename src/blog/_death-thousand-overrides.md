@@ -21,8 +21,8 @@ For my services, that runtime configuration (including overrides) doesn't live i
 - [Viper](https://viper.spf13.com/) (Go)
 - [Rust's `config` crate](https://docs.rs/config/latest/config/)
 
-To combat
+Configuration overrides should be considered temporary. They're typically in response to a temporary situation such as a degraded data store or downstream service, 
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbLTExNDU5MzMxOTAsLTE2MzAwMjk2OTEsLT
-kyMzg1MDcyOCwtMTc4NTUzMzc5NywxMDY3MDM3MzAzXX0=
+eyJoaXN0b3J5IjpbMTgxMjg2ODg2NiwtMTYzMDAyOTY5MSwtOT
+IzODUwNzI4LC0xNzg1NTMzNzk3LDEwNjcwMzczMDNdfQ==
 -->
