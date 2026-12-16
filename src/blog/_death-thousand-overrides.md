@@ -1,6 +1,6 @@
 ---
 
-title: Death By A Thousand Overrides
+title: Death by a Thousand Overrides
 tags:
 - microservices
 
@@ -19,6 +19,6 @@ But for my services, that runtime configuration doesn't live in the code reposit
 - Scale overrides
 - Env var / dynamic config overrides
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbLTIxMTAzNjQ5NDMsLTkyMzg1MDcyOCwtMT
+eyJoaXN0b3J5IjpbLTE0MzcyNDc3NTksLTkyMzg1MDcyOCwtMT
 c4NTUzMzc5NywxMDY3MDM3MzAzXX0=
 -->
