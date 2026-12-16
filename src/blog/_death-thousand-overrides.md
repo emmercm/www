@@ -16,12 +16,15 @@ For my services, that runtime configuration (including overrides) doesn't live i
 
 - [Spring Boot properties files](https://docs.spring.io/spring-boot/how-to/properties-and-configuration.html), with values overridden by [environment variables](https://docs.spring.io/spring-boot/reference/features/external-config.html)
 - [.NET `Microsoft.Extensions.Configuration`](https://learn.microsoft.com/en-us/dotnet/core/extensions/configuration)
+- [Dynaconf](https://www.dynaconf.com/) (Python)
+- [Pydantic Settings](https://pydantic.dev/docs/validation/latest/concepts/pydantic_settings/) (Python)
+- [Viper](https://viper.spf13.com/)
 
 But for my services, that runtime configuration doesn't live in the code repository.
 
 - Scale overrides
 - Env var / dynamic config overrides
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbMTE4NTMzNjkxNCwtMTYzMDAyOTY5MSwtOT
-IzODUwNzI4LC0xNzg1NTMzNzk3LDEwNjcwMzczMDNdfQ==
+eyJoaXN0b3J5IjpbLTE1NzYzMzg4MTMsLTE2MzAwMjk2OTEsLT
+kyMzg1MDcyOCwtMTc4NTUzMzc5NywxMDY3MDM3MzAzXX0=
 -->
