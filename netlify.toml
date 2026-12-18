@@ -1,7 +1,7 @@
 [build]
   command = "npm test && npm start"
   publish = "build/"
-  ignore = "node netlify-ignore-build.js"
+  ignore = "node netlifyIgnoreBuild.mjs"
 
 [context.production]
   command = "npm start"

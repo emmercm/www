@@ -1,5 +1,4 @@
 import path from 'node:path';
-import url from "node:url";
 
 import collections      from '@metalsmith/collections';
 import defaultValuesUntyped from '@metalsmith/default-values';
@@ -672,7 +671,7 @@ tracer(Metalsmith(path.resolve()))
                 //}
                 return {
                     ...siteFile,
-                    url: url.resolve(siteURL, siteFile.permalink),
+                    url: new URL(siteFile.permalink, siteURL).toString(),
                     categories: siteFile.tags,
                     author: undefined, // undocumented & unneeded, will default to `author` below
                 };

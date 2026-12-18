@@ -8,17 +8,20 @@
   },
   "author": "Christian Emmer",
   "type": "module",
-  "main": "index.js",
+  "main": "index.ts",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/emmercm/www.git"
   },
   "scripts": {
-    "test": "markdownlint --config markdownlint.json \"**/*.md\" --ignore node_modules",
+    "lint": "tsc && eslint .",
+    "lint:fix": "eslint . --fix",
+    "test": "npm run lint && markdownlint --config markdownlint.json \"**/*.md\" --ignore node_modules",
     "prestart": "npx puppeteer browsers install",
-    "start": "node index.js"
+    "start": "tsx index.ts"
   },
   "dependencies": {
+    "@eslint/js": "10.0.1",
     "@fortawesome/fontawesome-pro": "6.7.2",
     "@metalsmith/collections": "2.0.0",
     "@metalsmith/default-values": "3.3.0",
@@ -30,11 +33,21 @@
     "@metalsmith/postcss": "5.4.1",
     "@metalsmith/remove": "1.4.0",
     "@metalsmith/sass": "1.14.0",
+    "@types/async": "3.2.26",
+    "@types/handlebars-helpers": "0.5.6",
+    "@types/he": "1.2.3",
+    "@types/luxon": "3.7.6",
+    "@types/node": "26.6.12",
+    "@typescript-eslint/eslint-plugin": "8.74.0",
     "async": "3.2.6",
     "autoprefixer": "10.5.4",
     "bootstrap": "5.3.8",
     "cheerio": "1.2.0",
     "cssnano": "7.1.9",
+    "eslint": "10.15.0",
+    "eslint-plugin-jsdoc": "65.5.3",
+    "eslint-plugin-simple-import-sort": "14.0.0",
+    "globals": "17.14.0",
     "handlebars": "4.7.10",
     "handlebars-helpers": "0.10.0",
     "he": "1.2.0",
@@ -52,7 +65,6 @@
     "metalsmith-copy": "0.4.1",
     "metalsmith-css-unused": "2.0.4",
     "metalsmith-data-loader": "1.9.0",
-    "metalsmith-discover-helpers": "0.1.1",
     "metalsmith-discover-partials": "0.1.2",
     "metalsmith-except": "0.1.1",
     "metalsmith-feed": "1.0.0",
@@ -91,13 +103,15 @@
     "metalsmith-vega": "1.0.13",
     "minimatch": "8.0.4",
     "netlify-plugin-cache": "1.0.3",
-    "node-fetch": "3.3.2",
     "postcss": "8.5.26",
     "transliteration": "2.6.1",
+    "tsx": "4.23.15",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0",
     "unsplash-js": "7.0.20"
   },
   "engines": {
-    "node": "^12.20.0 || ^14.13.1 || >=16.0.0"
+    "node": ">=26.15.1"
   },
   "devDependencies": {
     "@netlify/plugin-lighthouse": "^6.0.1",
