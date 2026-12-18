@@ -1,21 +1,23 @@
-'use strict';
+import type {HelperOptions} from 'handlebars';
+import {DateTime} from 'luxon';
 
-const {DateTime} = require('luxon');
+const isHelperOptions = (value: unknown): value is HelperOptions =>
+    typeof value === 'object' && value !== null && typeof (value as Partial<HelperOptions>).hash === 'object';
 
-const parseDate = (text) => {
+const parseDate = (text: unknown): DateTime => {
     if (text instanceof Date) {
-        let date = DateTime.fromJSDate(text);
+        const date = DateTime.fromJSDate(text);
         if (date.isValid) {
             return date;
         }
     }
 
-    let date = DateTime.fromISO(text);
+    let date = DateTime.fromISO(String(text));
     if (date.isValid) {
         return date;
     }
 
-    date = DateTime.fromRFC2822(text);
+    date = DateTime.fromRFC2822(String(text));
     if (date.isValid) {
         return date;
     }
@@ -23,14 +25,12 @@ const parseDate = (text) => {
     return DateTime.local();
 };
 
-module.exports = (str, pattern, options) => {
+export default (str?: unknown, pattern?: unknown): string | null => {
     // Param massaging
-    if (typeof pattern === 'object' && typeof pattern.hash === 'object') {
-        options = pattern;
+    if (isHelperOptions(pattern)) {
         pattern = null;
     }
-    if (typeof str === 'object' && typeof str.hash === 'object') {
-        options = str;
+    if (isHelperOptions(str)) {
         pattern = null;
         str = null;
     }
@@ -46,10 +46,9 @@ module.exports = (str, pattern, options) => {
     // First param is an object (date), give formatted response
     if (typeof str === 'object') {
         if (pattern) {
-            return date.toFormat(pattern);
-        } else {
-            return date.toISO();
+            return date.toFormat(pattern as string);
         }
+        return date.toISO();
     }
 
     // One param passed (string), use it as format string
@@ -58,5 +57,5 @@ module.exports = (str, pattern, options) => {
     }
 
     // Two params passed, give formatted response
-    return date.toFormat(pattern);
+    return date.toFormat(String(pattern));
 };
