@@ -7,9 +7,9 @@
         {{#gt (length pagination.pages) 1}}
             <hr class="my-4 my-md-5">
 
-            <div class="d-flex justify-content-center">
+            <div class="d-flex flex-wrap justify-content-center gap-2">
                 {{#forEach pagination.pages}}
-                    <a href="/{{get "path" (itemAt ../pagination.pages (subtract index 1))}}" title="Page {{index}}" class="btn {{#eq ../pagination.index (subtract index 1)}}btn-outline-primary disabled{{else}}btn-outline-secondary{{/eq}} br-max ms-2">{{ pagination.name }}</a>
+                    <a href="/{{get "path" (itemAt ../pagination.pages (subtract index 1))}}" title="Page {{index}}" class="btn {{#eq ../pagination.index (subtract index 1)}}btn-outline-primary disabled{{else}}btn-outline-secondary{{/eq}} br-max">{{ pagination.name }}</a>
                 {{/forEach}}
             </div>
         {{/gt}}

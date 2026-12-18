@@ -43,3 +43,32 @@
 [[redirects]]
   from = "/blog/tag/life"
   to = "/blog/tag/personal"
+
+# December 2026 change from pages to years
+[[redirects]]
+  from = "/blog/2"
+  to = "/blog"
+[[redirects]]
+  from = "/blog/3"
+  to = "/blog/year/2025"
+[[redirects]]
+  from = "/blog/4"
+  to = "/blog/year/2024"
+[[redirects]]
+  from = "/blog/5"
+  to = "/blog/year/2023"
+[[redirects]]
+  from = "/blog/6"
+  to = "/blog/year/2022"
+[[redirects]]
+  from = "/blog/7"
+  to = "/blog/year/2021"
+[[redirects]]
+  from = "/blog/8"
+  to = "/blog/year/2020"
+[[redirects]]
+  from = "/blog/9"
+  to = "/blog/year/2020"
+[[redirects]]
+  from = "/blog/10"
+  to = "/blog/year/2020"
