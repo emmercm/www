@@ -28,18 +28,18 @@ For my applications, that runtime configuration (including overrides) doesn't li
 Long-standing configuration overrides can run some or all of these risks:
 
 - Increased confusion. The split source of truth means that humans (and agents) have to look in two or more places to understand how configuration is being applied in production. This is easy to forget, and it's easy to get wrong.
-- Increased debug time. Needing to look in multiple places for configuration values hurts the ability to debug issues quickly, increasing mean
+- Increased debug time. Needing to look in multiple places for configuration values hurts the ability to debug issues quickly, increasing [mean time to recovery (MTTR)](https://en.wikipedia.org/wiki/Mean_time_to_recovery).
 - Lack of auditability. Depending on how you configure overrides, they may not have any audit trail such as a Git commit log, so can be difficult or impossible to later know _why_ the override was put in place.
 
 ## Override cleanup
 
-Configuration overrides should be considered temporary. They're typically in response to a temporary situation such as a degraded data store or downstream application, a backlog of processing, or a scheduled burst of traffic. When the temporary situation ends, the override should be removed.
+Configuration overrides should be considered temporary. They're typically in response to a temporary situation such as a degraded data store or downstream application, a backlog of messages to process, or a pre-scheduled burst of traffic. When the temporary situation ends, the override should be removed.
 
 But it's easy to forget to do that. You can try to remember to create follow-up tickets, but you won't remember every time.
 
 Instead, you should create yourself an automated process to notify your team when an override has existed longer than some time window threshold. When notified, your team should consider if it's still required, and if it is, consider codifying it in your normal application config.
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbLTY4ODM3OTEzMiwtMjA5MjY1NzEwMCwtMT
-M1Mzc5NjksLTE2MzAwMjk2OTEsLTkyMzg1MDcyOCwtMTc4NTUz
-Mzc5NywxMDY3MDM3MzAzXX0=
+eyJoaXN0b3J5IjpbODYzMDEzNTExLC0yMDkyNjU3MTAwLC0xMz
+UzNzk2OSwtMTYzMDAyOTY5MSwtOTIzODUwNzI4LC0xNzg1NTMz
+Nzk3LDEwNjcwMzczMDNdfQ==
 -->
