@@ -1191,6 +1191,7 @@ tracer(Metalsmith(path.resolve()))
             'defaults-write.com',
             'oreilly.com',
             'postalmuseum.si.edu',
+            'insider-gaming.com',
             // Anti-bot 404
             'fonts.gstatic.com$',
             'support.google.com',
