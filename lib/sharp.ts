@@ -1,11 +1,11 @@
-'use strict';
-
-import msIf from 'metalsmith-if';
-
+import type Metalsmith from 'metalsmith';
 import branch from 'metalsmith-branch';
+import msIf from 'metalsmith-if';
 import sharp  from 'metalsmith-img-sharp';
 
-const png = (compressionLevel = 0, quality = 100) => ({
+type SharpOptions = Parameters<typeof sharp>[0];
+
+const png = (compressionLevel = 0, quality = 100): SharpOptions => ({
     namingPattern: '{dir}{name}.png',
     moveFile: true,
     methods: [{
@@ -18,7 +18,7 @@ const png = (compressionLevel = 0, quality = 100) => ({
     }]
 });
 
-const jpeg = (quality = 85) => ({
+const jpeg = (quality = 85): SharpOptions => ({
     namingPattern: '{dir}{name}.jpg',
     moveFile: true,
     methods: [{
@@ -31,7 +31,7 @@ const jpeg = (quality = 85) => ({
     }]
 });
 
-const jpegBlog = (quality = 85) => ({
+const jpegBlog = (quality = 85): SharpOptions => ({
     namingPattern: '{dir}{name}.jpg',
     moveFile: true,
     methods: [
@@ -54,7 +54,7 @@ const jpegBlog = (quality = 85) => ({
 
 const lossless = png(0, 100);
 
-export const blogImage = (glob, width, height, prod) => {
+export const blogImage = (glob: string, width: number, height: number, prod: boolean): Metalsmith.Plugin => {
     return branch(glob)
         // .use(sharp({
         //     // Enlarge vector images
@@ -148,7 +148,7 @@ export const blogImage = (glob, width, height, prod) => {
         })));
 };
 
-export const backgroundImage = (glob, size, prod) => {
+export const backgroundImage = (glob: string, size: number, _prod?: boolean): Metalsmith.Plugin => {
     return branch(glob)
         .use(sharp({
             // Rasterize vector images
