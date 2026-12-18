@@ -2,10 +2,11 @@
 
 ## Dependencies
 
-This website is built with [Node.js](https://nodejs.org), with the specific version managed by [`nvm`](https://github.com/nvm-sh/nvm):
+This website is built with [Node.js](https://nodejs.org), with the specific version pinned in `.node-version` (which Netlify also reads) and managed by [mise](https://mise.jdx.dev/). mise ignores `.node-version` by default, so enable it once:
 
 ```shell
-nvm install && nvm use
+mise settings add idiomatic_version_file_enable_tools node
+mise install
 ```
 
 and its dependencies are managed by [`npm`](https://www.npmjs.com/):
@@ -19,7 +20,7 @@ npm install
 This website is built with [Node.js](https://nodejs.org):
 
 ```shell
-node index
+npm start
 ```
 
 The resulting `build` directory contains the output, similar to:
