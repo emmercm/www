@@ -1,16 +1,15 @@
 [build]
-  command = "npm test && npm start"
+  command = "npm test && npm start -- --production"
   publish = "build/"
   ignore = "node netlifyIgnoreBuild.mjs"
 
 [context.production]
-  command = "npm start"
+  command = "npm start -- --production"
 
 [build.environment]
   # FONTAWESOME_TOKEN
   # UNSPLASH_ACCESS_KEY
   # UNSPLASH_SECRET_KEY
-  NODE_ENV = "production"
   TZ = "America/Los_Angeles"
   PYTHON_VERSION = "3.15" # for sharp/libvips
 

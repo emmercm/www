@@ -1,4 +1,5 @@
 import path from 'node:path';
+import util from 'node:util';
 
 import collections      from '@metalsmith/collections';
 import defaultValuesUntyped from '@metalsmith/default-values';
@@ -121,7 +122,12 @@ const defaultValues = defaultValuesUntyped as unknown as (options: {
     defaults: Record<string, ((file: SiteFile) => unknown) | string | boolean>;
 }[]) => MetalsmithTypes.Plugin;
 
-const prodBuild = (process.env.NODE_ENV || 'development').toLowerCase() === 'production';
+// `--production` enables the slow optimizations and validations, such as minification and link checking
+const prodBuild = util.parseArgs({
+    options: {
+        production: {type: 'boolean', default: false},
+    },
+}).values.production;
 const prodDeploy = Boolean(process.env.NETLIFY) && process.env.CONTEXT === 'production';
 
 const siteCharset     = 'utf-8';

@@ -2,14 +2,14 @@
 
 ## Dependencies
 
-This website is built with [Node.js](https://nodejs.org), with the specific version pinned in `.node-version` (which Netlify also reads) and managed by [mise](https://mise.jdx.dev/). mise ignores `.node-version` by default, so enable it once:
+This website is built with [Node.js](https://nodejs.org), with the specific version pinned in `.node-version`, managed by [`mise`](https://mise.jdx.dev/). `mise` ignores `.node-version` by default, so enable it once:
 
 ```shell
 mise settings add idiomatic_version_file_enable_tools node
 mise install
 ```
 
-and its dependencies are managed by [`npm`](https://www.npmjs.com/):
+Dependencies are managed by [`npm`](https://www.npmjs.com/):
 
 ```shell
 npm install
@@ -18,6 +18,12 @@ npm install
 ## Building
 
 This website is built with [Node.js](https://nodejs.org):
+
+```shell
+npm start -- --production
+```
+
+Omit the `--production` flag to skip slow steps such as minification and link checking:
 
 ```shell
 npm start
@@ -30,7 +36,7 @@ build
 ├── index.html
 └── static
     ├── css
-    │   └── styles.css
+    │   └── styles.css
     ├── img
     └── js
         └── scripts.js
