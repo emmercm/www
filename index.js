@@ -447,7 +447,7 @@ tracer(Metalsmith(path.resolve()))
                 .replace(/.*unsplash\.com\/photos\/([^\/?]+).*/, '$1')
                 .replace(/.*source\.unsplash\.com\/([^\/?]+).*/, '$1');
             let imageUrlGenerator;
-            if (prodBuild) {
+            // if (prodBuild) {
                 const result = (await unsplash.photos.get({photoId}));
                 if (result.errors) {
                     throw `Failed to fetch ${original}: ${result.errors.join(', ')}`;
@@ -458,10 +458,10 @@ tracer(Metalsmith(path.resolve()))
                 const utmParameters = '?utm_source=emmer-dev&utm_medium=referral';
                 files[filename].imageAlt = photo.alt_description;
                 files[filename].imageCredit = `Photo by <a href="${photo.user.links.html}${utmParameters}">${photo.user.name}</a> on <a href="${photo.links.html}${utmParameters}">Unsplash</a>`;
-            } else {
-                imageUrlGenerator = (width, height) => `https://source.unsplash.com/${photoId}/${width}x${height}`;
-                files[filename].imageCredit = `Photo on <a href="${original}">Unsplash</a>`
-            }
+            // } else {
+            //     imageUrlGenerator = (width, height) => `https://source.unsplash.com/${photoId}/${width}x${height}`;
+            //     files[filename].imageCredit = `Photo on <a href="${original}">Unsplash</a>`
+            // }
             const imageSourceGenerator = (imageSizes, maxWidth) => {
                 const srcset = imageSizes
                     .sort((res1, res2) => res1[0] - res2[0]) // ascending
@@ -722,10 +722,16 @@ tracer(Metalsmith(path.resolve()))
             const blogTags = metalsmith.metadata().blog_tags;
             const tagTitle = blogTags[tag] ? blogTags[tag].title : null;
             acc[`collections['${val}']`] = {
-                perPage: 12,
+                groupBy: val === 'blog' ? (file) => file.date.getFullYear() : undefined,
+                perPage: 100,
                 first: path.join(val, 'index.html'),
                 noPageOne: true,
-                path: path.join(val, ':num', 'index.html'),
+                path: path.join(
+                    val,
+                    val === 'blog' ? 'year': 'page',
+                    ':name',
+                    'index.html'
+                ),
                 pageMetadata: {
                     collection: [],
                     priority: 0.9,
@@ -740,7 +746,7 @@ tracer(Metalsmith(path.resolve()))
         }, {});
         pagination(options)(files, metalsmith, done);
     })
-    .use(branch('blog/{tag/**/,}{[0-9]*/,}index.html')
+    .use(branch('blog/{tag/**/,year/*/,}index.html')
         // Re-run some above plugins
         .use(paths({
             property: 'paths',
@@ -1185,6 +1191,7 @@ tracer(Metalsmith(path.resolve()))
             'defaults-write.com',
             'oreilly.com',
             'postalmuseum.si.edu',
+            'insider-gaming.com',
             // Anti-bot 404
             'fonts.gstatic.com$',
             'support.google.com',

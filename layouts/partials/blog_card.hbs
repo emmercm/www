@@ -1,6 +1,6 @@
-<div class="d-flex {{#if horizontal}}flex-row{{else}}flex-column{{/if}} h-100">
+<div class="d-flex {{#if horizontal}}flex-row gap-4{{else}}flex-column gap-3{{/if}} h-100">
     {{#if data.thumb}}
-        <a href="{{data.paths.href}}" title="{{data.title}}" class="{{#if horizontal}}mb-0 me-4 w-25 max-vh-20 max-vh-100{{else}}mb-3{{/if}}">
+        <a href="{{data.paths.href}}" title="{{data.title}}" {{#if horizontal}}class="w-25 max-vh-20 max-vh-100"{{/if}}>
             <picture class="fill">
                 {{{ data.thumbSources }}}<img src="{{data.thumb}}" alt="{{#if data.imageAlt}}{{data.imageAlt}}{{else}}{{sanitize data.title}}{{/if}}" class="fill">
             </picture>
@@ -17,9 +17,9 @@
             <p class="fs-6 d-none d-sm-inline">{{{sanitize data.excerpt}}}</p>
         {{/and}}
         {{#and tags data.tags}}
-            <div class="d-flex flex-wrap m-n1">
+            <div class="d-flex flex-wrap gap-2">
                 {{#each (sort data.tags)}}
-                    <span class="m-1 mw-100 fs-6">
+                    <span class="mw-100 fs-6">
                         <a href="/blog/tag/{{this}}" title="{{this}}" class="badge link-white bg-{{get "color" (get this ../blog_tags)}} mw-100 text-break text-wrap">{{#if (get "text" (get this ../blog_tags))}}{{get "text" (get this ../blog_tags)}}{{else}}{{ this }}{{/if}}</a>
                     </span>
                 {{/each}}
