@@ -1,47 +1,53 @@
-'use strict';
-
+import type Metalsmith from 'metalsmith';
 import jsonld from 'metalsmith-jsonld';
 
-export default (siteURL, options) => {
-    return (files, metalsmith, done) => {
+export default (siteURL: string, options: Parameters<typeof jsonld>[0]): Metalsmith.Plugin => {
+    type JsonldFile = Metalsmith.File<{
+        paths?: {href: string};
+        url?: string;
+        tags?: string | string[] | {name: string}[];
+        jsonld?: Record<string, unknown>[] | string;
+    }>;
+
+    return (files: Record<string, JsonldFile>, metalsmith, done): void => {
         /* **** BEFORE ACTIONS ***** */
 
         Object.keys(files)
             .forEach((filename) => {
+                const file = files[filename] as JsonldFile;
+
                 // Set URL in frontmatter
-                if (files[filename].paths) {
-                    files[filename].url = `${siteURL}${files[filename].paths.href}`;
+                if (file.paths) {
+                    file.url = `${siteURL}${file.paths.href}`;
                 }
 
                 // Fix https://github.com/thinktandem/metalsmith-jsonld/issues/3
-                if (!files[filename].tags) {
-                    files[filename].tags = [];
-                }
+                file.tags ??= [];
 
                 // Fix https://github.com/thinktandem/metalsmith-jsonld/issues/2
-                if (files[filename].tags) {
-                    files[filename].tags = files[filename].tags.map(tag => ({
-                        name: tag
-                    }));
-                }
+                file.tags = (file.tags as string[]).map(tag => ({
+                    name: tag
+                }));
             });
 
-        jsonld(options)(files, metalsmith, (...args) => {
+        void jsonld(options)(files, metalsmith, (...args) => {
             /* **** AFTER ACTIONS ***** */
 
             Object.keys(files)
                 .forEach((filename) => {
+                    const file = files[filename] as JsonldFile;
+
                     // Fix https://github.com/thinktandem/metalsmith-jsonld/issues/2
-                    if (files[filename].tags && !Array.isArray(files[filename].tags)) {
-                        files[filename].tags = files[filename].tags.split(',')
+                    if (typeof file.tags === 'string') {
+                        file.tags = file.tags.split(',')
                     }
 
                     // Make the output of metalsmith-jsonld actually usable...
-                    if (files[filename].jsonld) {
-                        files[filename].jsonld = `<script type="application/ld+json">${
+                    if (Array.isArray(file.jsonld)) {
+                        file.jsonld = `<script type="application/ld+json">${
                             JSON.stringify({
                                 '@context': 'http://schema.org',
-                                '@graph': files[filename].jsonld
+                                '@graph': file.jsonld
                                     .map((item) => {
                                         if (item['@context']) {
                                             delete item['@context'];
