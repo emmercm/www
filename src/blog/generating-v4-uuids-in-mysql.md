@@ -9,8 +9,7 @@ tags:
 
 ---
 
-MySQL's [`UUID()`](https://dev.mysql.com/doc/refman/8.0/en/miscellaneous-functions.html#function_uuid) function generates [v1 UUIDs](https://en.wikipedia.org/wiki/Universally_unique_identifier#Versions_1_and_6_(date%E2%80%93time_and_node_ID)), which have a time component that make them unevenly distributed over short periods of time.
-We can define our own function to generate [v4 UUIDs](https://en.wikipedia.org/wiki/Universally_unique_identifier#Version_4_(random)), which are random and therefore more evenly distributed.
+MySQL's [`UUID()`](https://dev.mysql.com/doc/refman/8.0/en/miscellaneous-functions.html#function_uuid) function generates [v1 UUIDs](https://en.wikipedia.org/wiki/Universally_unique_identifier#Versions_1_and_6_(date%E2%80%93time_and_node_ID)), which have a time component that make them unevenly distributed over short periods of time. We can define our own function to generate [v4 UUIDs](https://en.wikipedia.org/wiki/Universally_unique_identifier#Version_4_(random)), which are random and therefore more evenly distributed.
 
 Check out "[Generating v7 UUIDs in MySQL](/blog/generating-v7-uuids-in-mysql)" for a time-ordered alternative.
 
