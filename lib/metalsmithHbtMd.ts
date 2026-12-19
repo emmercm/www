@@ -1,6 +1,6 @@
 import type Metalsmith from 'metalsmith';
 import hbtmd from 'metalsmith-hbt-md';
-import minimatch from 'minimatch';
+import { minimatch } from 'minimatch';
 
 export default (...hbtmdArgs: Parameters<typeof hbtmd>): Metalsmith.Plugin => {
     return (files, metalsmith, done): void => {

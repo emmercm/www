@@ -59,9 +59,9 @@ import twitterCard      from 'metalsmith-twitter-card';
 import uglify           from 'metalsmith-uglify';
 import validate         from 'metalsmith-validate';
 import vega             from 'metalsmith-vega';
-import minimatch       from 'minimatch';
+import { minimatch } from 'minimatch';
 import transliteration from 'transliteration';
-import Unsplash from 'unsplash-js';
+import { createApi } from 'unsplash-js';
 
 import customHelpers from './helpers/index.js';
 import markedAlerts    from './lib/markedAlerts.js';
@@ -78,7 +78,7 @@ helpers({
 Handlebars.registerHelper(customHelpers);
 
 // Set up Unsplash SDK
-const unsplash = Unsplash.createApi({
+const unsplash = createApi({
     accessKey: process.env.UNSPLASH_ACCESS_KEY ?? ''
 });
 
@@ -478,15 +478,18 @@ tracer(Metalsmith(path.resolve()))
                 .replace(/.*unsplash\.com\/photos\/([^/?]+).*/, '$1')
                 .replace(/.*source\.unsplash\.com\/([^/?]+).*/, '$1');
             // if (prodBuild) {
-                const result = (await unsplash.photos.get({photoId}));
-                if (result.errors) {
-                    throw new Error(`Failed to fetch ${original}: ${result.errors.join(', ')}`);
+                const result = await unsplash.GET('/photos/{assetSlug}', {
+                    params: { path: { assetSlug: photoId } }
+                });
+                if (result.error) {
+                    throw new Error(`Failed to fetch ${original}: ${result.error.errors.join(', ')}`);
                 }
-                const photo = result.response;
+                const photo = result.data;
                 const imgixParameters = '&auto=format&q=80&cs=srgb&fit=crop&crop=entropy';
                 const imageUrlGenerator = (width: number, height: number): string => `${photo.urls.raw}${imgixParameters}&w=${width}&h=${height}`;
                 const utmParameters = '?utm_source=emmer-dev&utm_medium=referral';
-                file.imageAlt = photo.alt_description;
+                // unsplash-js v8's OpenAPI types omit `alt_description`, but the API still returns it
+                file.imageAlt = (photo as typeof photo & { alt_description?: string | null }).alt_description;
                 file.imageCredit = `Photo by <a href="${photo.user.links.html}${utmParameters}">${photo.user.name}</a> on <a href="${photo.links.html}${utmParameters}">Unsplash</a>`;
             // } else {
             //     imageUrlGenerator = (width, height) => `https://source.unsplash.com/${photoId}/${width}x${height}`;
@@ -785,7 +788,10 @@ tracer(Metalsmith(path.resolve()))
             directoryIndex: 'index.html'
         }))
         // Render the partial
-        .use(layouts({}))
+        .use(layouts({
+            transform: 'handlebars',
+            pattern: '**'
+        }))
         .use(except('layout'))
     )
 
@@ -809,7 +815,7 @@ tracer(Metalsmith(path.resolve()))
                 '@context': 'http://schema.org',
                 '@type': 'ImageObject',
                 '@id': `${siteURL}/#logo`,
-                url: `${siteURL}/android-chrome-512x512.png` // metalsmith-favicons
+                url: `${siteURL}/android-chrome-512x512.png` // metalsmith-html-favicons
             },
             // {
             //     '@context': 'http://schema.org',
@@ -923,6 +929,7 @@ tracer(Metalsmith(path.resolve()))
 
     // Use Handlebars templating
     .use(layouts({
+        transform: 'handlebars',
         pattern: '**/*.html',
         default: 'page.hbs'
     }))
