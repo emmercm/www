@@ -1,141 +1,168 @@
-'use strict';
-
 import path from 'node:path';
-import url from "node:url";
+import util from 'node:util';
 
-import Metalsmith from 'metalsmith';
-import cache      from 'metalsmith-build-cache';
-import tracer     from 'metalsmith-tracer';
-import msIf       from 'metalsmith-if';
-
-// SETUP INPUT
-import metaDirectory    from 'metalsmith-metadata-directory';
-import githubProfile    from 'metalsmith-github-profile';
-import gravatar         from 'metalsmith-gravatar';
-import drafts           from '@metalsmith/drafts';
-import renamer          from 'metalsmith-renamer';
-import validate         from 'metalsmith-validate';
-import shellcheck       from 'metalsmith-shellcheck';
-import dataLoader       from 'metalsmith-data-loader';
-// BUILD CSS
-import sass             from '@metalsmith/sass';
-import postcss          from '@metalsmith/postcss';
-// PROCESS IMAGES
-import include          from 'metalsmith-include-files';
-import remove           from '@metalsmith/remove';
-import copy             from 'metalsmith-copy';
-// BUILD PAGES
-import discoverHelpers  from 'metalsmith-discover-helpers';
-import discoverPartials from 'metalsmith-discover-partials';
 import collections      from '@metalsmith/collections';
-import collectionMeta   from 'metalsmith-collection-metadata';
-import permalinks       from '@metalsmith/permalinks';
-import paths            from 'metalsmith-paths';
-import defaultValues    from '@metalsmith/default-values';
-import branch           from 'metalsmith-branch';
-import hbtmd            from './lib/metalsmith-hbt-md.js';
-import mermaid          from 'metalsmith-mermaid';
-import vega             from 'metalsmith-vega';
-import highlightjs      from 'metalsmith-highlightjs';
-import markdown         from '@metalsmith/markdown';
-import excerpts         from './lib/metalsmith-excerpts.js';
-import except           from 'metalsmith-except';
-import feed             from 'metalsmith-feed';
-import readingTime      from 'metalsmith-reading-time';
-import multiCollections from 'metalsmith-multi-collections';
-import pagination       from 'metalsmith-pagination';
-import jsonld           from './lib/metalsmith-jsonld.js';
-import related          from 'metalsmith-collections-related';
-import favicons         from 'metalsmith-html-favicons';
+import defaultValuesUntyped from '@metalsmith/default-values';
+import drafts           from '@metalsmith/drafts';
 import layouts          from '@metalsmith/layouts';
-import jquery           from 'metalsmith-jquery';
-// INCLUDE EXTERNAL FILES
-// EXPAND AND CONCATENATE OUTPUT
-import concat           from 'metalsmith-concat';
-// COMPRESS RESOURCES
-import uglify           from 'metalsmith-uglify';
-import cssUnused        from 'metalsmith-css-unused';
-import sri              from 'metalsmith-html-sri';
-// PROCESS LINKED RESOURCES
-import glob             from 'metalsmith-html-glob';
-import relative         from 'metalsmith-html-relative';
-import htmlUnused       from 'metalsmith-html-unused';
-// ADD SOCIAL TAGS
-import openGraph        from 'metalsmith-open-graph';
-import twitterCard      from 'metalsmith-twitter-card';
-// ALTER & COMPRESS HTML
-import htmlMinifier     from 'metalsmith-html-minifier';
-// GENERATE SITEMAP
-import sitemap          from 'metalsmith-sitemap';
-// RUN TESTS
-import linter           from 'metalsmith-html-linter';
-import linkChecker      from 'metalsmith-link-checker';
-// FINAL BUILD
-import robots           from 'metalsmith-robots';
-
+import markdown         from '@metalsmith/markdown';
+import permalinks       from '@metalsmith/permalinks';
+import postcss          from '@metalsmith/postcss';
+import remove           from '@metalsmith/remove';
+import sass             from '@metalsmith/sass';
 import async           from 'async';
-import {Marked, marked} from 'marked';
-import markedAlerts    from './lib/marked-alerts.js';
-import minimatch       from 'minimatch';
-import {DateTime}      from 'luxon';
-import transliteration from 'transliteration';
-
-// Register Handlebars helper libraries
+import * as cheerio from 'cheerio';
 import Handlebars from 'handlebars';
 import helpers from 'handlebars-helpers';
+import {DateTime}      from 'luxon';
+import {Marked, marked} from 'marked';
+import type MetalsmithTypes from 'metalsmith';
+import Metalsmith from 'metalsmith';
+import branch           from 'metalsmith-branch';
+import cache      from 'metalsmith-build-cache';
+import collectionMeta   from 'metalsmith-collection-metadata';
+import related          from 'metalsmith-collections-related';
+import concat           from 'metalsmith-concat';
+import copy             from 'metalsmith-copy';
+import cssUnused        from 'metalsmith-css-unused';
+import dataLoader       from 'metalsmith-data-loader';
+import discoverPartials from 'metalsmith-discover-partials';
+import except           from 'metalsmith-except';
+import feed             from 'metalsmith-feed';
+import githubProfile    from 'metalsmith-github-profile';
+import gravatar         from 'metalsmith-gravatar';
+import highlightjs      from 'metalsmith-highlightjs';
+import favicons         from 'metalsmith-html-favicons';
+import glob             from 'metalsmith-html-glob';
+import linter           from 'metalsmith-html-linter';
+import htmlMinifier     from 'metalsmith-html-minifier';
+import relative         from 'metalsmith-html-relative';
+import sri              from 'metalsmith-html-sri';
+import htmlUnused       from 'metalsmith-html-unused';
+import msIf       from 'metalsmith-if';
+import include          from 'metalsmith-include-files';
+import jquery           from 'metalsmith-jquery';
+import linkChecker      from 'metalsmith-link-checker';
+import mermaid          from 'metalsmith-mermaid';
+import metaDirectory    from 'metalsmith-metadata-directory';
+import multiCollections from 'metalsmith-multi-collections';
+import openGraph        from 'metalsmith-open-graph';
+import pagination       from 'metalsmith-pagination';
+import paths            from 'metalsmith-paths';
+import readingTime      from 'metalsmith-reading-time';
+import renamer          from 'metalsmith-renamer';
+import robots           from 'metalsmith-robots';
+import shellcheck       from 'metalsmith-shellcheck';
+import sitemap          from 'metalsmith-sitemap';
+import tracer     from 'metalsmith-tracer';
+import twitterCard      from 'metalsmith-twitter-card';
+import uglify           from 'metalsmith-uglify';
+import validate         from 'metalsmith-validate';
+import vega             from 'metalsmith-vega';
+import minimatch       from 'minimatch';
+import transliteration from 'transliteration';
+import Unsplash from 'unsplash-js';
+
+import customHelpers from './helpers/index.js';
+import markedAlerts    from './lib/markedAlerts.js';
+import excerpts         from './lib/metalsmithExcerpts.js';
+import hbtmd            from './lib/metalsmithHbtMd.js';
+import jsonld           from './lib/metalsmithJsonld.js';
+import { blogImage } from './lib/sharp.js';
+
+// Register Handlebars helper libraries
 helpers({
     handlebars: Handlebars
 });
-
-import * as cheerio from 'cheerio';
+// Custom helpers last, so they override any of the above
+Handlebars.registerHelper(customHelpers);
 
 // Set up Unsplash SDK
-import fetch from 'node-fetch';
-if (!globalThis.fetch) {
-    globalThis.fetch = fetch;
-}
-import Unsplash from 'unsplash-js';
 const unsplash = Unsplash.createApi({
-    accessKey: process.env.UNSPLASH_ACCESS_KEY,
-    secret: process.env.UNSPLASH_SECRET_KEY
+    accessKey: process.env.UNSPLASH_ACCESS_KEY ?? ''
 });
 
-import { blogImage, backgroundImage } from './lib/sharp.js';
+/**
+ * The file metadata that this build sets and reads.
+ */
+type SiteFile = MetalsmithTypes.File<{
+    // Front matter
+    title?: string;
+    date: Date;
+    description?: string;
+    tags?: string[];
+    image?: string;
+    // Set by plugins
+    originalPath?: string;
+    permalink: string;
+    paths: {dir: string; ext: string; href: string};
+    excerpt?: string;
+    pageTitle?: unknown;
+    pageDescription: string;
+    imageAlt?: string | null;
+    imageCredit?: string;
+    imageSources?: string;
+    thumb?: string;
+    thumbSources?: string;
+}>;
 
-const prodBuild = (process.env.NODE_ENV || 'development').toLowerCase() === 'production';
-const prodDeploy = process.env.NETLIFY && process.env.CONTEXT === 'production';
+/**
+ * The global metadata that this build reads.
+ */
+interface SiteMetadata {
+    collections: Record<string, SiteFile[]>;
+    blog_tags: Record<string, {title?: string} | undefined>;
+    gravatar: {main: string};
+    github?: {profile: {user: {html_url: string}}};
+}
+
+// @metalsmith/default-values' own types are broken, and don't allow default value functions
+const defaultValues = defaultValuesUntyped as unknown as (options: {
+    pattern?: string;
+    defaults: Record<string, ((file: SiteFile) => unknown) | string | boolean>;
+}[]) => MetalsmithTypes.Plugin;
+
+// `--production` enables the slow optimizations and validations, such as minification and link checking
+const prodBuild = util.parseArgs({
+    options: {
+        production: {type: 'boolean', default: false},
+    },
+}).values.production;
+const prodDeploy = Boolean(process.env.NETLIFY) && process.env.CONTEXT === 'production';
 
 const siteCharset     = 'utf-8';
 const siteLanguage    = 'en-US';
 const siteName        = 'Christian Emmer';
-const siteURL         = process.env.NETLIFY && process.env.CONTEXT !== 'production' ? process.env.DEPLOY_PRIME_URL : (process.env.URL || 'https://emmer.dev');
+const siteURL         = process.env.NETLIFY && process.env.CONTEXT !== 'production' ? (process.env.DEPLOY_PRIME_URL ?? '') : (process.env.URL || 'https://emmer.dev');
 const siteEmail       = 'emmercm@gmail.com';
-const siteDescription = 'Software engineer with ' + Math.floor(DateTime.local().diff(DateTime.fromISO('2012-01-16'), 'years').years) + '+ years of experience developing full-stack solutions in JavaScript, PHP, Go, Java, and Python.';
+const siteDescription = `Software engineer with ${Math.floor(DateTime.local().diff(DateTime.fromISO('2012-01-16'), 'years').years)}+ years of experience developing full-stack solutions in JavaScript, PHP, Go, Java, and Python.`;
 const siteLogo        = '**/prologo1/logo3_Gray_Lighter.svg';
 const blueskyHandle   = 'igir.io';
 const twitterHandle   = 'emmercm';
 const githubHandle    = 'emmercm';
 
 const blogImageWidth = 720;
-const blogImageSizes = [
+type ImageSize = [width: number, height: number];
+
+const blogImageSizes: [ImageSize, ...ImageSize[]] = [
     blogImageWidth, // default
     blogImageWidth * 2,
     blogImageWidth * 1.5,
     blogImageWidth * 0.75,
     blogImageWidth * 0.5,
 ]
-    .map(width => ([width, width/2]));
+    .map((width): ImageSize => ([width, width/2])) as [ImageSize, ...ImageSize[]];
 const blogImageThumbWidth = 290;
-const blogImageThumbSizes = [
+const blogImageThumbSizes: [ImageSize, ...ImageSize[]] = [
     blogImageThumbWidth, // default
     blogImageThumbWidth * 2,
     blogImageThumbWidth * 1.5,
     blogImageThumbWidth * 0.75,
     blogImageThumbWidth * 0.5,
 ]
-    .sort()
-    .reverse()
-    .map(width => ([width*2, width]));
+    .toSorted((a, b) => a - b)
+    .toReversed()
+    .map((width): ImageSize => ([width*2, width])) as [ImageSize, ...ImageSize[]];
 
 const vegaOptions = {
     vega: {
@@ -145,8 +172,8 @@ const vegaOptions = {
     }
 };
 
-const slugify = (source) => {
-    let slug = transliteration.slugify(source.replace(/['"]/g, ''));
+const slugify = (source: string): string => {
+    let slug = transliteration.slugify(source.replaceAll(/['"]/g, ''));
 
     // linthtml id-class-no-ad (E010)
     const bannedWords = ['ad', 'banner', 'social'];
@@ -158,12 +185,12 @@ const slugify = (source) => {
 };
 
 const markdownRenderer = new marked.Renderer();
-markdownRenderer.heading = (text, level, raw) => {
+markdownRenderer.heading = (text, level, raw): string => {
     const title = raw
-        .replace(/<\/?[^>]+>/g, '')
-        .replace(/"/g, '')
+        .replaceAll(/<\/?[^>]+>/g, '')
+        .replaceAll('"', '')
         // linthtml attr-no-unsafe-char (E004)
-        .replace(/[^\x00-\x7F]/g, '')
+        .replaceAll(/[^\u{0}-\u{7F}]/gu, '')
         .trim();
     const slug = slugify(title);
     return `<h${level} id="${slug}">
@@ -173,7 +200,7 @@ markdownRenderer.heading = (text, level, raw) => {
         ${text}
         </h${level}>`;
 };
-markdownRenderer.table = (header, body) => {
+markdownRenderer.table = (header, body): string => {
     if (body) {
         body = `<tbody>${body}</tbody>`;
     }
@@ -185,15 +212,16 @@ markdownRenderer.table = (header, body) => {
 // @metalsmith/markdown bundles its own copy of marked, so render with our own instance that has extensions
 const markedInstance = new Marked(markedAlerts());
 const markdownOptions = {
-    render: (source, engineOptions) => markedInstance.parse(source, engineOptions),
+    render: (source: string, engineOptions: Parameters<typeof markedInstance.parse>[1]): string =>
+        markedInstance.parse(source, engineOptions) as string,
     engineOptions: {
         renderer: markdownRenderer
     }
 };
 
 // Terminal-like languages, which get a window-like header and no line numbers
-const unixShellLanguages = ['shell', 'console'];
-const windowsShellLanguages = ['dos', 'bat', 'cmd', 'powershell', 'ps', 'ps1'];
+const unixShellLanguages = new Set(['shell', 'console']);
+const windowsShellLanguages = new Set(['dos', 'bat', 'cmd', 'powershell', 'ps', 'ps1']);
 
 // Syntax highlight code blocks - needs to happen after any plugins that render code blocks themselves, and before markdown
 const highlightjsOptions = {
@@ -209,20 +237,21 @@ const highlightjsOptions = {
  * Wrap every metalsmith-highlightjs code block in a Bootstrap card, with a header that shows its language.
  * Needs to happen after markdown.
  */
-const codeCards = () => (files, metalsmith, done) => {
+const codeCards = (): MetalsmithTypes.Plugin => (files, metalsmith, done) => {
     metalsmith.match('**/*.html', Object.keys(files)).forEach(filename => {
-        const contents = files[filename].contents.toString();
+        const file = files[filename] as SiteFile;
+        const contents = file.contents.toString();
         if (!contents.includes('<pre class="hljs"')) {
             return;
         }
-        files[filename].contents = Buffer.from(contents.replace(
+        file.contents = Buffer.from(contents.replaceAll(
             /<pre class="hljs"([^>]*)>([\s\S]*?)<\/pre>/g,
-            (_match, attributes, code) => {
+            (_match, attributes: string, code: string) => {
                 // Already HTML-escaped by metalsmith-highlightjs
-                const lang = (attributes.match(/ data-lang="([^"]*)"/) || [])[1] || '';
+                const lang = / data-lang="([^"]*)"/.exec(attributes)?.[1] ?? '';
 
-                let header;
-                if (unixShellLanguages.includes(lang)) {
+                let header: string;
+                if (unixShellLanguages.has(lang)) {
                     header = `<div class="col">
 <span class="text-mac-red">●</span>
 <span class="text-mac-yellow">●</span>
@@ -230,7 +259,7 @@ const codeCards = () => (files, metalsmith, done) => {
 </div>
 <div class="col text-center">${lang}</div>
 <div class="col"></div>`;
-                } else if (windowsShellLanguages.includes(lang)) {
+                } else if (windowsShellLanguages.has(lang)) {
                     header = `<div class="col">
 <i class="fa-regular fa-rectangle-terminal"></i>
 ${lang}
@@ -268,12 +297,12 @@ await cache.metalsmith(tracer(Metalsmith(path.resolve())))
     // Create static/img/blog/default.*
     .use(include({
         directories: {
-            '': path.join('src', siteLogo)
+            '': [path.join('src', siteLogo)]
         }
     }))
     .use(renamer({
         siteLogo: {
-            pattern: `${siteLogo.split('/').pop()}`,
+            pattern: siteLogo.split('/').pop() ?? '',
             rename: file => `default.${file.split('.').pop()}`
         }
     }))
@@ -303,9 +332,10 @@ await cache.metalsmith(tracer(Metalsmith(path.resolve())))
     .clean(true)
 
     // Compile Sass files
+    // Note: @metalsmith/sass' types incorrectly require `entries`
     .use(sass({
         style: 'expanded'
-    }))
+    } as Parameters<typeof sass>[0]))
 
     // Run autoprefixer on CSS files
     .use(postcss({
@@ -329,8 +359,8 @@ tracer(Metalsmith(path.resolve()))
     ]))
     .use(include({
         directories: {
-            'static/css': 'build-css/**',
-            'static/img/blog': 'build-img-blog/**'
+            'static/css': ['build-css/**'],
+            'static/img/blog': ['build-img-blog/**']
         }
     }))
 
@@ -352,7 +382,7 @@ tracer(Metalsmith(path.resolve()))
     })
 
     // Add all env vars to global metadata
-    .env(process.env)
+    .env(process.env as Record<string, string>)
 
     // Load metadata files
     .use(metaDirectory({
@@ -391,8 +421,8 @@ tracer(Metalsmith(path.resolve()))
     // Ignore draft files
     .use(drafts())
 
-    .use((files, metalsmith, done) => {
-        Object.keys(files).forEach((filename) => files[filename].originalPath = filename);
+    .use((files, _metalsmith, done) => {
+        Object.keys(files).forEach((filename) => (files[filename] as SiteFile).originalPath = filename);
         done();
     })
 
@@ -402,7 +432,7 @@ tracer(Metalsmith(path.resolve()))
             pattern: '**/*.*',
             rename: file => {
                 const split = file.split('.');
-                return split.slice(0, split.length - 1).join('.') + '.' + split[split.length-1].toLowerCase();
+                return `${split.slice(0, -1).join('.')}.${(split.at(-1) ?? '').toLowerCase()}`;
             }
         }
     }))
@@ -415,9 +445,9 @@ tracer(Metalsmith(path.resolve()))
                 title: true,
                 date: {
                     exists: true,
-                    pattern: value => value
-                        && value.getTime()
-                        && (value.getTime() - new Date()) < 24 * 60 * 60 * 1000 // not more than 1 day in the future
+                    pattern: (value): boolean => value instanceof Date
+                        && !Number.isNaN(value.getTime())
+                        && (value.getTime() - Date.now()) < 24 * 60 * 60 * 1000 // not more than 1 day in the future
                 }
             }
         }
@@ -438,33 +468,33 @@ tracer(Metalsmith(path.resolve()))
      **************************/
 
     // Transform Unsplash image pages into CDN URLs
-    .use((files, metalsmith, done) => {
+    .use((files, _metalsmith, done) => {
         const htmlFiles = Object.keys(files)
-            .filter(filename => files[filename].image && files[filename].image.indexOf('unsplash.com') !== -1);
-        async.eachLimit(htmlFiles, 5, async filename => {
-            const original = files[filename].image;
-            const photoId = files[filename].image
-                .replace(/.*unsplash\.com\/photos\/([^\/?]+).*/, '$1')
-                .replace(/.*source\.unsplash\.com\/([^\/?]+).*/, '$1');
-            let imageUrlGenerator;
+            .filter(filename => (files[filename] as SiteFile).image?.includes('unsplash.com'));
+        async.eachLimit(htmlFiles, 5, async (filename: string) => {
+            const file = files[filename] as SiteFile;
+            const original = file.image ?? '';
+            const photoId = original
+                .replace(/.*unsplash\.com\/photos\/([^/?]+).*/, '$1')
+                .replace(/.*source\.unsplash\.com\/([^/?]+).*/, '$1');
             // if (prodBuild) {
                 const result = (await unsplash.photos.get({photoId}));
                 if (result.errors) {
-                    throw `Failed to fetch ${original}: ${result.errors.join(', ')}`;
+                    throw new Error(`Failed to fetch ${original}: ${result.errors.join(', ')}`);
                 }
                 const photo = result.response;
                 const imgixParameters = '&auto=format&q=80&cs=srgb&fit=crop&crop=entropy';
-                imageUrlGenerator = (width, height) => `${photo.urls.raw}${imgixParameters}&w=${width}&h=${height}`;
+                const imageUrlGenerator = (width: number, height: number): string => `${photo.urls.raw}${imgixParameters}&w=${width}&h=${height}`;
                 const utmParameters = '?utm_source=emmer-dev&utm_medium=referral';
-                files[filename].imageAlt = photo.alt_description;
-                files[filename].imageCredit = `Photo by <a href="${photo.user.links.html}${utmParameters}">${photo.user.name}</a> on <a href="${photo.links.html}${utmParameters}">Unsplash</a>`;
+                file.imageAlt = photo.alt_description;
+                file.imageCredit = `Photo by <a href="${photo.user.links.html}${utmParameters}">${photo.user.name}</a> on <a href="${photo.links.html}${utmParameters}">Unsplash</a>`;
             // } else {
             //     imageUrlGenerator = (width, height) => `https://source.unsplash.com/${photoId}/${width}x${height}`;
             //     files[filename].imageCredit = `Photo on <a href="${original}">Unsplash</a>`
             // }
-            const imageSourceGenerator = (imageSizes, maxWidth) => {
+            const imageSourceGenerator = (imageSizes: ImageSize[], maxWidth: number): string => {
                 const srcset = imageSizes
-                    .sort((res1, res2) => res1[0] - res2[0]) // ascending
+                    .toSorted((res1, res2) => res1[0] - res2[0]) // ascending
                     .map(resolution => `${imageUrlGenerator(resolution[0], resolution[1])} ${resolution[0]}w`)
                     .join(', ');
                 // TODO(cemmer): use <img sizes="auto" loading="lazy"> when it has better support
@@ -477,13 +507,13 @@ tracer(Metalsmith(path.resolve()))
                     .join(', ')
                 return `<source srcset="${srcset}" sizes="${sizes}, ${maxWidth}px">`;
             };
-            files[filename].image = imageUrlGenerator(blogImageSizes[0][0], blogImageSizes[0][1]);
-            files[filename].imageSources = imageSourceGenerator(blogImageSizes, blogImageWidth);
-            files[filename].thumb = imageUrlGenerator(blogImageThumbSizes[0][0], blogImageThumbSizes[0][1]);
+            file.image = imageUrlGenerator(blogImageSizes[0][0], blogImageSizes[0][1]);
+            file.imageSources = imageSourceGenerator(blogImageSizes, blogImageWidth);
+            file.thumb = imageUrlGenerator(blogImageThumbSizes[0][0], blogImageThumbSizes[0][1]);
             // TODO(cemmer): this doesn't work quite right for thumbnails
-            files[filename].thumbSources = imageSourceGenerator(blogImageThumbSizes, blogImageThumbWidth);
+            file.thumbSources = imageSourceGenerator(blogImageThumbSizes, blogImageThumbWidth);
         }, (err) => {
-            done(err);
+            done(err ?? undefined);
         });
     })
 
@@ -492,12 +522,6 @@ tracer(Metalsmith(path.resolve()))
      *     BUILD PAGES     *
      *                     *
      ***********************/
-
-    // Find Handlebars helpers
-    .use(discoverHelpers({
-        directory: 'helpers',
-        pattern: /\.c?js$/
-    }))
 
     // Find Handlebars partials
     .use(discoverPartials({
@@ -508,7 +532,7 @@ tracer(Metalsmith(path.resolve()))
     .use(collections({
         blog: {
             pattern: 'blog/*.md',
-            sort: (a, b) => DateTime.fromJSDate(b.date).toMillis() - DateTime.fromJSDate(a.date).toMillis(),
+            sort: (a: SiteFile, b: SiteFile) => Math.sign(DateTime.fromJSDate(b.date).toMillis() - DateTime.fromJSDate(a.date).toMillis()) as -1 | 0 | 1,
         }
     }))
     .use(collectionMeta({
@@ -530,12 +554,14 @@ tracer(Metalsmith(path.resolve()))
             }
         ]
     }))
-    .use((files, metalsmith, done) => {
+    .use((files, _metalsmith, done) => {
         // TODO(cemmer): remove when https://github.com/metalsmith/permalinks/pull/145 releases
         Object.keys(files).forEach(filename => {
-            if (filename.indexOf('\0') !== -1) {
-                files[filename].permalink = files[filename].permalink.replace(/\x00/g, '.');
-                files[filename.replace(/\x00/g, '.')] = files[filename];
+            const file = files[filename] as SiteFile;
+            if (filename.includes('\0')) {
+                file.permalink = file.permalink.replaceAll('\u{0}', '.');
+                files[filename.replaceAll('\u{0}', '.')] = file;
+                // eslint-disable-next-line @typescript-eslint/no-dynamic-delete -- Metalsmith files are a dictionary
                 delete files[filename];
             }
         });
@@ -554,30 +580,32 @@ tracer(Metalsmith(path.resolve()))
         // Validate markdown file naming
         const pathMismatches = markdownFilenames
             .map((filename) => {
-                const file = files[filename];
+                const file = files[filename] as SiteFile;
                 const permanentPath = `${file.paths.dir || 'index'}${file.paths.ext}`
                 if (file.originalPath !== permanentPath) {
                     return `'${file.originalPath}' != '${permanentPath}'`;
                 }
+                return undefined;
             })
-            .filter((err) => err);
-        if (pathMismatches.length) {
-            done(`Some blog articles are named incorrectly:\n${pathMismatches.map((err) => `  ${err}`).join('\n')}`);
+            .filter(Boolean);
+        if (pathMismatches.length > 0) {
+            done(new Error(`Some blog articles are named incorrectly:\n${pathMismatches.map((err) => `  ${err}`).join('\n')}`));
             return;
         }
 
         // Validate markdown content
         const illegalContents = markdownFilenames
             .map((filename) => {
-                const file = files[filename];
+                const file = files[filename] as SiteFile;
                 const illegalMatches = /([ʹʺʻʼʽˈ˝ˮ‘’‛“”„‟′″‵‶])/.exec(file.contents.toString());
                 if (illegalMatches !== null) {
                     return `${filename}: ${illegalMatches.slice(1).join(', ')}`;
                 }
+                return undefined;
             })
-            .filter((err) => err);
-        if (illegalContents.length) {
-            done(`Some blog articles have illegal content:\n${illegalContents.map((err) => `  ${err} `).join('\n')}`);
+            .filter(Boolean);
+        if (illegalContents.length > 0) {
+            done(new Error(`Some blog articles have illegal content:\n${illegalContents.map((err) => `  ${err} `).join('\n')}`));
             return;
         }
 
@@ -585,24 +613,25 @@ tracer(Metalsmith(path.resolve()))
     })
 
     // Find images for pages
+    // eslint-disable-next-line @typescript-eslint/promise-function-async
     .use((files, metalsmith, done) => defaultValues([
         {
             pattern: '**/*.@(html|md)',
             defaults: {
-                image: file => {
+                image: (file): string | undefined => {
                     const basenameWithoutExt = file.paths.dir
                         .replace(/\/index\.[a-z]+$/, '')
                         .split('/').pop()
-                        .replace(/\.[a-z]+$/, '');
-                    return metalsmith.match(`static/img/{**/,}${basenameWithoutExt}.*`, Object.keys(files))[0]
+                        ?.replace(/\.[a-z]+$/, '');
+                    return metalsmith.match(`static/img/{**/,}${basenameWithoutExt}.*`, Object.keys(files)).at(0)
                         ?.replace(/^/, '/');
                 },
-                thumb: file => {
+                thumb: (file): string | undefined => {
                     const basenameWithoutExt = file.paths.dir
                         .replace(/\/index\.[a-z]+$/, '')
                         .split('/').pop()
-                        .replace(/\.[a-z]+$/, '');
-                    return metalsmith.match(`static/img/{**/,}${basenameWithoutExt}-thumb.*`, Object.keys(files))[0]
+                        ?.replace(/\.[a-z]+$/, '');
+                    return metalsmith.match(`static/img/{**/,}${basenameWithoutExt}-thumb.*`, Object.keys(files)).at(0)
                         ?.replace(/^/, '/');
                 }
             }
@@ -615,7 +644,7 @@ tracer(Metalsmith(path.resolve()))
         .use(defaultValues([{
             pattern: '**/*',
             defaults: {
-                updated: file => file.date
+                updated: (file): Date => file.date
             }
         }]))
         // Render the files
@@ -631,7 +660,7 @@ tracer(Metalsmith(path.resolve()))
         .use(defaultValues([{
             pattern: '**/*',
             defaults: {
-                pageDescription: file => file.excerpt
+                pageDescription: (file): string | undefined => file.excerpt
             }
         }]))
         // Use excerpt for RSS feed
@@ -642,13 +671,14 @@ tracer(Metalsmith(path.resolve()))
             destination: 'blog/rss.xml',
             // https://www.npmjs.com/package/rss#itemoptions
             preprocess: (file) => {
+                const siteFile = file as SiteFile;
                 //if (file.related_ignore) {
                 //    return undefined;
                 //}
                 return {
-                    ...file,
-                    url: url.resolve(siteURL, file.permalink),
-                    categories: file.tags,
+                    ...siteFile,
+                    url: new URL(siteFile.permalink, siteURL).toString(),
+                    categories: siteFile.tags,
                     author: undefined, // undocumented & unneeded, will default to `author` below
                 };
             },
@@ -663,19 +693,21 @@ tracer(Metalsmith(path.resolve()))
     )
     .use(branch('blog/*/*.html')
         // Automatically add {{>blog_crosspost}} partials
-        .use((files, metalsmith, done) => {
+        .use((files, _metalsmith, done) => {
             Object.keys(files)
                 .forEach(filename => {
-                    const $ = cheerio.load(files[filename].contents.toString(), {}, false);
-                    let modified = false;
+                    const file = files[filename] as SiteFile;
+                    const $ = cheerio.load(file.contents.toString(), {}, false);
+                    let modified = false as boolean;
                     $('a')
                         .each((_, elem) => {
                             const $elem = $(elem);
-                            if (!/^\/?blog\/(?!tag\/).+?$/.test($elem.attr('href'))) {
+                            const href = $elem.attr('href') ?? '';
+                            if (!/^\/?blog\/(?!tag\/).+?$/.test(href)) {
                                 return;
                             }
                             modified = true;
-                            const textToAdd = `\n{{>blog_crosspost path="${$elem.attr('href').replace(/^\/+|\/+$/g, '')}"}}`;
+                            const textToAdd = `\n{{>blog_crosspost path="${href.replaceAll(/^\/+|\/+$/g, '')}"}}`;
                             // If the link is within an <li>, append the content at the end
                             const $li = $elem
                                 .parents('li')
@@ -698,7 +730,7 @@ tracer(Metalsmith(path.resolve()))
                             }
                         });
                     if (modified) {
-                        files[filename].contents = Buffer.from($.html().replaceAll('{{&gt;', '{{>'));
+                        file.contents = Buffer.from($.html().replaceAll('{{&gt;', '{{>'));
                     }
                 });
             done();
@@ -712,17 +744,17 @@ tracer(Metalsmith(path.resolve()))
         key: 'tags',
         collection: 'blog/tag/{val}',
         settings: {
-            sort: (a, b) => DateTime.fromJSDate(b.date).toMillis() - DateTime.fromJSDate(a.date).toMillis(),
+            sort: (a: SiteFile, b: SiteFile) => Math.sign(DateTime.fromJSDate(b.date).toMillis() - DateTime.fromJSDate(a.date).toMillis()) as -1 | 0 | 1,
         }
     }))
     .use((files, metalsmith, done) => {
-        const collections = metalsmith.metadata().collections;
-        const options = Object.keys(collections).reduce((acc, val) => {
+        const collections = (metalsmith.metadata() as SiteMetadata).collections;
+        const options = Object.keys(collections).reduce<Parameters<typeof pagination>[0]>((acc, val) => {
             const tag = val.split('/').length > 1 ? val.split('/').pop() : null;
-            const blogTags = metalsmith.metadata().blog_tags;
-            const tagTitle = blogTags[tag] ? blogTags[tag].title : null;
+            const blogTags = (metalsmith.metadata() as SiteMetadata).blog_tags;
+            const tagTitle = tag ? blogTags[tag]?.title : null;
             acc[`collections['${val}']`] = {
-                groupBy: val === 'blog' ? (file) => file.date.getFullYear() : undefined,
+                groupBy: val === 'blog' ? (file: SiteFile): number => file.date.getFullYear() : undefined,
                 perPage: 100,
                 first: path.join(val, 'index.html'),
                 noPageOne: true,
@@ -744,7 +776,7 @@ tracer(Metalsmith(path.resolve()))
             };
             return acc;
         }, {});
-        pagination(options)(files, metalsmith, done);
+        void pagination(options)(files, metalsmith, done);
     })
     .use(branch('blog/{tag/**/,year/*/,}index.html')
         // Re-run some above plugins
@@ -753,13 +785,12 @@ tracer(Metalsmith(path.resolve()))
             directoryIndex: 'index.html'
         }))
         // Render the partial
-        .use(layouts({
-            engine: 'handlebars'
-        }))
+        .use(layouts({}))
         .use(except('layout'))
     )
 
     // Add schema.org structured data
+    // eslint-disable-next-line @typescript-eslint/promise-function-async
     .use((files, metalsmith, done) => jsonld(siteURL, {
         defaults: [
             {
@@ -809,13 +840,13 @@ tracer(Metalsmith(path.resolve()))
                 '@id': `${siteURL}/#person`,
                 name: siteName,
                 description: siteDescription,
-                image: `${metalsmith.metadata().gravatar.main}?s=512`,
+                image: `${(metalsmith.metadata() as SiteMetadata).gravatar.main}?s=512`,
                 url: siteURL,
                 sameAs: [
-                    metalsmith.metadata().github ? metalsmith.metadata().github.profile.user.html_url : null,
+                    (metalsmith.metadata() as SiteMetadata).github?.profile.user.html_url ?? null,
                     `https://bsky.app/profile/${blueskyHandle}`,
                     'https://www.linkedin.com/in/emmercm/'
-                ].filter(url=>url)
+                ].filter(Boolean)
             }
         ],
         collections: {
@@ -852,8 +883,8 @@ tracer(Metalsmith(path.resolve()))
         pattern: '**/*.@(html|md)',
         defaults: {
             // Metadata
-            description: file => file.description ? file.description : siteDescription,
-            pageTitle: file => {
+            description: (file): string => file.description || siteDescription,
+            pageTitle: (file): unknown => {
                 // Leave non-strings alone
                 if (file.pageTitle && typeof file.pageTitle !== 'string') {
                     return file.pageTitle
@@ -864,12 +895,12 @@ tracer(Metalsmith(path.resolve()))
                     if (pageTitle) {
                         pageTitle += ' - ';
                     }
-                    pageTitle += file.title + ' | ';
+                    pageTitle += `${file.title} | `;
                 }
                 pageTitle += siteName;
                 return pageTitle;
             },
-            pageDescription: file => file.description || siteDescription,
+            pageDescription: (file): string => file.description || siteDescription,
             // Style
             pageContainer: true
         }
@@ -893,8 +924,7 @@ tracer(Metalsmith(path.resolve()))
     // Use Handlebars templating
     .use(layouts({
         pattern: '**/*.html',
-        default: 'page.hbs',
-        engine: 'handlebars'
+        default: 'page.hbs'
     }))
 
     // Add favicons and web manifests
@@ -913,7 +943,7 @@ tracer(Metalsmith(path.resolve()))
     // Change all links with a protocol (external) to be target="_blank"
     .use(jquery('**/*.html', $ => {
         $('a[href*="://"]').attr('target', '_blank');
-        $('a[target="_blank"]').each((i, elem) => {
+        $('a[target="_blank"]').each((_i, elem) => {
             $(elem).attr('rel', 'noopener');
             if($(elem).children().length === 0 ||
                 ($(elem).children().length === 1 && $(elem).children().first().prop('tagName') === 'CODE')) {
@@ -987,6 +1017,7 @@ tracer(Metalsmith(path.resolve()))
     })))
 
     // Remove unused CSS
+    // Note: metalsmith-css-unused's types incorrectly require options that it sets itself
     .use(msIf(prodBuild, cssUnused({
         purgecss: {
             safelist: [
@@ -997,7 +1028,7 @@ tracer(Metalsmith(path.resolve()))
                 /.*\.show/, /.*\.fade/
             ]
         }
-    })))
+    } as Parameters<typeof cssUnused>[0])))
 
     // Prod: minify CSS
     .use(msIf(prodBuild, postcss({
@@ -1036,14 +1067,12 @@ tracer(Metalsmith(path.resolve()))
     // Remove unused files
     // TODO: Remove unused images before metalsmith-sharp?
     .use(msIf(prodBuild, htmlUnused({
-        pattern: '**/*.@('
-            + [
+        pattern: `**/*.@(${[
                 'css', 'js',
                 'ai', 'bmp', 'gif', 'jpg', 'jpeg', 'png', 'svg', 'tif', 'tiff', 'webp',
                 'csv', 'json', 'tsv', 'xml', 'yml',
                 'doc', 'docx', 'pdf', 'ppt', 'pptx', 'xls', 'xlsx'
-            ].join('|')
-            + ')',
+            ].join('|')})`,
     })))
 
     /***************************
@@ -1068,14 +1097,15 @@ tracer(Metalsmith(path.resolve()))
     })))
 
     // Add Twitter meta
+    // eslint-disable-next-line @typescript-eslint/promise-function-async
     .use((files, metalsmith, done) => defaultValues([{
         pattern: '**/*.html',
         defaults: {
-            twitter: file => {
-                const meta = {
+            twitter: (file): {title: string; description: string; image?: string} => {
+                const meta: {title: string; description: string; image?: string} = {
                     // TODO: get rid of .replace()s
                     //  https://github.com/vitaliy-bobrov/metalsmith-twitter-card/issues/2
-                    title: file.pageTitle
+                    title: String(file.pageTitle)
                         .replace(/^\./, '&#46;')
                         .replace(/^#/, '&#35;'),
                     description: file.pageDescription
@@ -1084,10 +1114,9 @@ tracer(Metalsmith(path.resolve()))
                 };
                 // TODO: change this to '.og-image'
                 //  https://github.com/vitaliy-bobrov/metalsmith-twitter-card/issues/3
-                if(file.image && file.image.indexOf('://') === -1) {
+                if(file.image && !file.image.includes('://')) {
                     meta.image = Object.keys(files)
-                        .filter(minimatch.filter(file.image.replace(/^\/+/, '')))
-                        .find(e => true);
+                        .find(minimatch.filter(file.image.replace(/^\/+/, '')));
                 }
                 return meta;
             }
@@ -1118,9 +1147,9 @@ tracer(Metalsmith(path.resolve()))
     // Fix Windows path separator URLs
     // TODO: Figure out what plugins are doing this
     .use(jquery('**/*.html', $ => {
-        $('a[href*="://"]').each((i, elem) => {
-            $(elem).attr('href', $(elem).attr('href').replace(/\\/g, '/'));
-            $(elem).attr('href', $(elem).attr('href').replace(/%5C/g, '%2F'));
+        $('a[href*="://"]').each((_i, elem) => {
+            $(elem).attr('href', ($(elem).attr('href') ?? '').replaceAll('\\', '/'));
+            $(elem).attr('href', ($(elem).attr('href') ?? '').replaceAll('%5C', '%2F'));
         });
     }))
 
@@ -1231,7 +1260,7 @@ tracer(Metalsmith(path.resolve()))
     // Include raw Google ownership verification file
     .use(include({
         directories: {
-            '': './src/google*.html'
+            '': ['./src/google*.html']
         }
     }))
 
@@ -1240,9 +1269,10 @@ tracer(Metalsmith(path.resolve()))
         disallow: prodDeploy ? [] : ['/'],
         sitemap: `${siteURL}/sitemap.xml`
     }))
-    .use((files, metalsmith, done) => {
+    .use((files, _metalsmith, done) => {
         // https://github.com/woodyrew/metalsmith-robots/issues/3
-        files['robots.txt'].contents = Buffer.from(files['robots.txt'].contents.toString().replace(/^Disallow: ([^*/])/m, 'Disallow: /$1'));
+        const robotsFile = files['robots.txt'] as MetalsmithTypes.File;
+        robotsFile.contents = Buffer.from(robotsFile.contents.toString().replace(/^Disallow: ([^*/])/m, 'Disallow: /$1'));
         done();
     })
 
