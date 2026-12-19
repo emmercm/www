@@ -14,7 +14,7 @@
             {{luxon data.date "MMM d, yyyy"}} &middot; {{data.readingTime}}
         </h6>
         {{#and excerpt data.excerpt}}
-            <p class="fs-6 d-none d-sm-inline">{{{sanitize data.excerpt}}}</p>
+            <p class="fs-6 d-none d-sm-inline">{{{sanitize data.excerpt.text}}}</p>
         {{/and}}
         {{#and tags data.tags}}
             <div class="d-flex flex-wrap gap-2">

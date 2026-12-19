@@ -4,6 +4,7 @@ import util from 'node:util';
 import collections      from '@metalsmith/collections';
 import defaultValuesUntyped from '@metalsmith/default-values';
 import drafts           from '@metalsmith/drafts';
+import excerpts         from '@metalsmith/excerpts';
 import layouts          from '@metalsmith/layouts';
 import markdown         from '@metalsmith/markdown';
 import permalinks       from '@metalsmith/permalinks';
@@ -65,7 +66,6 @@ import Unsplash from 'unsplash-js';
 
 import customHelpers from './helpers/index.js';
 import markedAlerts    from './lib/markedAlerts.js';
-import excerpts         from './lib/metalsmithExcerpts.js';
 import hbtmd            from './lib/metalsmithHbtMd.js';
 import jsonld           from './lib/metalsmithJsonld.js';
 import { blogImage } from './lib/sharp.js';
@@ -96,7 +96,7 @@ type SiteFile = MetalsmithTypes.File<{
     originalPath?: string;
     permalink: string;
     paths: {dir: string; ext: string; href: string};
-    excerpt?: string;
+    excerpt?: {html: string; text: string};
     pageTitle?: unknown;
     pageDescription: string;
     imageAlt?: string | null;
@@ -655,12 +655,12 @@ tracer(Metalsmith(path.resolve()))
         .use(markdown(markdownOptions))
         .use(codeCards())
         // Extract first paragraph as an excerpt and then change the page description (needs to happen after metalsmith-markdown)
-        .use(excerpts())
+        .use(excerpts({multipleFormats: true}))
         .use(except('pageDescription'))
         .use(defaultValues([{
             pattern: '**/*',
             defaults: {
-                pageDescription: (file): string | undefined => file.excerpt
+                pageDescription: (file): string | undefined => file.excerpt?.text.replaceAll(/\s+/g, ' ')
             }
         }]))
         // Use excerpt for RSS feed
@@ -678,6 +678,7 @@ tracer(Metalsmith(path.resolve()))
                 return {
                     ...siteFile,
                     url: new URL(siteFile.permalink, siteURL).toString(),
+                    description: siteFile.pageDescription,
                     categories: siteFile.tags,
                     author: undefined, // undocumented & unneeded, will default to `author` below
                 };
@@ -866,7 +867,7 @@ tracer(Metalsmith(path.resolve()))
                     mainEntityOfPage: 'url', // TODO: @id /#webpage
                     name: 'title',
                     headline: 'title',
-                    description: 'excerpt', // metalsmith-excerpts
+                    description: 'pageDescription', // metalsmith-excerpts
                     image: 'image',
                     thumbnail: 'thumb',
                     keywords: 'tags',
