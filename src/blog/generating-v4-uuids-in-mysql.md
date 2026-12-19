@@ -82,7 +82,7 @@ CREATE TABLE users
     PRIMARY KEY (id)
 );
 
-INSERT INTO users (id, name) VALUE (uuid_v4(), 'David Axmark');
+INSERT INTO users (id, name) VALUE (uuid_v4(), 'i a');
 
 SELECT *
 FROM users;
@@ -102,5 +102,5 @@ If everything went well, at the end you should have table contents similar to:
 
 The random nature of v4 UUIDs makes them a poor choice for clustered indexes. See "[Why You Should Use UUIDs for Your Primary Keys](/blog/why-you-should-use-uuids-for-your-primary-keys)" for more information.
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbNDc1NDM0MDc2XX0=
+eyJoaXN0b3J5IjpbMTkzODI4OTI3Myw0NzU0MzQwNzZdfQ==
 -->
