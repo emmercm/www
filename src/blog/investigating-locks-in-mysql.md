@@ -9,7 +9,7 @@ tags:
 
 ---
 
-Locking is an important part of an ACID-compliant database, but excessive locks can lead to performance degradation. Here are some strategies for investigating locks in MySQL.
+Locking is an important part of an ACID-compliant database, but excessive locks can lead to performance degradation.  Here are some strategies for investigating locks in MySQL.
 
 A major cause of [long-running queries](/blog/finding-long-running-queries-in-mysql) that might lead to timeouts or other issues are various types of locks. After finding that you have a large number of threads, or threads that are lasting longer than expected, the next thing to investigate is locks.
 
@@ -193,3 +193,6 @@ Consider this priority order:
 1. An excessively long `SELECT ... FROM` has a metadata read lock (e.g. `SHARED_READ`) on a table
 2. A schema change is waiting to acquire a write lock (e.g. `INTENTION_EXCLUSIVE`) on the table
 3. Some number of other `SELECT ... FROM` queries on the table, possibly short ones, are all waiting for the schema change to complete first
+<!--stackedit_data:
+eyJoaXN0b3J5IjpbMTk2NTk4ODY4XX0=
+-->
