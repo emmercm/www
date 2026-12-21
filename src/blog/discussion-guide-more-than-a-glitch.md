@@ -66,7 +66,7 @@ Ground rules:
 
 ## Chapter 7
 
-- The "[Y2GAY](https://qntm.org/gay)" problem came about because databases storing personally identifiable information (PII) stored gender information as a boolean. What do you think about websites collecting gender information at all?
+- The "[Y2GAY](https://web.archive.org/web/20170914014648/https://qntm.org/gay)" problem came about because databases storing personally identifiable information (PII) stored gender information as a boolean. What do you think about websites collecting gender information at all?
   - Where does your company collect gender information? How does your company (or its clients) use that information? How does your company store that information (string, boolean, etc.)?
 
 ## Chapter 8
