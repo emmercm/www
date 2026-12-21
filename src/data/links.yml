@@ -52,6 +52,10 @@
     - title: "Nintendo Switch: SW-6392-7076-9514"
       icon: fa-regular fa-gamepad-alt
 
+    - link: https://profile.playstation.com/igir_io
+      title: "PlayStation: igir_io"
+      icon: fa-brands fa-playstation
+
     # - title: "Battle.net: emmercm#1853"
     #   icon: fa-brands fa-battle-net
 

@@ -124,7 +124,7 @@ if command -v brew &> /dev/null; then
 fi
 ```
 
-I also [alias `pip3` to `pip`](https://github.com/emmercm/dotfiles/blob/master/.20_python.bash#L42-L44) when `pip` doesn't exist because the version suffix on Python commands is wildly inconsistent across distros and package managers:
+I also [alias `pip3` to `pip`](https://github.com/emmercm/dotfiles/blob/99fcc57675bf8831857b71c26d808d2bbdfd6b9d/.20_python.bash#L42-L44) when `pip` doesn't exist because the version suffix on Python commands is wildly inconsistent across distros and package managers:
 
 ```bash
 if ! command -v pip &> /dev/null && command -v pip3 &> /dev/null; then

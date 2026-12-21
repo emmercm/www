@@ -421,6 +421,26 @@ tracer(Metalsmith(path.resolve()))
     // Ignore draft files
     .use(drafts())
 
+    // Fail early on broken external links
+    .use(msIf(prodBuild, linkChecker({
+        html: false,
+        ignore: [
+            // Local links
+            '^(?![a-z][a-z0-9+.-]*:)',
+            // Truly broken links
+            'gitpkg.vercel.app', // https://github.com/EqualMa/gitpkg/issues/62
+            'validator.w3.org',
+            // Sometimes broken links
+            'gnu.org',
+            'groovy-lang.org',
+            // Anti-bot 403 forbidden
+            'usnews.com',
+            // Anti-bot 406 not acceptable
+            // Anti-bot 429 rate limiting
+            'wikipedia.org',
+        ]
+    })))
+
     .use((files, _metalsmith, done) => {
         Object.keys(files).forEach((filename) => (files[filename] as SiteFile).originalPath = filename);
         done();
@@ -1204,58 +1224,23 @@ tracer(Metalsmith(path.resolve()))
     // Lint HTML
     .use(msIf(prodBuild, linter()))
 
-    // Ensure no broken links
-    .use(msIf(prodBuild, linkChecker({
-        attempts: 3,
+    // Ensure no broken local links (external links were already checked above)
+    .use(linkChecker({
         ignore: [
-            // Anti-bot 403
-            'discogs.com',
-            'hackernoon.com',
-            'linux.die.net',
-            'pixabay.com',
-            'mysql.com',
-            'qbittorrent.org',
-            'mitpress.mit.edu',
-            'npmjs.com',
-            'fvue.nl',
-            'patreon.com',
-            'news.ycombinator.com',
-            'boardgamegeek.com',
-            'cygwin.com',
-            'pmi.org',
-            'zsh.sourceforge.io',
-            'validator.w3.org',
-            'defaults-write.com',
-            'oreilly.com',
-            'postalmuseum.si.edu',
-            'insider-gaming.com',
-            // Anti-bot 404
-            'fonts.gstatic.com$',
-            'support.google.com',
-            'twitter.com',
-            // Anti-bot 406
-            'last.fm',
-            // Anti-bot 429 rate limiting
-            'bsky.app',
-            'github.com',
-            'instagram.com',
-            'linkedin.com',
-            'web.archive.org',
-            'unsplash.com',
-            // Anti-bot ECONNREFUSED
-            'tldp.org',
-            // Anti-bot timeouts
-            'usnews.com',
-            // Temporary?
-            'console.cloud.google.com',
-            'gitpkg.vercel.app',
-            'mywiki.wooledge.org',
-            'groovy-lang.org',
-            'hodgkins.io',
-            'team358.org',
-            'gnu.org',
-            'quay.io',
-            'cloud.google.com'
+            // External links
+            '^[a-z][a-z0-9+.-]*:'
+        ]
+    }))
+
+    // Ensure no broken external links on non-blog pages, which can contain links from data files and partials that weren't checked above
+    .use(msIf(prodBuild, linkChecker({
+        html: {
+            pattern: '{*.html,!(blog)/**/*.html}'
+        },
+        markdown: false,
+        ignore: [
+            // Local links
+            '^(?![a-z][a-z0-9+.-]*:)',
         ]
     })))
 
