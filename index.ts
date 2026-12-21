@@ -1241,6 +1241,10 @@ tracer(Metalsmith(path.resolve()))
         ignore: [
             // Local links
             '^(?![a-z][a-z0-9+.-]*:)',
+            // Anti-bot 403 forbidden
+            // Anti-bot 406 not acceptable
+            'last.fm',
+            // Anti-bot 429 rate limiting
         ]
     })))
 
