@@ -88,7 +88,7 @@
     "metalsmith-uglify": "2.4.4",
     "metalsmith-validate": "0.1.5",
     "metalsmith-vega": "1.1.0",
-    "minimatch": "11.0.19",
+    "minimatch": "11.0.25",
     "postcss": "8.5.35",
     "puppeteer": "26.3.0",
     "transliteration": "2.7.0",
